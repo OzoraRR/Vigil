@@ -1,0 +1,5 @@
+Flow Duration, Total Fwd Packets, Total Backward Packets, Flow Packets/s, Fwd Header Length, Fwd Header Length, Label
+1500000,2,1,2,40,40,SYNTHETIC
+0,1,0,Infinity,20,20,SYNTHETIC
+-1,1,0,-1000000,20,20,SYNTHETIC
+,,,,,,
