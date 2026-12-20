@@ -11,10 +11,10 @@ Read [agent instructions](AGENTS.md) and [current progress](docs/PROGRESS.md) be
 ## Agreed direction
 
 - Build a personal cybersecurity and AI portfolio for AITF Komdigi and other professional reviews. The thesis proposal is background material. Its experiments, quotas and academic schedule are outside this project.
-- Teach through guided implementation. The owner writes core logic with mentoring in Indonesian. Use English for code, comments, commit messages, UI and technical documentation. Keep [personal learning notes](docs/LEARNING_LOG.md) in Indonesian.
+- Follow [D20](docs/DECISIONS.md). Complete implementation and verification first. After the private GitHub upload, review the code with the owner in stages. Use English for code, comments, commit messages, UI and technical documentation. Keep [personal learning notes](docs/LEARNING_LOG.md) in Indonesian.
 - Support CICIDS2017 CSV and compatible network flow CSV through explicit mappings. Start with offline files. Live collection and PCAP parsing are outside the initial release.
 - Design for an Enterprise SOC workflow. Keep alert context visible while users examine evidence, take notes and record a verdict.
-- Plan for 6–8 hours per day from 17 through 31 December 2026, Jakarta time. Protect time for testing and explanation.
+- Target 31 December 2026, Jakarta time. Use resumable milestones with no fixed daily hours.
 
 ## First demonstrable investigation
 

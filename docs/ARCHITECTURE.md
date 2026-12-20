@@ -1,6 +1,6 @@
-# Proposed architecture
+# Workbench architecture
 
-See [D08–D12](DECISIONS.md). These are design targets. No runtime components have been implemented in this package.
+The implemented path uses React, a loopback FastAPI service and SQLite. The offline pipeline produces the optional D-hybrid bundle. The diagram includes planned retrieval and curated references. The current assistant cites feature keys only. The contracts below describe design goals. See the [verified scope](../README.md) for current limits.
 
 ## Data flow
 
@@ -32,7 +32,7 @@ Separate feature values from flow identity, addresses, ports, timestamps and lab
 
 ## Detection and evaluation
 
-1. Freeze the ordered feature schema before training. Split related flows together across training, calibration and test sets. Check for duplicate flows across splits. Record split rules, seed and counts.
+1. Freeze the ordered feature schema before training. Split related flows together across training, calibration, validation, test and supplementary sets. Check for duplicate flows across splits. Record split rules, seed and counts.
 2. Fit imputation and reference distributions on normal training data only. Fail clearly if a required feature has no valid training values.
 3. Train Isolation Forest. Define anomaly score as `-score_samples(x)`. Calibrate on separate normal data. Document the quantile rule and tie handling. Flag only when `score > threshold`.
 4. For example, a score of 0.61 against 0.58 yields an alert with margin 0.03. Equality produces no alert. Margin alone does not measure impact.

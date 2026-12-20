@@ -1,10 +1,33 @@
 # Development roadmap
 
-17–31 December 2026 · Asia/Jakarta · Proposed targets, subject to daily review
+Target · 31 December 2026 · Asia/Jakarta · [D20](DECISIONS.md)
 
-Fifteen days at 6–8 hours provide 90–120 hours. Plan around 90 hours. Use the remaining capacity for debugging, rest or optional work. A typical six-hour day includes one hour of concepts, three hours of guided implementation, one hour of tests and one hour of review and notes.
+Work in order as time permits. Record verified results, blockers and the next executable step in [progress](PROGRESS.md) after each session. Keep technical review and tests throughout delivery. Defer guided exercises until after upload.
 
-## Working demo by 25 December
+## Delivery sequence
+
+21 December · A local implementation now covers the investigation path. See [progress](PROGRESS.md) for checks and limitations. Optional live model benchmarking requires an installed runtime. The guided review remains scheduled after upload.
+
+| Milestone | Evidence required |
+| --- | --- |
+| 1 · Alert evidence and persistence | Trace an alert to source, score, threshold, model and normal reference. Retrieve the alert, note and verdict after restart through the local API. |
+| 2 · Analyst workflow | Import a safe sample, inspect accepted and rejected rows, open a queued alert, examine evidence, save a reasoned verdict and retain filters. Repeat with AI unavailable. |
+| 3 · Assistance and independent review | Benchmark local inference before choosing a runtime. Test structured output, malformed responses and offline fallback. Clearly label simulation. Verify label and assistance hiding in independent mode. |
+| 4 · Portfolio verification | Run fixture CI without private data, rehearse setup and investigation from a clean checkout, capture a safe screenshot and short demo, document architecture, results, limitations and any unverified features in English. |
+| 5 · Save and upload | Review staged files for sensitive data, generated models and credentials. Commit locally, verify private destination, push to OzoraRR/Vigil and confirm the remote commit. |
+| 6 · Guided review | Trace one alert end to end. Then revisit ingestion, splits, model and errors, persistence, interface and assistance in small sessions. Record the owner walkthrough before claiming portfolio readiness. |
+
+Keep the manual workflow usable throughout. Report any gaps explicitly. Historical Friday FPR exceeded the experimental limit. Preserve the offline prototype label pending independent evidence.
+
+## Sprint 2 evidence
+
+21 December · [Temporal improvement](SPRINT_2_1.md) completed offline. Historical FPR remains above budget. Independent evaluation is pending.
+
+The offline checks for 20–22 December ran on 20 December. See [results](SPRINT_2.md). The implementation produced traceable alerts, but neither held-out test met the FPR budget. The owner walkthrough and detection-quality improvements remain open. The original schedule is retained below for reference.
+
+## Archived daily plan · superseded by D20
+
+### Working demo by 25 December
 
 | Date | Owner exercise | Evidence of completion |
 | --- | --- | --- |
@@ -18,7 +41,7 @@ Fifteen days at 6–8 hours provide 90–120 hours. Plan around 90 hours. Use th
 | 24 Dec | Build the alert queue and investigation panel | Open an alert, inspect evidence and return without losing filters. |
 | 25 Dec | Run a complete manual review and fix integration issues | Import a sample, inspect one alert and save a verdict. Repeat with AI unavailable. |
 
-## Portfolio release candidate by 31 December
+### Portfolio release candidate by 31 December
 
 | Date | Owner exercise | Evidence of completion |
 | --- | --- | --- |
@@ -28,9 +51,3 @@ Fifteen days at 6–8 hours provide 90–120 hours. Plan around 90 hours. Use th
 | 29 Dec | Package a safe demo and automated checks | Run fixture tests in CI without private data. Review staged files for sensitive content. |
 | 30 Dec | Write the English README and document results | Include a screenshot, architecture, setup, sample review, measured results and limitations. |
 | 31 Dec | Rehearse from a clean checkout | Record a short demo and list remaining gaps before choosing a release label. |
-
-## Scope control
-
-If a day slips, preserve the full import-to-verdict path and the owner's learning time. Defer retrieval, case grouping, dashboard extras and model comparisons first. If data or training is blocked, continue UI work with a clearly labeled synthetic fixture. Never report fixture results as model performance.
-
-A portfolio release needs a repeatable demo, tested data handling, honest evaluation, readable documentation and an owner walkthrough. Describe live AI, generic imports and learning mode as available only when demonstrated. Track skipped features in [progress](PROGRESS.md). Keep the release labeled as a prototype when core evidence is missing.

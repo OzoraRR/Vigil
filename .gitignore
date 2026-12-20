@@ -8,3 +8,11 @@ data/
 *.parquet
 *.joblib
 .env
+
+.ipynb_checkpoints/
+
+node_modules/
+web/dist/
+*.sqlite*
+.ruff_cache/
+logs/

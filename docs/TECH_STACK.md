@@ -1,6 +1,6 @@
-# Technology candidates
+# Technology stack
 
-All selections below are provisional under [D08–D10](DECISIONS.md). Introduce a dependency when a milestone needs it.
+The workbench uses FastAPI, SQLite, React, TypeScript and Vite. Playwright exercises the built UI. The table also lists candidate tooling. Local model selection and retrieval remain unverified.
 
 | Area | Starting choice | Verification |
 | --- | --- | --- |
