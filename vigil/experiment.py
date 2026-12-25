@@ -10,6 +10,7 @@ import polars as pl
 import sklearn
 from sklearn.ensemble import IsolationForest
 
+from vigil.scope import eligible
 from vigil.splits import EXTRA, FIELDS, FLAGS, SEED, TIMEOUT
 
 ENGINEERED = [
@@ -258,7 +259,7 @@ def evaluate(folder, df, frame, scenario, choice):
 
 def run(folder):
     folder = Path(folder)
-    df = pl.read_parquet(folder / "flows.parquet")
+    df = pl.scan_parquet(folder / "flows.parquet").filter(eligible()).collect()
     frame = features(df)
     y = (df["label"] != "BENIGN").to_numpy()
     choices, validation, inventory = {}, [], []

@@ -1,0 +1,7 @@
+# ML 1.0.0 · Audit record
+
+- Recomputed session assignment and compared partition metadata, record membership, label counts, session and fingerprint isolation with the [frozen manifest](PHASE1_SPLIT.md). All 2,830,581 eligible records matched. The source archive digest matched during benchmark export. The [original label audit](LABEL_AUDIT.md) documents the 47 exclusions and invalid records.
+- Rechecked [evaluation lock](evaluation_lock.json) hashes before packaging. The package copies serialized estimators, medians, sigmoid mappings, scaling, cutoffs and policy unchanged. The loader checks dependencies, contract order and finite median lengths before inference. Only trusted artifacts are supported.
+- Reviewed [98 candidates](FEATURE_REGISTRY.md). Model matrices have 40, 24 and 60 ordered predictors. Labels, sessions, raw addresses, row keys and fold IDs are excluded. Address scope and clock interpretation remain generalization risks.
+- Rebuilt 425,311 unlabeled validation records in original partition order. Compared cleaned inputs exactly for all three branches. Binary and anomaly flags, gated labels and final decisions matched row by row. Compared scores with numerical tolerance. Changing batch size retained decisions. No new test scoring or parameter search.
+- [Benchmark](PERFORMANCE_BENCHMARK.md) covers local Python inference. No web migration, live packet capture, external validation, independent security audit or public artifact distribution.

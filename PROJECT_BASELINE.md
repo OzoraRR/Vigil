@@ -10,6 +10,8 @@ Read [agent instructions](AGENTS.md) and [current progress](docs/PROGRESS.md) be
 
 ## Agreed direction
 
+- Preserve the [locked project flow](docs/ARCHITECTURE.md#locked-detection-design) under D25.
+
 - Build a personal cybersecurity and AI portfolio for AITF Komdigi and other professional reviews. The thesis proposal is background material. Its experiments, quotas and academic schedule are outside this project.
 - Follow [D20](docs/DECISIONS.md). Complete implementation and verification first. After the private GitHub upload, review the code with the owner in stages. Use English for code, comments, commit messages, UI and technical documentation. Keep [personal learning notes](docs/LEARNING_LOG.md) in Indonesian.
 - Support CICIDS2017 CSV and compatible network flow CSV through explicit mappings. Start with offline files. Live collection and PCAP parsing are outside the initial release.

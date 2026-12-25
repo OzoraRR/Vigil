@@ -1,0 +1,698 @@
+{
+  "duration_s": {
+    "source": "Flow Duration / 1e6",
+    "unit": "s",
+    "models": [
+      "family",
+      "anomaly"
+    ]
+  },
+  "fwd_packets": {
+    "source": "Total Fwd Packets",
+    "unit": "count",
+    "models": [
+      "binary",
+      "anomaly"
+    ]
+  },
+  "bwd_packets": {
+    "source": "Total Backward Packets",
+    "unit": "count",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "fwd_bytes": {
+    "source": "Total Length of Fwd Packets",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "bwd_bytes": {
+    "source": "Total Length of Bwd Packets",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "anomaly"
+    ]
+  },
+  "fwd_max": {
+    "source": "Fwd Packet Length Max",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "bwd_max": {
+    "source": "Bwd Packet Length Max",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "fwd_mean": {
+    "source": "Fwd Packet Length Mean",
+    "unit": "bytes",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "bwd_mean": {
+    "source": "Bwd Packet Length Mean",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "fwd_std": {
+    "source": "Fwd Packet Length Std",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "anomaly"
+    ]
+  },
+  "bwd_std": {
+    "source": "Bwd Packet Length Std",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "anomaly"
+    ]
+  },
+  "iat_mean": {
+    "source": "Flow IAT Mean",
+    "unit": "us",
+    "models": [
+      "binary",
+      "anomaly"
+    ]
+  },
+  "iat_std": {
+    "source": "Flow IAT Std",
+    "unit": "us",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "iat_max": {
+    "source": "Flow IAT Max",
+    "unit": "us",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "syn": {
+    "source": "SYN Flag Count",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "ack": {
+    "source": "ACK Flag Count",
+    "unit": "count",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "fin": {
+    "source": "FIN Flag Count",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "psh": {
+    "source": "PSH Flag Count",
+    "unit": "count",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "fwd_min": {
+    "source": "Fwd Packet Length Min",
+    "unit": "bytes",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "bwd_min": {
+    "source": "Bwd Packet Length Min",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "anomaly"
+    ]
+  },
+  "length_mean": {
+    "source": "Packet Length Mean",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "length_std": {
+    "source": "Packet Length Std",
+    "unit": "bytes",
+    "models": [
+      "binary",
+      "anomaly"
+    ]
+  },
+  "fwd_iat": {
+    "source": "Fwd IAT Mean",
+    "unit": "us",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "bwd_iat": {
+    "source": "Bwd IAT Mean",
+    "unit": "us",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "active_mean": {
+    "source": "Active Mean",
+    "unit": "us",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "idle_mean": {
+    "source": "Idle Mean",
+    "unit": "us",
+    "models": [
+      "family",
+      "anomaly"
+    ]
+  },
+  "fwd_iat_std": {
+    "source": "Fwd IAT Std",
+    "unit": "us",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "bwd_iat_std": {
+    "source": "Bwd IAT Std",
+    "unit": "us",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "rst": {
+    "source": "RST Flag Count",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "urg": {
+    "source": "URG Flag Count",
+    "unit": "count",
+    "models": [
+      "binary",
+      "family",
+      "anomaly"
+    ]
+  },
+  "total_packets": {
+    "source": "forward + backward packets",
+    "unit": "count",
+    "models": [
+      "binary"
+    ]
+  },
+  "total_bytes": {
+    "source": "forward + backward bytes",
+    "unit": "bytes",
+    "models": [
+      "binary"
+    ]
+  },
+  "packet_ratio": {
+    "source": "forward / total packets",
+    "unit": "ratio",
+    "models": [
+      "binary",
+      "family"
+    ]
+  },
+  "byte_ratio": {
+    "source": "forward / total bytes",
+    "unit": "ratio",
+    "models": [
+      "binary",
+      "family"
+    ]
+  },
+  "avg_bytes": {
+    "source": "total bytes / total packets",
+    "unit": "bytes/packet",
+    "models": [
+      "binary",
+      "family"
+    ]
+  },
+  "pps": {
+    "source": "total packets / duration_s",
+    "unit": "packets/s",
+    "models": []
+  },
+  "bps": {
+    "source": "total bytes / duration_s",
+    "unit": "bytes/s",
+    "models": []
+  },
+  "proto_tcp": {
+    "source": "Indicator for proto tcp",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "proto_udp": {
+    "source": "Indicator for proto udp",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "proto_icmp": {
+    "source": "Indicator for proto icmp",
+    "unit": "indicator",
+    "models": []
+  },
+  "proto_other": {
+    "source": "Indicator for proto other",
+    "unit": "indicator",
+    "models": []
+  },
+  "svc_web": {
+    "source": "Indicator for svc web",
+    "unit": "indicator",
+    "models": [
+      "binary",
+      "family"
+    ]
+  },
+  "svc_remote": {
+    "source": "Indicator for svc remote",
+    "unit": "indicator",
+    "models": [
+      "family"
+    ]
+  },
+  "svc_transfer": {
+    "source": "Indicator for svc transfer",
+    "unit": "indicator",
+    "models": [
+      "family"
+    ]
+  },
+  "svc_mail": {
+    "source": "Indicator for svc mail",
+    "unit": "indicator",
+    "models": []
+  },
+  "svc_database": {
+    "source": "Indicator for svc database",
+    "unit": "indicator",
+    "models": []
+  },
+  "svc_dns": {
+    "source": "Indicator for svc dns",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "svc_sharing": {
+    "source": "Indicator for svc sharing",
+    "unit": "indicator",
+    "models": []
+  },
+  "svc_management": {
+    "source": "Indicator for svc management",
+    "unit": "indicator",
+    "models": []
+  },
+  "svc_time": {
+    "source": "Indicator for svc time",
+    "unit": "indicator",
+    "models": []
+  },
+  "svc_other": {
+    "source": "Indicator for svc other",
+    "unit": "indicator",
+    "models": [
+      "binary",
+      "family"
+    ]
+  },
+  "svc_ambiguous": {
+    "source": "Indicator for svc ambiguous",
+    "unit": "indicator",
+    "models": []
+  },
+  "svc_na": {
+    "source": "Indicator for svc na",
+    "unit": "indicator",
+    "models": []
+  },
+  "dir_request": {
+    "source": "Indicator for dir request",
+    "unit": "indicator",
+    "models": [
+      "binary",
+      "family"
+    ]
+  },
+  "dir_response": {
+    "source": "Indicator for dir response",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "dir_ambiguous": {
+    "source": "Indicator for dir ambiguous",
+    "unit": "indicator",
+    "models": []
+  },
+  "dir_unknown": {
+    "source": "Indicator for dir unknown",
+    "unit": "indicator",
+    "models": [
+      "binary",
+      "family"
+    ]
+  },
+  "dir_na": {
+    "source": "Indicator for dir na",
+    "unit": "indicator",
+    "models": []
+  },
+  "band_system": {
+    "source": "Indicator for band system",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "band_user": {
+    "source": "Indicator for band user",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "band_dynamic": {
+    "source": "Indicator for band dynamic",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "band_na": {
+    "source": "Indicator for band na",
+    "unit": "indicator",
+    "models": []
+  },
+  "src_scope_private": {
+    "source": "Indicator for src scope private",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "src_scope_global": {
+    "source": "Indicator for src scope global",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "src_scope_special": {
+    "source": "Indicator for src scope special",
+    "unit": "indicator",
+    "models": []
+  },
+  "dst_scope_private": {
+    "source": "Indicator for dst scope private",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "dst_scope_global": {
+    "source": "Indicator for dst scope global",
+    "unit": "indicator",
+    "models": [
+      "binary"
+    ]
+  },
+  "dst_scope_special": {
+    "source": "Indicator for dst scope special",
+    "unit": "indicator",
+    "models": []
+  },
+  "source_starts_1m": {
+    "source": "starts by source in prior 1 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "source_hosts_1m": {
+    "source": "distinct destinations by source in prior 1 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "source_ports_1m": {
+    "source": "distinct destination ports by source in prior 1 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "dest_starts_1m": {
+    "source": "starts by destination in prior 1 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "dest_sources_1m": {
+    "source": "distinct sources by destination in prior 1 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "pair_starts_1m": {
+    "source": "starts by ordered pair in prior 1 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "pair_ports_1m": {
+    "source": "distinct destination ports by pair in prior 1 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "service_starts_1m": {
+    "source": "starts by destination and port in prior 1 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "host_diversity_1m": {
+    "source": "source_hosts / max(source_starts,1) in prior 1 complete min",
+    "unit": "ratio",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "port_diversity_1m": {
+    "source": "source_ports / max(source_starts,1) in prior 1 complete min",
+    "unit": "ratio",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "source_starts_5m": {
+    "source": "starts by source in prior 5 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "source_hosts_5m": {
+    "source": "distinct destinations by source in prior 5 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "source_ports_5m": {
+    "source": "distinct destination ports by source in prior 5 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "dest_starts_5m": {
+    "source": "starts by destination in prior 5 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "dest_sources_5m": {
+    "source": "distinct sources by destination in prior 5 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "pair_starts_5m": {
+    "source": "starts by ordered pair in prior 5 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "pair_ports_5m": {
+    "source": "distinct destination ports by pair in prior 5 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "service_starts_5m": {
+    "source": "starts by destination and port in prior 5 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "host_diversity_5m": {
+    "source": "source_hosts / max(source_starts,1) in prior 5 complete min",
+    "unit": "ratio",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "port_diversity_5m": {
+    "source": "source_ports / max(source_starts,1) in prior 5 complete min",
+    "unit": "ratio",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "source_starts_10m": {
+    "source": "starts by source in prior 10 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "source_hosts_10m": {
+    "source": "distinct destinations by source in prior 10 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "source_ports_10m": {
+    "source": "distinct destination ports by source in prior 10 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "dest_starts_10m": {
+    "source": "starts by destination in prior 10 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "dest_sources_10m": {
+    "source": "distinct sources by destination in prior 10 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "pair_starts_10m": {
+    "source": "starts by ordered pair in prior 10 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "pair_ports_10m": {
+    "source": "distinct destination ports by pair in prior 10 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "service_starts_10m": {
+    "source": "starts by destination and port in prior 10 complete min",
+    "unit": "count",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "host_diversity_10m": {
+    "source": "source_hosts / max(source_starts,1) in prior 10 complete min",
+    "unit": "ratio",
+    "models": [
+      "anomaly"
+    ]
+  },
+  "port_diversity_10m": {
+    "source": "source_ports / max(source_starts,1) in prior 10 complete min",
+    "unit": "ratio",
+    "models": [
+      "anomaly"
+    ]
+  }
+}

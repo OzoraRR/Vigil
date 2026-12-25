@@ -1,0 +1,8 @@
+{
+  "manifest.json": "d22eb3106b759b4769c8ff8fa976408c4a1bb804da6603d231caad66900779b2",
+  "gate.joblib": "1181f0a879a2f20801553e65b0c2838d37929e18619b1e57e5ab90d1ab8f53a4",
+  "family.joblib": "660abc67a6e5197432d5f91a14f1fe95f17551dfeb96c9c39e7c05485f3120e7",
+  "detector.joblib": "b051bab8bc9f9e9c97ab1facfb828e0c4986cc0f55cb86a271e0aa0d9bb0db44",
+  "policy.json": "c91b8eb1aef126367350ac24daa6a6edf974f08abf028e205ce09e36b3eebcff",
+  "feature_sets.json": "f650dc2bc0ffe8e82ae60430771d84b5242f3874c61da33c0885466d7b77d880"
+}

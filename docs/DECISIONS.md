@@ -25,8 +25,43 @@ Updated 21 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D19 | Experimental | 21 December 2026 · The owner accepted testing above 1% FPR. The [temporal improvement run](SPRINT_2_1.md) used a provisional 2% validation ceiling across three seeds. D-hybrid remains offline pending independent evaluation. D18 remains the original baseline. |
 | D20 | Confirmed | Complete implementation and verification, save locally and push the reviewed project files to the private Vigil repository, then conduct the detailed learning review in stages. Keep 31 December 2026 as the target with flexible availability. |
 | D21 | Implemented | React, TypeScript, Vite, FastAPI and SQLite implement D08 for this local prototype. A deterministic synthetic Isolation Forest keeps the fixture workflow reproducible without CIC data. The D-hybrid profile requires a locally generated bundle. Optional loopback Ollama support remains unbenchmarked. |
+| D22 | Confirmed | Phase 1 · The owner chose option B. Support multiple network flow formats through source adapters and a shared internal feature schema. Verify semantic equivalence and model compatibility separately for each source. |
+| D23 | Confirmed | Use CICIDS-2017 alone for current Phase 1 experiments. Keep D22 as a longer-term goal. Preserve existing generic import support and defer new adapters and cross-dataset claims. |
+| D24 | Confirmed direction | Phase 1 · Combine supervised classification of known CICIDS-2017 labels with anomaly detection for unusual flows. An anomaly is evidence for review. Keep D17 for the normal-only branch. The classifier needs a separate labeled training protocol. |
+| D25 | Locked by owner | Option D within D24. Preserve the [approved flow](ARCHITECTURE.md#locked-detection-design) across sessions. Binary classification gates only attack-family classification. Anomaly detection runs independently on every eligible flow. Fuse both branches before investigation. No redesign or rerouting. |
+| D26 | Confirmed | Exclude Infiltration and Heartbleed from all new experiments, including withheld-class evaluation. Preserve other flows, original data and historical results. |
+| D27 | Confirmed | Phase 1.3 · Keep each mixed session in one partition and retain row labels. For training, use all its flows for the binary classifier, only ATTACK flows for family classification and none for anomaly detection. D17 still governs normal-only calibration. |
+| D28 | Confirmed | Phase 1.3 · Preserve observed calibration frequencies within each eligible subset. Use all calibration flows for binary probabilities, ground-truth attacks for family probabilities and pure BENIGN groups for the anomaly threshold. Any oversampling is confined to training. |
+| D29 | Confirmed | Report independent family evaluation on true attacks and end-to-end evaluation with predicted Stage 1 routing. |
+| D30 | Locked by owner | Freeze [Phase 1 grouped split v1](PHASE1_SPLIT.md) at 60/10/15/15 for training, calibration, validation and test by session group. Preserve D15 temporal evaluation separately. |
+| D31 | Experimental | [Feature selection](FEATURE_SELECTION.md) produced 40 binary, 24 family and 60 anomaly predictors. The proxy estimators, 2% per-detector cap and compactness tolerances are experiment settings. D25 and D30 remain locked. |
+| D32 | Experimental | [Phase 1.6 binary gate](BINARY.md) uses boost_63 with native probabilities. Select by family macro recall minus FPR under the D31 experimental cap. Revisit transfer risk before deployment. |
+| D33 | Experimental | [Phase 1.7](FAMILY.md) selects extra_32 with sigmoid by independent macro F1 after Brier selection. D29 routed evaluation exposes Botnet false alarms. |
+| D34 | Experimental | [Phase 1.8](ANOMALY.md) selects PCA 32 by macro recall minus FPR under a diagnostic 2% combined cap. Keep the independent branch and defer fusion to Phase 1.9. |
+| D35 | Experimental | [Phase 1.9](FUSION.md) selects combined family-specific floors with zero additional validation misses. Preserve anomaly-only review and measure both queues. |
+| D36 | Confirmed scope | 23 December 2026 · Owner approved Phase 1.11 A–D. Package [ML 1.0.0](MODEL_CARD.md) locally, preserve the evaluated artifacts and report one notebook. Workbench integration and publication remain separate. |
+| D37 | Confirmed direction | Phase 2.2 · Owner selected option D with restrained terminal styling, one or two accent colors, thin dividers, minimal rounding and task-relevant content. [Visual study](design/README.md) illustrates a proposal. D25 stays fixed. |
+| D38 | Confirmed | Owner retained D37 and selected the VIGIL text-only wordmark. Keep spacing compact and prevent overlap across screen sizes. |
+| D39 | Confirmed | Phase 2.3 · Owner selected C. Add All Flows as the third Investigations tab for manual inspection. Storage and retention are pending. D25 remains fixed. |
+| D40 | Confirmed | Owner selected B and manual retention. Keep local metadata, predictions and 98 features until explicit deletion. No retained CSV copy. D39 scope unchanged. |
 
 ## Change history
+
+Phase 1.3 · D29 and D30 · Owner selected dual evaluation and option A after the seed 42 preview. The permanent split reproduces the preview. D25 stays fixed.
+
+Phase 1.3 · D28 · Owner selected B to avoid imposing training class proportions on calibration. Deployment prevalence remains unverified. No training resampling method selected.
+
+Phase 1.3 · D27 · The owner selected option C to preserve labels and normal-only training purity. The split ratios remain provisional.
+
+Phase 1.2 · D26 · Owner chose option C. The active scope covers twelve attack labels and six families. See LABEL_AUDIT.md.
+
+Phase 1 · D25 · Owner selected hierarchical supervised classification and froze the project architecture. D23 and D24 remain in force. Model parameters and fusion thresholds require evaluation within this fixed flow.
+
+Phase 1 · D24 · The owner chose option E to exploit known labels while retaining anomaly sensitivity. D23 remains in force. Split design and alert fusion are pending experiments.
+
+Phase 1 · D23 · The owner narrowed the current dataset scope. D22 remains a design direction. See ROADMAP.md and PROGRESS.md.
+
+Phase 1 · D22 · Owner confirmed source independence to avoid coupling Vigil to one export format. Extends D03. The next source and field definitions remain open under D12. See PROGRESS.md.
 
 21 December 2026 · D20 · Owner revised D04 and D07 because fixed daily availability is no longer feasible. Updated PROJECT_BASELINE.md, ROADMAP.md and PROGRESS.md. Technical checks remain part of delivery.
 

@@ -1,4 +1,142 @@
 # Current progress
+
+## Phase 2.10 | Investigation workspace
+
+Updated vigil/pipeline.py, vigil/live.py, web/live.tsx, web/live.css and web/detection.tsx. Added reason-specific guidance, score margins, applicable fusion checks, feature units and verified PCA contributions. Improved note conflict handling, pending verdicts, permanent closure confirmation and navigation after closure. D25 and D40 unchanged. See [guide and synthetic screenshots](LIVE.md#phase-210--investigation-workspace) and ROADMAP.md.
+
+Tests in tests/test_live.py and scripts/live_demo.py cover review isolation, invalid verdicts, stale edits, annotation gating, cancellation, immutable closure and reopening the saved view. 122 pytest checks passed with the existing Starlette warning. TypeScript and Vite build passed with existing Lucide warnings. Ruff, Prettier, diff, legacy and live Chromium checks passed. Verified all five decision paths across synthetic and validation data. The 425,311-flow validation import matched the reference totals. Expanded mobile evidence fit at 320, 390 and 768 px. No test split rescore, AI calls or other browser engine checks. Next exercise for Phase 2.11: explain why the largest PCA contribution alone cannot establish an attack.
+
+
+## Phase 2.9 | Alert queues
+
+Updated vigil/live.py, web/live.tsx, live.css, system.tsx, tests/test_live.py, scripts/live_demo.py, [queue guide and synthetic screenshots](LIVE.md#phase-29--alert-queues) and ROADMAP.md. Added review status, queue totals, exact endpoint search, reason and protocol filters, optional Open first ordering and view restoration. Restricted family filtering to final alerts. D25 and D39 remain unchanged. Priority is neutral under ARCHITECTURE.md.
+
+121 pytest checks passed with the existing Starlette warning. Build passed with existing Lucide warnings. Fixed a 320 px layout regression caught during development. Live Chromium verified six widths, empty results, queue state, advancing after closure and 425,311 validation flows including second-page ordering and exact ID lookup. Legacy browser and standalone prototype checks passed. No test split rescore. Other browser engines and multi-user edits remain untested. Next exercise for Phase 2.10: follow an anomaly from the queue, compare its PCA score with the cutoff and verify independent review before revealing its annotation.
+
+
+## Phase 2.8 | Dataset import and management
+
+Updated vigil/live.py, web/live.tsx, live.css, tests/test_live.py, scripts/live_demo.py, [local guide and synthetic screenshots](LIVE.md#phase-28--dataset-import-and-management) and ROADMAP.md. Added CSV structure checks and bounded row diagnostics, review before execution, active dataset and storage status, missing-file handling and deletion recovery messages. D25 and D40 unchanged.
+
+120 pytest checks passed including simulated disk and deletion permission failures. Existing Starlette warning. TypeScript and Vite build passed with Lucide warnings. Scoped Ruff and Prettier passed. Legacy and live Chromium walks passed including failed preflight, switching datasets, draft and closure persistence, deletion cancellation and six widths. API and Chromium both matched frozen validation counts for 425,311 flows (83,819 alerts, 6,245 anomaly reviews, 335,247 unflagged). Browser deletion preserved the temporary CSV. No test split rescore. Forced power loss and other browser engines remain untested. Next exercise for Phase 2.9: follow a family-filtered alert into the queue and check status and sort behavior after closing it.
+
+
+## Phase 2.7 | Dashboard implementation
+
+Updated web/live.tsx, live.css, scripts/live_demo.py, [Overview guide and synthetic screenshots](LIVE.md#phase-27--overview) and ROADMAP.md under D25 and D37–D40. Hour and queue links now match the displayed counts. Corrected truncated hour labels in Investigations. No change to inference or retention.
+
+TypeScript and Vite build passed with existing Lucide warnings. 106 pytest checks passed with one Starlette warning. Both Chromium walkthroughs passed. The live walkthrough verified totals, hourly links, family filtering and manual closure with real inference on 150 synthetic flows. Checked horizontal fit at 320, 390, 768, 1024, 1090 and 1280 px with the sample and a simulated 97-hour summary. Scoped Ruff passed after replacing two dict constructors. Full dataset browser performance and other engines remain untested. Next exercise for Phase 2.8: verify that a failed CSV preflight preserves the active import and its investigation progress.
+
+## Phase 2.6 | ML workbench integration
+
+D25 and D40 applied in vigil/live.py, workbench.py, pipeline.py, web/live.tsx and live.css. Added legacy build entry and [local API guide](LIVE.md), tests/test_live.py, scripts/live_demo.py and scripts/verify_live.py. Validation API matched all three totals for 425,311 flows and wrote 38,504,040 bytes in temporary storage. No test rescore. 106 tests passed with existing Starlette warning. Both browser checks and frontend build passed with existing Lucide warnings. Local only. Full-browser load, live AI and fault-injection remain untested. Next exercise: trace open work versus detection totals after a manual review in Overview.
+
+## Phase 2.5 | Connected prototype
+
+[Wireframes and walkthrough](design/PROTOTYPE.md). Added web/prototype.html, prototype.tsx, prototype.css, scenario.ts, wizard.tsx, columns.json, export-prototype.mjs and scripts/prototype.py. Chromium passed both local Vite and self-contained builds after correcting a test that assumed the Closed filter would reset. Checked 72 page/width/font combinations for horizontal overflow. TypeScript, build, scoped Ruff and diff checks passed with existing Lucide bundler warnings. Synthetic session only, no production API, persistence or AI. Next exercise: compare model output with the proposed API for an anomaly-only flow before Phase 2.6.
+
+## Phase 2.4 | Component library
+
+D40 confirmed option B and manual retention. Added web/system.tsx, system.css, components.html, components.tsx, scripts/components.py and [design system](design/SYSTEM.md). Chromium checks passed after correcting narrow hidden header geometry. Tested synthetic draft isolation, empty filters, manual start, cancellation and closure plus 33 viewport/font combinations. Build passed with lucide-react warnings. No production integration or persistence. Next exercise: test whether a closed case should stay visible or advance to the next open case in Phase 2.5.
+
+## Phase 2.3 | All Flows capacity
+
+D39 confirmed tab placement. Updated INFORMATION_ARCHITECTURE.md and added scripts/flow_capacity.py. Two temporary validation measurements agreed on compressed sizes. Scoped Ruff and diff checks passed. No persistent flow store or runtime change. Next exercise: choose whether evidence must survive source removal and define retention before integration.
+
+## Phase 2.3 | Information architecture proposal
+
+Added [navigation and page content](INFORMATION_ARCHITECTURE.md) for owner review. Compared the static header with inference fields and the review lock. No runtime changes or browser tests. Next exercise: trace a PCA-only case through Open, saved draft and Closed. Confirm the page structure before implementation.
+
+## Phase 2.2 | Wordmark and spacing
+
+D38. Updated docs/design/investigation.html, desktop and mobile PNG previews and design notes. Chromium checked 11 widths from 320 to 1920 px at 100%, 150% and 200% root font sizes including long endpoint text. No page overflow or tested sibling collisions. Static study only. Next exercise: identify which fields must stay visible in a narrow queue.
+
+## Phase 2.2 | Visual direction
+
+D37 recorded. Added docs/design/README.md, investigation.html and investigation.png. Inspected a static Chromium render at 1280 px wide with synthetic content. No interaction, accessibility or mobile validation. No application changes. Next exercise: identify essential fields for attack and review-only flows before fixing navigation.
+
+## Phase 2.1 | UI and UX audit
+
+[Audit and reproduction](UI_UX_AUDIT.md). D05 and D25 preserved. Frontend build passed with lucide-react directive warnings. Extended synthetic Chromium walkthrough passed the original assertions and reproduced lost drafts and an out-of-filter active detail. No runtime changes, live AI or large queue test. Next exercise: sketch the two queue types and safe review transitions.
+
+## Phase 1.11 A–D | Offline ML 1.0.0 · 23 December 2026
+
+D36. Added vigil/bundle.py, pipeline.py, benchmark.py, tests/test_pipeline.py and [audit](MODEL_AUDIT.md), [model card](MODEL_CARD.md), [reproduction](REPRODUCIBILITY.md) and linked evidence. Updated the single notebook in place. Partition verification passed, all 425,311 validation decisions matched, 104 tests passed (existing Starlette deprecation), scoped Ruff and diff checks passed. Notebook executed all 29 cells locally with a kernel TCP encryption warning. Outputs cleared. No test rescore, app migration or publication. Next exercise: distinguish attack alerts from review-only cases in the UI while retaining the analyst lock.
+
+## Phase 1.10 | Frozen benchmark
+
+Added vigil/end_to_end.py, tests/test_end_to_end.py, shared partition_tables in phase_features.py and [evaluation](EVALUATION.md) with evaluation_lock.json and evaluation_results.json. Corrected a validation manifest key error before test scoring. Validation replay matched D35. Test used once, no tuning. Fusion lost nine true alerts, PCA surfaced two gate misses, 17 attacks missed overall. Checked matrix and queue totals. 101 tests passed with one existing Starlette warning. Scoped Ruff and diff checks passed. No app changes or publishing. Next exercise for Phase 1.11: document why aggregate recall hides Botnet losses and retain this benchmark unchanged.
+
+## Phase 1.9 | Decision fusion · 22 December 2026
+
+Added vigil/fusion.py, tests/test_fusion.py and [D35 results](FUSION.md) with fusion_results.json. Saved policy replay matched validation metrics. 99 tests passed with one existing Starlette warning. Scoped Ruff and diff checks passed. No test access, publishing or app integration. 373 benign attack alerts plus 6,245 anomaly reviews remain. Next exercise: score the frozen pipeline once and compare queue burden with attack recall.
+
+## Phase 1.8 | Anomaly optimization · 22 December 2026
+
+Added vigil/anomaly.py, tests/test_anomaly.py and [results](ANOMALY.md) with anomaly_results.json. D34 covers 169 operating points. Reload matched 425,311 decisions. 97 tests passed with one existing Starlette warning. Scoped Ruff and diff checks passed. No test access, deployment or publishing. PCA recovered zero misses. K-Means recovered one with 2,768 additional false positives. Next exercise: compare fusion to the gate alone at matched false alarm budgets.
+
+## Phase 1.7 | Attack family classifier · 22 December 2026
+
+Added vigil/family.py, tests/test_family.py and [results](FAMILY.md) with family_results.json. D33 follows eight fits and three probability options each. Reload matched all 84,012 routed decisions. 94 tests passed with one existing Starlette warning. Scoped Ruff and diff checks passed. No test partition access, app changes or publishing. Botnet precision remains 51.69% after routing. Next exercise for Phase 1.8: count extra attacks recovered and extra false alarms from the independent detector.
+
+## Phase 1.6 | Binary classifier · 22 December 2026
+
+Added vigil/binary.py, tests/test_binary.py and [validation evidence](BINARY.md) with binary_results.json under D32. Six fits and three probability options each. Reloaded gate matched all 425,311 validation decisions. 92 tests passed with one existing Starlette warning. Scoped Ruff and diff checks passed. No test partition access, app integration or publishing. Topology sensitivity remains high. Next exercise for Phase 1.7: explain why three Stage 1 misses must count in end-to-end family evaluation.
+
+## Phase 1.4–1.5 | Development feature selection
+
+[Evidence](FEATURE_SELECTION.md) and [ordered lists](feature_sets.json). Added vigil/phase_features.py, selection.py, confirm.py, feature_report.py, selected.py and tests/test_phase_features.py. All five feature table row orders matched their locked inputs. Confirmed 36 candidates across three seeds after 43 screening fits. Verified finite validation matrices with 40, 24 and 60 columns. No test evaluation, deployment change or notebook duplication. Binary scope sensitivity and zero incremental anomaly recovery at seed 42 remain concerns. Next exercise: explain why similar capture conditions can inflate validation performance, then compare Phase 1.6 classifiers under fixed features.
+
+## Phase 1.3 | Grouped split frozen
+
+[Split v1](PHASE1_SPLIT.md) · Added vigil/partition.py and tests/test_partition.py. Verified all four local files against the preview, compared every row hash with the source, checked zero session and fingerprint overlap, and repeated verification without modifying outputs. 80 tests passed with one existing test-client deprecation warning. No training or publishing. Next exercise: identify which feature statistics must be fitted on training alone and build causal context separately per fold.
+
+## Phase 1.3 | Calibration eligibility
+
+[D28](DECISIONS.md) preserves observed frequencies. Reproduced the split preview with 283,251 binary, 55,896 family and 223,392 anomaly calibration flows. No cross-partition group or fingerprint overlap. Counts remain provisional. Next exercise: distinguish true labels for calibration from Stage 1 predictions for end-to-end evaluation.
+
+## Phase 1.3 | Mixed-session eligibility
+
+[D27](DECISIONS.md) records the owner's 5/2/0 example. The preview includes 23,951 BENIGN training flows from mixed sessions. Exclude these from anomaly fitting. No assignments frozen. Next exercise: decide how to handle a benign flow passed to Stage 2 by a false positive during evaluation.
+
+## Phase 1.3 | Split feasibility preview
+
+Run `uv run --locked python -m scripts.split_preview`. On 2,830,581 retained rows the read-only 60/10/15/15 group preview stratifies by day, original attack label and mixed status (seed 42). Train, calibration, validation and test contain 1,697,310 / 283,251 / 425,311 / 424,709 rows. All six families occur in each. Zero crossing groups or full-record fingerprints. SQL injection has only one test group. 1,834 of 2,007 Web Attack groups are mixed. Keep mixed groups intact with per-flow targets for supervised work and exclude them from normal-only fitting and calibration. A grouped comparison shares days across partitions and cannot prove future-day generalization. Temporal evaluation remains separate. No assignments persisted or models trained. Next exercise: identify which rows of a mixed training group are eligible for each branch.
+
+## Phase 1.2 | D26 exclusions applied
+
+Reconciled the archive and generated data/phase1/flows.parquet with 2,830,581 records. Excluded 36 Infiltration and 11 Heartbleed rows across all new experiment paths. Preserved the benign row sharing an affected group. Updated label mapping, scope guards, experiment inputs, cache signature, notebook scope note and count check. Previous results are historical. No retraining. Next exercise: verify session and fingerprint disjointness on the retained rows in Phase 1.3.
+
+## Phase 1.2 | Label audit and proposed mapping
+
+[Audit report](LABEL_AUDIT.md) · vigil/label_audit.py and tests/test_label_audit.py. Reconciled all eight CSVs with the accepted cache. Four mapping tests passed. Eight reporting families proposed. One Heartbleed group prevents session-disjoint known-class evaluation. No split, model or notebook changes. Next exercise: explain why splitting those eleven records by row would leak session information, then review the withheld-class proposal.
+
+## Phase 1 | Architecture locked
+
+[D25](DECISIONS.md) records the owner's choice. Updated ARCHITECTURE.md, PROJECT_BASELINE.md, AGENTS.md and ROADMAP.md. The current workbench still uses anomaly scoring. No training or inference changes. Next exercise: distinguish attacks flagged by either branch from attacks assigned the correct family. Verify joint misses and false alerts on a shared session-disjoint evaluation set.
+
+## Phase 1 | Hybrid detection design
+
+[D24](DECISIONS.md) adds a supervised research track. Checked data/sprint2/flows.parquet by label, day and session group. All 14 attack labels occur on a single day each. Heartbleed has 11 rows in one group. The existing normal-only training partition cannot train an attack classifier. Next exercise: design separate session-disjoint known-class and withheld-class experiments. No classifier trained or deployed.
+
+## Phase 1 | CICIDS-2017 scope
+
+[D23](DECISIONS.md) supersedes the immediate adapter exercise below. Updated the roadmap only for the current experiment scope. No detector changes. Next exercise: compare D-hybrid per-label recall with and without DoS Hulk to identify coverage gaps before adding features.
+
+## Phase 1 | Source-independent flow design
+
+[Decision D22](DECISIONS.md) records the architecture choice. Inspected vigil/mapping.py and vigil/workbench.py. Generic mapping covers duration and directional packet counts for the synthetic detector. D-hybrid still requires the CIC schema. Next exercise: distinguish missing reverse traffic measurements from observed zero packets, then compare units, direction and clock precision across candidate sources.
+
+## Phase 1 | Window benchmark
+
+Compared all four strategies against the previous-minute control in [the window report](WINDOW_BENCHMARK.md). Added vigil/windows.py and tests/test_windows.py and extracted the existing endpoint join in vigil/context.py. Fifteen measured runs, a minute-resolution control and 69 passing tests. No notebook or deployed model changes. The clock resolution prevents ranking sub-minute burst detection. Next exercise: explain why the 10-second window is empty and decide how to validate against a seconds-resolution capture.
+
+## Phase 1 | Feature engineering review
+
+Checked the frozen D-hybrid bundle against vigil/improve.py and vigil/context.py. The forest takes 30 fields. Only pair_starts and pair_ports directly adjust its score. Their training P99 values are 518 and 21. Keeping one validation flow fixed and varying synthetic preceding-minute history from 100 starts on one port to 100 starts on 50 ports changed the score from 0.38143 to 0.53768. This is a sensitivity check only. Seven improvement tests passed. No model or notebook changes.
+
+Next exercise: predict how port diversity changes the alert decision and identify a benign explanation. Independent evaluation remains open.
+
 ## 21 December 2026 | Offline workbench release candidate
 
 Implemented the [investigation workflow](../README.md) in vigil/workbench.py and web/. Added a synthetic CSV, API tests, scripts/demo.py, screenshot, recording and CI configuration. The application separates practice scoring from the optional D-hybrid bundle. SQLite retains reviews after restart. Labels and event time remain hidden during open independent reviews.

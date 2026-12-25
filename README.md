@@ -2,7 +2,9 @@
 
 Vigil is a single-analyst workbench for offline network flow investigations. Import a CSV, inspect anomaly evidence, save notes, record a verdict and compare it with an optional annotation. The analyst owns the decision.
 
-![Synthetic investigation in Vigil](docs/workbench.png)
+[ML 1.0.0 model card](docs/MODEL_CARD.md) · [Offline inference](docs/INFERENCE.md) · [Reproduction](docs/REPRODUCIBILITY.md) · [Audit](docs/MODEL_AUDIT.md)
+
+![ML workbench with synthetic data](docs/design/live-overview.png)
 
 [Watch the synthetic walkthrough](docs/demo.webm) · [Architecture](docs/ARCHITECTURE.md) · [Experiment report](docs/SPRINT_2_1.md)
 
@@ -14,10 +16,15 @@ Use Python 3.12, uv, Node 24 and pnpm 12.29. Run from the repository root.
 uv sync --locked
 pnpm --dir web install --frozen-lockfile
 pnpm --dir web build
-uv run --locked uvicorn vigil.workbench:create_app --factory --host 127.0.0.1 --port 8000
+export POLARS_MAX_THREADS=4 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+uv run --locked uvicorn vigil.workbench:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Open [Vigil](http://127.0.0.1:8000). Keep the service on loopback on a trusted single-user machine. There is no login, tenant isolation or database encryption. SQLite stores alerts, annotations, review text and import reports in data/vigil.sqlite. Protect that directory and retain the original CSV privately. The browser sends its decoded text to the local service. Source hashes use the UTF-8 encoding of that text. Record numbers include the header as record 1.
+Open [Vigil](http://127.0.0.1:8000). Keep the service on loopback on a trusted single-user machine. There is no login, tenant isolation or database encryption. The main UI requires the trusted local ML 1.0.0 bundle. See [live integration and tests](docs/LIVE.md). Select Import CSV → Use synthetic sample → Run analysis. Metadata, 98 features, results and reviews persist locally until deletion. The source CSV is not retained.
+
+## Legacy workbench
+
+The original walkthrough below uses [legacy mode](http://127.0.0.1:8000/legacy.html). It remains available without the private ML bundle. SQLite stores alerts, annotations, review text and import reports in data/vigil.sqlite. Protect that directory and retain the original CSV privately. The browser sends its decoded text to the local service. Source hashes use the UTF-8 encoding of that text. Record numbers include the header as record 1.
 
 ## First investigation
 
@@ -62,7 +69,7 @@ uv run --locked pytest -q
 uv run --locked python -m vigil.sprint2
 ```
 
-The command trains and evaluates 20 configurations using the local archive. It prints the output folder. Keep data, reports and model files local. The notebook also runs this workflow if no compatible reports exist. Generate Sprint 2.1 reports separately before executing the final notebook section.
+The command trains and evaluates 20 configurations using the local archive. It prints the output folder. Keep data, reports and model files local. This is the historical Sprint 2 workflow. The current notebook reads aggregate evidence.
 
 ## Reproduce the initial audit
 
@@ -105,4 +112,4 @@ uv sync --locked
 uv run --locked python -m ipykernel install --user --name vigil --display-name "Python (Vigil)"
 ```
 
-Open [01 / Data exploration](notebooks/01_data_exploration.ipynb), select **Python (Vigil)** and use **Run All**. The initial synthetic check expects two accepted and two rejected records. The remaining cells require the local archive in Downloads or a VIGIL_CSV_ZIP path. Open the project folder in VS Code so it can discover .venv. Re-register the kernel if the checkout moves. Clear outputs before committing. Keep real data local.
+Open [01 / Data exploration](notebooks/01_data_exploration.ipynb), select **Python (Vigil)** and use **Run All**. The Phase 1 report uses aggregate files in docs and requires no private archive. Open the project folder in VS Code so it can discover .venv. Re-register the kernel if the checkout moves. Clear outputs before committing. Keep real data local.

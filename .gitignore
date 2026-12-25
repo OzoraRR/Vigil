@@ -16,3 +16,4 @@ web/dist/
 *.sqlite*
 .ruff_cache/
 logs/
+artifacts/

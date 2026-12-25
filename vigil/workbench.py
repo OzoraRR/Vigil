@@ -384,6 +384,10 @@ def create_app(path=ROOT / "data/vigil.sqlite"):
             )
             return result
 
+    from vigil.live import api
+
+    app.include_router(api(path))
+
     if (ROOT / "web/dist").exists():
         app.mount("/", StaticFiles(directory=ROOT / "web/dist", html=True))
     return app

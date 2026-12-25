@@ -2,23 +2,30 @@
 
 The implemented path uses React, a loopback FastAPI service and SQLite. The offline pipeline produces the optional D-hybrid bundle. The diagram includes planned retrieval and curated references. The current assistant cites feature keys only. The contracts below describe design goals. See the [verified scope](../README.md) for current limits.
 
-## Data flow
+## Locked detection design
+
+[D25](DECISIONS.md) fixes the target workflow. The current workbench implements anomaly scoring and investigation. The [ML workbench](LIVE.md) now runs supervised classification, PCA and decision fusion locally. Historical profiles remain isolated.
 
 ```mermaid
-flowchart LR
-  CSV[Flow CSV] --> V[Map and validate]
-  V --> F[Canonical flows]
-  F --> T[Offline training and calibration]
-  T --> M[Versioned model bundle]
-  F --> S[Score flows]
-  M --> S
-  S --> A[Alerts and statistical context]
-  A --> W[Analyst workspace]
-  A --> L[Optional local triage]
-  K[Curated references] --> L
-  L --> W
-  W --> N[Notes and verdicts]
+flowchart TD
+  CSV[Network flow CSV] --> V[Map and validate]
+  V --> F[Feature engineering and selection]
+  F --> B[Binary classifier]
+  F --> A[Anomaly detector]
+  B -->|ATTACK| C[Attack family classifier]
+  B -->|BENIGN| D[Decision fusion]
+  C --> D
+  A --> D
+  D --> R[Benign or unflagged record]
+  D --> W[Investigation queue with evidence]
+  W --> N[Analyst notes and verdict]
+  W -.-> L[Optional local assistance subject to review mode]
+  L -.-> N
 ```
+
+Retain the binary decision and confidence at fusion. A BENIGN result skips only the family classifier. A conflicting anomaly remains visible for review without an inferred attack family. A binary false positive can receive a spurious family label. A normal anomaly score cannot prove innocence. Both detectors may miss the same attack. Preserve the independent-review lock until verdict.
+
+Measure binary false negatives and false positives, conditional family accuracy, end-to-end correct family recall, additional attacks surfaced by anomaly detection, joint misses and total false alerts on the same session-disjoint evaluation rows. Count each flow once. Keep thresholds experimental until verified.
 
 A single backend owns ingestion, scoring, investigation and reporting. The browser communicates through an API. Training runs separately. Store large flow batches in Parquet and investigation records in SQLite. Keep private data and generated models outside version control.
 
@@ -28,7 +35,7 @@ Each adapter specifies required columns, aliases, source units, conversions, dat
 
 For example, 1,500,000 microseconds and 1.5 seconds should map to the same duration when seconds are the canonical unit. Never guess the unit from the number alone.
 
-Separate feature values from flow identity, addresses, ports, timestamps and labels. Keep original event time distinct from processing time. Restrict labels to evaluation and explicit learning review. Show an unevaluated-source warning when a new mapping has no performance evidence.
+Separate feature values from flow identity, addresses, ports, timestamps and labels. Keep original event time distinct from processing time. Use labels for supervised targets, split controls, evaluation and explicit learning review. Exclude labels from input features and assistant prompts. Show an unevaluated-source warning when a new mapping has no performance evidence.
 
 ## Detection and evaluation
 

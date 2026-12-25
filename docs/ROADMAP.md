@@ -4,6 +4,18 @@ Target · 31 December 2026 · Asia/Jakarta · [D20](DECISIONS.md)
 
 Work in order as time permits. Record verified results, blockers and the next executable step in [progress](PROGRESS.md) after each session. Keep technical review and tests throughout delivery. Defer guided exercises until after upload.
 
+## Phase 2 · UI/UX
+
+[Design system](design/SYSTEM.md) available in isolation. [Connected Phase 2.5 prototype](design/PROTOTYPE.md) verified with synthetic data. [Phase 2.6 live integration](LIVE.md) verified locally. [Phase 2.7 Overview](LIVE.md#phase-27--overview) verified locally. [Phase 2.8 dataset import and management](LIVE.md#phase-28--dataset-import-and-management) verified locally. [Phase 2.9 alert queues](LIVE.md#phase-29--alert-queues) verified locally. [Phase 2.10 investigation workspace](LIVE.md#phase-210--investigation-workspace) verified locally. Next is Phase 2.11 model intelligence.
+
+## Phase 1 refinement · CICIDS-2017 only
+
+[Phase 1.4 and 1.5 feature sets](FEATURE_SELECTION.md) are selected for development. [Phase 1.6 binary gate](BINARY.md) selected. [Phase 1.7 family classification](FAMILY.md) evaluated under D29. [Phase 1.8 anomaly optimization](ANOMALY.md) evaluated. [Phase 1.9 decision fusion](FUSION.md) selected. [Phase 1.10 evaluation](EVALUATION.md) recorded. Test has been used. [Phase 1.11 A–D](MODEL_AUDIT.md) verified locally. Next is UI/UX review with the offline inference contract.
+
+[Phase 1.3 grouped partitions](PHASE1_SPLIT.md) are locked under D30. Phase 1.4 uses these files for feature engineering.
+
+Exclude Infiltration and Heartbleed throughout all new experiments under D26. Follow [D23 and D25](DECISIONS.md). Keep the [architecture fixed](ARCHITECTURE.md#locked-detection-design). Evaluate the supervised stages on session-disjoint labeled partitions and measure joint errors on common evaluation rows. Retain D-hybrid and previous-minute context as controls. Compare feature groups on the same temporal split using macro recall, per-class recall, false positives and runtime. Defer sub-minute experiments due to [timestamp precision](WINDOW_BENCHMARK.md). Keep Friday as historical replay. Independent cross-source evaluation remains open.
+
 ## Delivery sequence
 
 21 December · A local implementation now covers the investigation path. See [progress](PROGRESS.md) for checks and limitations. Optional live model benchmarking requires an installed runtime. The guided review remains scheduled after upload.

@@ -8,12 +8,12 @@ from pathlib import Path
 
 import polars as pl
 
-from vigil import experiment, review, splits
+from vigil import experiment, review, scope, splits
 
 
 def signature():
     digest = sha256()
-    for module in (splits, experiment, review):
+    for module in (splits, experiment, review, scope):
         digest.update(Path(module.__file__).read_bytes())
     return digest.hexdigest()
 

@@ -1,0 +1,344 @@
+{
+  "winner": "combined",
+  "results": {
+    "gate": {
+      "fp": 566,
+      "fn": 3,
+      "recall": 0.9999640498987405,
+      "fpr": 0.0016556388250229626,
+      "lost": 0,
+      "bot_benign": 270,
+      "bot_other": 1,
+      "bot_precision": 0.5169340463458111,
+      "bot_recall": 1.0,
+      "family_correct": 83429,
+      "review_fp": 6245,
+      "recovered": 0,
+      "joint_misses": 3,
+      "queue_fp": 6811,
+      "queue_fpr": 0.019923243882034272
+    },
+    "agreement": {
+      "fp": 6,
+      "fn": 10760,
+      "recall": 0.8710589701494326,
+      "fpr": 1.755094160801727e-05,
+      "lost": 10757,
+      "bot_benign": 0,
+      "bot_other": 1,
+      "bot_precision": 0.8,
+      "bot_recall": 0.013793103448275862,
+      "family_correct": 72682,
+      "review_fp": 6245,
+      "recovered": 0,
+      "joint_misses": 10760,
+      "queue_fp": 6251,
+      "queue_fpr": 0.018285155998619327
+    },
+    "global_05": {
+      "fp": 182,
+      "fn": 92,
+      "recall": 0.9988975302280435,
+      "fpr": 0.0005323785621098572,
+      "lost": 89,
+      "bot_benign": 3,
+      "bot_other": 1,
+      "bot_precision": 0.9811320754716981,
+      "bot_recall": 0.7172413793103448,
+      "family_correct": 83340,
+      "review_fp": 6245,
+      "recovered": 0,
+      "joint_misses": 92,
+      "queue_fp": 6427,
+      "queue_fpr": 0.018799983619121167
+    },
+    "binary": {
+      "fp": 517,
+      "fn": 3,
+      "recall": 0.9999640498987405,
+      "fpr": 0.0015123061352241547,
+      "lost": 0,
+      "bot_benign": 270,
+      "bot_other": 1,
+      "bot_precision": 0.5169340463458111,
+      "bot_recall": 1.0,
+      "family_correct": 83429,
+      "review_fp": 6245,
+      "recovered": 0,
+      "joint_misses": 3,
+      "queue_fp": 6762,
+      "queue_fpr": 0.019779911192235464,
+      "cross_check": {
+        "fp": 522,
+        "fn": 4,
+        "recall": 0.999952066531654,
+        "fpr": 0.0015269319198975026,
+        "lost": 1,
+        "bot_benign": 270,
+        "bot_other": 1,
+        "bot_precision": 0.5169340463458111,
+        "bot_recall": 1.0,
+        "family_correct": 83428,
+        "review_fp": 6245,
+        "recovered": 0,
+        "joint_misses": 4,
+        "queue_fp": 6767,
+        "queue_fpr": 0.019794536976908812
+      },
+      "rules": {
+        "Botnet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Brute Force": [
+          0.025,
+          0,
+          0,
+          0
+        ],
+        "DDoS": [
+          0.4,
+          0,
+          0,
+          0
+        ],
+        "DoS": [
+          0.8,
+          0,
+          0,
+          0
+        ],
+        "Reconnaissance": [
+          0.025,
+          0,
+          0,
+          0
+        ],
+        "Web Attack": [
+          0.1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "confidence": {
+      "fp": 547,
+      "fn": 3,
+      "recall": 0.9999640498987405,
+      "fpr": 0.0016000608432642411,
+      "lost": 0,
+      "bot_benign": 256,
+      "bot_other": 1,
+      "bot_precision": 0.5301645338208409,
+      "bot_recall": 1.0,
+      "family_correct": 83429,
+      "review_fp": 6245,
+      "recovered": 0,
+      "joint_misses": 3,
+      "queue_fp": 6792,
+      "queue_fpr": 0.019867665900275548,
+      "cross_check": {
+        "fp": 548,
+        "fn": 5,
+        "recall": 0.9999400831645676,
+        "fpr": 0.0016029860001989106,
+        "lost": 2,
+        "bot_benign": 256,
+        "bot_other": 1,
+        "bot_precision": 0.5301645338208409,
+        "bot_recall": 1.0,
+        "family_correct": 83428,
+        "review_fp": 6245,
+        "recovered": 0,
+        "joint_misses": 5,
+        "queue_fp": 6793,
+        "queue_fpr": 0.01987059105721022
+      },
+      "rules": {
+        "Botnet": [
+          0,
+          0.999,
+          0,
+          0
+        ],
+        "Brute Force": [
+          0,
+          0.995,
+          0,
+          0
+        ],
+        "DDoS": [
+          0,
+          0.999,
+          0,
+          0
+        ],
+        "DoS": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Reconnaissance": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Web Attack": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "support": {
+      "fp": 377,
+      "fn": 3,
+      "recall": 0.9999640498987405,
+      "fpr": 0.0011027841643704184,
+      "lost": 0,
+      "bot_benign": 177,
+      "bot_other": 1,
+      "bot_precision": 0.6196581196581197,
+      "bot_recall": 1.0,
+      "family_correct": 83429,
+      "review_fp": 6245,
+      "recovered": 0,
+      "joint_misses": 3,
+      "queue_fp": 6622,
+      "queue_fpr": 0.019370389221381727,
+      "cross_check": {
+        "fp": 385,
+        "fn": 3,
+        "recall": 0.9999640498987405,
+        "fpr": 0.0011261854198477749,
+        "lost": 0,
+        "bot_benign": 178,
+        "bot_other": 1,
+        "bot_precision": 0.6183368869936035,
+        "bot_recall": 1.0,
+        "family_correct": 83429,
+        "review_fp": 6245,
+        "recovered": 0,
+        "joint_misses": 3,
+        "queue_fp": 6630,
+        "queue_fpr": 0.019393790476859084
+      },
+      "rules": {
+        "Botnet": [
+          0,
+          0,
+          0.02,
+          0.3
+        ],
+        "Brute Force": [
+          0.025,
+          0,
+          0.015,
+          0.6
+        ],
+        "DDoS": [
+          0.4,
+          0,
+          0,
+          0
+        ],
+        "DoS": [
+          0.8,
+          0,
+          0,
+          0
+        ],
+        "Reconnaissance": [
+          0.025,
+          0,
+          0,
+          0
+        ],
+        "Web Attack": [
+          0.1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "combined": {
+      "fp": 373,
+      "fn": 3,
+      "recall": 0.9999640498987405,
+      "fpr": 0.0010910835366317402,
+      "lost": 0,
+      "bot_benign": 175,
+      "bot_other": 1,
+      "bot_precision": 0.6223175965665236,
+      "bot_recall": 1.0,
+      "family_correct": 83429,
+      "review_fp": 6245,
+      "recovered": 0,
+      "joint_misses": 3,
+      "queue_fp": 6618,
+      "queue_fpr": 0.01935868859364305,
+      "cross_check": {
+        "fp": 381,
+        "fn": 3,
+        "recall": 0.9999640498987405,
+        "fpr": 0.0011144847921090966,
+        "lost": 0,
+        "bot_benign": 175,
+        "bot_other": 1,
+        "bot_precision": 0.6223175965665236,
+        "bot_recall": 1.0,
+        "family_correct": 83429,
+        "review_fp": 6245,
+        "recovered": 0,
+        "joint_misses": 3,
+        "queue_fp": 6626,
+        "queue_fpr": 0.019382089849120404
+      },
+      "rules": {
+        "Botnet": [
+          0,
+          0.999,
+          0.02,
+          0.2
+        ],
+        "Brute Force": [
+          0.025,
+          0.995,
+          0.015,
+          0.6
+        ],
+        "DDoS": [
+          0.4,
+          0,
+          0,
+          0
+        ],
+        "DoS": [
+          0.8,
+          0,
+          0,
+          0
+        ],
+        "Reconnaissance": [
+          0.025,
+          0,
+          0,
+          0
+        ],
+        "Web Attack": [
+          0.1,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+.proto nav {
+  flex: 1;
+}
+.proto .mast {
+  gap: 12px 40px;
+}
+.proto .metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.proto .metrics button {
+  text-align: left;
+  border: 0;
+  padding: 8px 0;
+  color: var(--subtle);
+}
+.proto .metrics strong {
+  display: block;
+  font: 2rem/1.4 var(--mono);
+  color: var(--text);
+}
+.proto .metrics button:hover strong {
+  color: var(--mint);
+}
+.proto .plot svg {
+  width: 100%;
+  height: 145px;
+  display: block;
+}
+.proto .ticks {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+}
+.proto .ticks button,
+.proto .family {
+  border: 0;
+  padding: 0;
+}
+.proto .ticks button {
+  font: 0.875rem var(--mono);
+  color: var(--subtle);
+}
+.proto .family {
+  display: grid;
+  align-items: center;
+  grid-template-columns: min(50%, 10rem) 1fr 3rem;
+  width: 100%;
+  text-align: left;
+  min-height: 36px;
+}
+.proto .family i {
+  height: 5px;
+  background: var(--mint);
+}
+.proto .family code {
+  text-align: right;
+}
+.proto dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+}
+.proto dt {
+  color: var(--subtle);
+}
+.proto dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--mono);
+}
+.proto .tabs {
+  padding: 16px 0 0;
+}
+.proto footer {
+  padding-top: 20px;
+}
+.proto .wizard {
+  max-width: 44rem;
+  margin: auto;
+}
+.proto .wizard .bar,
+.proto .history {
+  padding-bottom: 12px;
+}
+.proto .back {
+  display: none;
+}
+.proto summary {
+  padding: 4px 0;
+}
+.proto .split section {
+  gap: 12px;
+}
+.proto .history button {
+  text-align: left;
+}
+@media (max-width: 68rem) {
+  .proto .show-detail .split section:first-child,
+  .proto .show-list .split section + section {
+    display: none;
+  }
+  .proto .back {
+    display: block;
+    justify-self: start;
+  }
+}
+@media (max-width: 50rem) {
+  .proto .mast {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .proto nav {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .proto .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .proto .choices {
+    gap: 0 14px;
+  }
+  .proto .tabs {
+    padding-bottom: 8px;
+  }
+  .proto .plot svg {
+    height: 100px;
+  }
+}
+.proto .plot {
+  position: relative;
+  padding-left: 2rem;
+}
+.proto .scale {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.proto .scale small {
+  font: 0.8rem var(--mono);
+}
+@media (max-width: 35rem) {
+  .proto .ticks button {
+    font-size: 0.75rem;
+  }
+}

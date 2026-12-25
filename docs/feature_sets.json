@@ -1,0 +1,664 @@
+{
+  "version": "phase1-v1",
+  "scope": "CICIDS-2017 grouped validation only",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "cap": 0.02,
+  "tolerance": {
+    "binary": 0.002,
+    "family": 0.001,
+    "anomaly": 0.005
+  },
+  "branches": {
+    "binary": {
+      "candidate": "compact40",
+      "features": [
+        "dst_scope_private",
+        "svc_dns",
+        "dst_scope_global",
+        "proto_tcp",
+        "proto_udp",
+        "band_system",
+        "dir_response",
+        "bwd_mean",
+        "byte_ratio",
+        "src_scope_private",
+        "dir_request",
+        "dir_unknown",
+        "svc_other",
+        "bwd_std",
+        "bwd_min",
+        "urg",
+        "band_user",
+        "psh",
+        "packet_ratio",
+        "length_mean",
+        "src_scope_global",
+        "avg_bytes",
+        "length_std",
+        "svc_web",
+        "iat_std",
+        "fwd_packets",
+        "band_dynamic",
+        "total_bytes",
+        "ack",
+        "fwd_bytes",
+        "iat_max",
+        "bwd_max",
+        "bwd_packets",
+        "iat_mean",
+        "bwd_bytes",
+        "fwd_iat_std",
+        "fwd_max",
+        "total_packets",
+        "fwd_std",
+        "fwd_iat"
+      ],
+      "context_bonus": [],
+      "per_family_mean_recall": {
+        "Botnet": 0.9747126436781609,
+        "Brute Force": 0.9993574297188755,
+        "DDoS": 1.0,
+        "DoS": 0.9999911737188653,
+        "Reconnaissance": 0.9999580501719942,
+        "Web Attack": 0.9969512195121951
+      },
+      "comparison": [
+        {
+          "name": "network",
+          "n": 65,
+          "score": 0.9954558391538408,
+          "minimum": 0.9949493465530829,
+          "worst_fpr": 0.0022786972521075754,
+          "avg_recall": 0.9998841607848307,
+          "us": 0.8445984773493475,
+          "fit_s": 9.99504146299978
+        },
+        {
+          "name": "compact40",
+          "n": 40,
+          "score": 0.9951617528000152,
+          "minimum": 0.9948068558461324,
+          "worst_fpr": 0.002269921781303567,
+          "avg_recall": 0.9998681829620487,
+          "us": 0.7070420280688279,
+          "fit_s": 9.993067495000105
+        },
+        {
+          "name": "compact24",
+          "n": 24,
+          "score": 0.9458472900147559,
+          "minimum": 0.9415272730614714,
+          "worst_fpr": 0.0023810777448210097,
+          "avg_recall": 0.9988016632913516,
+          "us": 0.7525937255318756,
+          "fit_s": 8.210352464999687
+        },
+        {
+          "name": "compact12",
+          "n": 12,
+          "score": 0.945470196103517,
+          "minimum": 0.9430347932178611,
+          "worst_fpr": 0.019829638860124846,
+          "avg_recall": 0.9987577242787011,
+          "us": 0.5805067867984169,
+          "fit_s": 6.670486978000099
+        },
+        {
+          "name": "portable40",
+          "n": 40,
+          "score": 0.842831072909215,
+          "minimum": 0.8421018281567276,
+          "worst_fpr": 0.018337808823443377,
+          "avg_recall": 0.9958457660766855,
+          "us": 1.054919804566337,
+          "fit_s": 14.028580740000052
+        },
+        {
+          "name": "portable24",
+          "n": 24,
+          "score": 0.8400345187895857,
+          "minimum": 0.8387918365947266,
+          "worst_fpr": 0.021107932440575437,
+          "avg_recall": 0.9952465977223613,
+          "us": 0.7161783706509495,
+          "fit_s": 11.038931129000048
+        },
+        {
+          "name": "service",
+          "n": 60,
+          "score": 0.8396599271448925,
+          "minimum": 0.8390324345772108,
+          "worst_fpr": 0.01960440177615529,
+          "avg_recall": 0.9954063759501811,
+          "us": 0.9422756782684516,
+          "fit_s": 11.571052772000257
+        },
+        {
+          "name": "full",
+          "n": 95,
+          "score": 0.8239850853563168,
+          "minimum": 0.7901289728867337,
+          "worst_fpr": 8.190439417074726e-05,
+          "avg_recall": 0.8415639092939001,
+          "us": 1.3598404532221748,
+          "fit_s": 15.687576103999618
+        },
+        {
+          "name": "portable12",
+          "n": 12,
+          "score": 0.8020116462049766,
+          "minimum": 0.8014787098066747,
+          "worst_fpr": 0.07395089246538077,
+          "avg_recall": 0.9858636212936444,
+          "us": 0.6941930845896827,
+          "fit_s": 7.560918087000118
+        },
+        {
+          "name": "flow",
+          "n": 30,
+          "score": 0.748608917128925,
+          "minimum": 0.7483731957649532,
+          "worst_fpr": 0.034004949365533464,
+          "avg_recall": 0.9884720008628025,
+          "us": 0.8490737718980512,
+          "fit_s": 11.241790671000217
+        }
+      ],
+      "stress_fpr_seed42": 0.20927742773399793
+    },
+    "family": {
+      "candidate": "portable24",
+      "features": [
+        "svc_web",
+        "svc_other",
+        "dir_request",
+        "byte_ratio",
+        "svc_transfer",
+        "dir_unknown",
+        "svc_remote",
+        "length_mean",
+        "duration_s",
+        "fwd_iat",
+        "ack",
+        "fwd_iat_std",
+        "packet_ratio",
+        "psh",
+        "bwd_packets",
+        "iat_max",
+        "idle_mean",
+        "fwd_max",
+        "avg_bytes",
+        "bwd_max",
+        "fwd_bytes",
+        "urg",
+        "bwd_mean",
+        "iat_std"
+      ],
+      "context_bonus": [],
+      "per_family_mean_recall": {
+        "Botnet": 1.0,
+        "Brute Force": 1.0,
+        "DDoS": 0.9999477861319966,
+        "DoS": 0.9998234743773059,
+        "Reconnaissance": 0.999580501719943,
+        "Web Attack": 0.9939024390243902
+      },
+      "comparison": [
+        {
+          "name": "compact40",
+          "n": 40,
+          "score": 0.9979130473271284,
+          "minimum": 0.997908675371353,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.7449282316151793,
+          "fit_s": 0.9471417119998478
+        },
+        {
+          "name": "network",
+          "n": 58,
+          "score": 0.9979092454499989,
+          "minimum": 0.9979086760788775,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.7787173003831304,
+          "fit_s": 1.0758791440002824
+        },
+        {
+          "name": "service",
+          "n": 54,
+          "score": 0.9976221192466205,
+          "minimum": 0.9976183171336496,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.8910897194664107,
+          "fit_s": 1.0848849949998112
+        },
+        {
+          "name": "portable24",
+          "n": 24,
+          "score": 0.9973629021542657,
+          "minimum": 0.9971164819487216,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.9661710625687298,
+          "fit_s": 1.0965613169996686
+        },
+        {
+          "name": "portable40",
+          "n": 40,
+          "score": 0.9969469929835155,
+          "minimum": 0.9963652145933145,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.9927499430805468,
+          "fit_s": 1.3240589090000867
+        },
+        {
+          "name": "compact12",
+          "n": 12,
+          "score": 0.9915543884541845,
+          "minimum": 0.9855542050837184,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.6530408632849127,
+          "fit_s": 0.5802539309997883
+        },
+        {
+          "name": "compact24",
+          "n": 24,
+          "score": 0.9913711019943421,
+          "minimum": 0.9846945944982268,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.7040905942540109,
+          "fit_s": 0.6896231249997982
+        },
+        {
+          "name": "flow",
+          "n": 29,
+          "score": 0.9908334312248352,
+          "minimum": 0.9906418894249326,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.8142094812416016,
+          "fit_s": 0.895474780999848
+        },
+        {
+          "name": "portable12",
+          "n": 12,
+          "score": 0.9900023584119408,
+          "minimum": 0.9894193578343139,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.900644884895397,
+          "fit_s": 0.8439478489999601
+        },
+        {
+          "name": "full",
+          "n": 88,
+          "score": 0.9230604876896309,
+          "minimum": 0.8846410013588675,
+          "worst_fpr": 0,
+          "avg_recall": null,
+          "us": 0.8565892581090045,
+          "fit_s": 1.0134234189999916
+        }
+      ]
+    },
+    "anomaly": {
+      "candidate": "flow_time",
+      "features": [
+        "duration_s",
+        "fwd_packets",
+        "bwd_packets",
+        "fwd_bytes",
+        "bwd_bytes",
+        "fwd_max",
+        "bwd_max",
+        "fwd_mean",
+        "bwd_mean",
+        "fwd_std",
+        "bwd_std",
+        "iat_mean",
+        "iat_std",
+        "iat_max",
+        "syn",
+        "ack",
+        "fin",
+        "psh",
+        "fwd_min",
+        "bwd_min",
+        "length_mean",
+        "length_std",
+        "fwd_iat",
+        "bwd_iat",
+        "active_mean",
+        "idle_mean",
+        "fwd_iat_std",
+        "bwd_iat_std",
+        "rst",
+        "urg",
+        "source_starts_1m",
+        "source_hosts_1m",
+        "source_ports_1m",
+        "dest_starts_1m",
+        "dest_sources_1m",
+        "pair_starts_1m",
+        "pair_ports_1m",
+        "service_starts_1m",
+        "host_diversity_1m",
+        "port_diversity_1m",
+        "source_starts_5m",
+        "source_hosts_5m",
+        "source_ports_5m",
+        "dest_starts_5m",
+        "dest_sources_5m",
+        "pair_starts_5m",
+        "pair_ports_5m",
+        "service_starts_5m",
+        "host_diversity_5m",
+        "port_diversity_5m",
+        "source_starts_10m",
+        "source_hosts_10m",
+        "source_ports_10m",
+        "dest_starts_10m",
+        "dest_sources_10m",
+        "pair_starts_10m",
+        "pair_ports_10m",
+        "service_starts_10m",
+        "host_diversity_10m",
+        "port_diversity_10m"
+      ],
+      "context_bonus": [],
+      "per_family_mean_recall": {
+        "Botnet": 0.0,
+        "Brute Force": 0.0,
+        "DDoS": 0.869291283764968,
+        "DoS": 0.8169341029850483,
+        "Reconnaissance": 0.8633694101854182,
+        "Web Attack": 0.0010162601626016261
+      },
+      "comparison": [
+        {
+          "name": "prior_minute",
+          "n": 10,
+          "score": 0.4503680038343954,
+          "minimum": 0.4503680038343954,
+          "worst_fpr": 0.030240272390613755,
+          "avg_recall": 0.8597346882527053,
+          "us": 2.212131647193812,
+          "fit_s": 1.114669772999605
+        },
+        {
+          "name": "small_time",
+          "n": 35,
+          "score": 0.44081881938403117,
+          "minimum": 0.43795706815226265,
+          "worst_fpr": 0.0319076118433754,
+          "avg_recall": 0.8394428533195925,
+          "us": 2.5092971543177955,
+          "fit_s": 1.267541403999985
+        },
+        {
+          "name": "context",
+          "n": 30,
+          "score": 0.43741804608699036,
+          "minimum": 0.43741804608699036,
+          "worst_fpr": 0.03245754134709327,
+          "avg_recall": 0.839327014104423,
+          "us": 3.423824022890726,
+          "fit_s": 1.7498564040001838
+        },
+        {
+          "name": "no_rates",
+          "n": 88,
+          "score": 0.43552415488752516,
+          "minimum": 0.42285023928707904,
+          "worst_fpr": 0.020209909261631888,
+          "avg_recall": 0.8404854062561165,
+          "us": 3.1122881420884196,
+          "fit_s": 1.9440065159997175
+        },
+        {
+          "name": "long",
+          "n": 20,
+          "score": 0.42890621043479316,
+          "minimum": 0.4288723763571101,
+          "worst_fpr": 0.037582416296634315,
+          "avg_recall": 0.8276512201064922,
+          "us": 2.052085638509255,
+          "fit_s": 1.1183764739998878
+        },
+        {
+          "name": "flow_time",
+          "n": 60,
+          "score": 0.4251018428496727,
+          "minimum": 0.40751014914173456,
+          "worst_fpr": 0.01942889236007512,
+          "avg_recall": 0.8158555924376965,
+          "us": 2.413616264334373,
+          "fit_s": 1.5164768459999323
+        },
+        {
+          "name": "service_bonus",
+          "n": 62,
+          "score": 0.40526432774557164,
+          "minimum": 0.389664941949541,
+          "worst_fpr": 0.02094119849529927,
+          "avg_recall": 0.7944852544668001,
+          "us": 2.9348842117882805,
+          "fit_s": 1.690646932999698
+        },
+        {
+          "name": "no_scope",
+          "n": 90,
+          "score": 0.3941049925813255,
+          "minimum": 0.3441811827051869,
+          "worst_fpr": 0.019876441371079558,
+          "avg_recall": 0.7587987872832508,
+          "us": 2.8677379776216663,
+          "fit_s": 1.8393833400000403
+        },
+        {
+          "name": "flow_bonus",
+          "n": 32,
+          "score": 0.3516939599033264,
+          "minimum": 0.3411744981462488,
+          "worst_fpr": 0.020622356389420293,
+          "avg_recall": 0.6716956863872945,
+          "us": 2.459596415329321,
+          "fit_s": 1.2930104749998463
+        },
+        {
+          "name": "history",
+          "n": 67,
+          "score": 0.34835625621374583,
+          "minimum": 0.2436920036888329,
+          "worst_fpr": 0.0196131772469593,
+          "avg_recall": 0.6807511174489809,
+          "us": 2.6065834295373786,
+          "fit_s": 1.5525803350001297
+        },
+        {
+          "name": "scope_time",
+          "n": 85,
+          "score": 0.31843382011736565,
+          "minimum": 0.2534735189419518,
+          "worst_fpr": 0.019510796754245864,
+          "avg_recall": 0.6144271750809875,
+          "us": 2.238469193132381,
+          "fit_s": 1.456301545000315
+        },
+        {
+          "name": "service_time",
+          "n": 80,
+          "score": 0.274089227359045,
+          "minimum": 0.2242012733310219,
+          "worst_fpr": 0.01888773832716125,
+          "avg_recall": 0.5342704326394964,
+          "us": 2.8365300215612392,
+          "fit_s": 1.727899671999694
+        },
+        {
+          "name": "pair_time",
+          "n": 69,
+          "score": 0.20129814216079964,
+          "minimum": 0.19534572538278447,
+          "worst_fpr": 0.018138898151885848,
+          "avg_recall": 0.4098830822817929,
+          "us": 2.0529021186852847,
+          "fit_s": 1.2703200579999248
+        },
+        {
+          "name": "minute",
+          "n": 47,
+          "score": 0.1511006036096721,
+          "minimum": 0.12296174512995779,
+          "worst_fpr": 0.014312792881338084,
+          "avg_recall": 0.3336488953332774,
+          "us": 2.608538203808053,
+          "fit_s": 1.3893979630001922
+        },
+        {
+          "name": "service_one",
+          "n": 70,
+          "score": 0.12213381511488336,
+          "minimum": 0.1198504859360363,
+          "worst_fpr": 0.014029052658675137,
+          "avg_recall": 0.29099210296109,
+          "us": 2.1160625024981328,
+          "fit_s": 1.3059299430001374
+        },
+        {
+          "name": "flow",
+          "n": 30,
+          "score": 0.10665165607136874,
+          "minimum": 0.09753860651867981,
+          "worst_fpr": 0.010486687610790319,
+          "avg_recall": 0.26811186073729665,
+          "us": 2.3470125037913143,
+          "fit_s": 1.1747728140003346
+        }
+      ]
+    }
+  },
+  "validation_seed42": {
+    "binary": {
+      "tp": 83439,
+      "fp": 776,
+      "tn": 341086,
+      "fn": 10,
+      "recall": 0.9998801663291351,
+      "fpr": 0.002269921781303567,
+      "precision": 0.9907854895208692,
+      "f1": 0.9953120526767821
+    },
+    "anomaly": {
+      "tp": 69766,
+      "fp": 6578,
+      "tn": 335284,
+      "fn": 13683,
+      "recall": 0.8360315881556399,
+      "fpr": 0.019241682316256267,
+      "precision": 0.9138373677040763,
+      "f1": 0.8732047085917406
+    },
+    "family_correct_given_true_attack": 83429,
+    "correct_after_binary_gate": 83419,
+    "anomaly_only_tp": 0,
+    "joint_misses": 10,
+    "anomaly_only_fp": 6578,
+    "observed_private_pair_fpr": 0.003794823441765175
+  },
+  "subtype_seed42": {
+    "Bot": {
+      "total": 290,
+      "binary_hits": 283,
+      "correct_family": 290,
+      "correct_after_gate": 283,
+      "anomaly_hits": 0
+    },
+    "DDoS": {
+      "total": 19152,
+      "binary_hits": 19152,
+      "correct_family": 19151,
+      "correct_after_gate": 19151,
+      "anomaly_hits": 16869
+    },
+    "DoS GoldenEye": {
+      "total": 1545,
+      "binary_hits": 1545,
+      "correct_family": 1544,
+      "correct_after_gate": 1544,
+      "anomaly_hits": 44
+    },
+    "DoS Hulk": {
+      "total": 34548,
+      "binary_hits": 34548,
+      "correct_family": 34546,
+      "correct_after_gate": 34546,
+      "anomaly_hits": 31952
+    },
+    "DoS Slowhttptest": {
+      "total": 807,
+      "binary_hits": 807,
+      "correct_family": 804,
+      "correct_after_gate": 804,
+      "anomaly_hits": 168
+    },
+    "DoS slowloris": {
+      "total": 866,
+      "binary_hits": 866,
+      "correct_family": 865,
+      "correct_after_gate": 865,
+      "anomaly_hits": 152
+    },
+    "FTP-Patator": {
+      "total": 1191,
+      "binary_hits": 1191,
+      "correct_family": 1191,
+      "correct_after_gate": 1191,
+      "anomaly_hits": 0
+    },
+    "PortScan": {
+      "total": 23838,
+      "binary_hits": 23837,
+      "correct_family": 23828,
+      "correct_after_gate": 23827,
+      "anomaly_hits": 20581
+    },
+    "SSH-Patator": {
+      "total": 884,
+      "binary_hits": 883,
+      "correct_family": 884,
+      "correct_after_gate": 883,
+      "anomaly_hits": 0
+    },
+    "Web Attack \u2013 Brute Force": {
+      "total": 227,
+      "binary_hits": 226,
+      "correct_family": 227,
+      "correct_after_gate": 226,
+      "anomaly_hits": 0
+    },
+    "Web Attack \u2013 Sql Injection": {
+      "total": 3,
+      "binary_hits": 3,
+      "correct_family": 3,
+      "correct_after_gate": 3,
+      "anomaly_hits": 0
+    },
+    "Web Attack \u2013 XSS": {
+      "total": 98,
+      "binary_hits": 98,
+      "correct_family": 96,
+      "correct_after_gate": 96,
+      "anomaly_hits": 0
+    }
+  }
+}

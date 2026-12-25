@@ -6,6 +6,7 @@ from zipfile import ZipFile
 import polars as pl
 
 from vigil.review import verify_source
+from vigil.scope import eligible
 
 CONTEXT = [
     "source_starts",
@@ -68,7 +69,7 @@ def counts(frame, minutes):
     return result.select(CONTEXT).fill_null(0)
 
 
-def add_context(df, archive):
+def join_endpoints(df, archive):
     pieces = []
     with ZipFile(archive) as z:
         for member in sorted(z.namelist()):
@@ -101,6 +102,11 @@ def add_context(df, archive):
         keys, on=["source", "record"], how="left", validate="1:1", maintain_order="left"
     )
     assert not sum(enriched.null_count().row(0))
+    return enriched
+
+
+def add_context(df, archive):
+    enriched = join_endpoints(df, archive)
     return df.hstack(
         counts(
             enriched.with_row_index("seq").with_columns(
@@ -116,6 +122,7 @@ def prepare_context(base, archive, out, holdout=False):
     part = pl.col("temporal")
     subset = (
         pl.scan_parquet(base / "flows.parquet")
+        .filter(eligible())
         .filter(part == 3 if holdout else part < 3)
         .collect()
     )

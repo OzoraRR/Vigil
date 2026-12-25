@@ -21,6 +21,7 @@ from vigil.experiment import (
     transform,
 )
 from vigil.experiment import matrix as flow_matrix
+from vigil.scope import require_scoped
 from vigil.splits import FLAGS
 
 BUDGET = 0.02
@@ -100,6 +101,7 @@ def assess(cal, val, y):
 
 
 def development(df):
+    require_scoped(df)
     if set(df["temporal"].unique()) != {0, 1, 2} or df["day"].max() > 6:
         raise ValueError("Development partitions only")
     split = df["temporal"].to_numpy()
@@ -268,6 +270,7 @@ def freeze(df, base, folder):
 
 def replay(df, folder, bundle):
     """Run once on previously viewed Friday after selecting the operating point."""
+    require_scoped(df)
     assert df["day"].unique().to_list() == [7] and df[
         "temporal"
     ].unique().to_list() == [3]
