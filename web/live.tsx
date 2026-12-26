@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Button, Choices, Notice, FlowTable, Confirm } from "./system";
 import { queues, filters, type Filters } from "./scenario";
 import { DetectionEvidence, type Detection } from "./detection";
+import { ModelIntelligence } from "./intelligence";
 import columns from "./columns.json";
 import "./prototype.css";
 import "./live.css";
@@ -203,7 +204,12 @@ function App() {
         ) : (
           <>
             <div className="row spread">
-              <h1>{current}</h1>
+              <div className="row">
+                <h1>{current}</h1>
+                {current === "Overview" && (
+                  <ModelIntelligence importVersion={b?.version} />
+                )}
+              </div>
               {b && current !== "Imports" && (
                 <select
                   aria-label="Active import"

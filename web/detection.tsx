@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ModelIntelligence } from "./intelligence";
 import { Evidence } from "./system";
 
 export type Detection = {
@@ -142,6 +143,9 @@ export function DetectionEvidence({
             </small>
           )}
           <Rule f={f} />
+          <div>
+            <ModelIntelligence importVersion={f.version} />
+          </div>
         </div>
       </details>
       <details className="feature-info">

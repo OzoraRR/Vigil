@@ -338,3 +338,68 @@
 .live .review-panel .notice .row {
   margin-top: 8px;
 }
+.live button.model-trigger {
+  color: var(--mint);
+  font-size: 0.9rem;
+}
+.live dialog.intelligence {
+  width: min(44rem, 95vw);
+  padding: 0 var(--md);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+}
+.live .intelligence header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding-block: 6px;
+  z-index: 1;
+}
+.live .intelligence .benchmark {
+  padding: 16px 0;
+  gap: 16px;
+}
+.live .intelligence .choices {
+  gap: 0 20px;
+}
+.live .intelligence :is(th, td) {
+  padding: 8px 4px;
+  font-size: 0.875rem;
+}
+.live .intelligence :is(th, td):not(:first-child) {
+  text-align: right;
+}
+.live .intelligence td {
+  white-space: nowrap;
+}
+.live .intelligence .impact {
+  gap: 6px;
+}
+.live .intelligence .limits {
+  border-top: var(--line);
+  padding-top: 12px;
+}
+.live .intelligence .rules p {
+  margin-top: 4px;
+  color: var(--subtle);
+}
+@media (max-width: 32rem) {
+  .live dialog.intelligence {
+    padding: 0 10px;
+  }
+  .live .intelligence :is(th, td) {
+    font-size: 0.75rem;
+    padding: 8px 2px;
+  }
+  .live .intelligence .choices {
+    gap: 0 10px;
+  }
+  .live .intelligence .choices button {
+    font-size: 0.8125rem;
+  }
+  .live .intelligence p {
+    font-size: 0.9rem;
+  }
+}

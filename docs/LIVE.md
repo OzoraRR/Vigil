@@ -52,6 +52,18 @@ Choose Investigations. Tab totals cover the entire active import. The matching c
 4. Select Start investigation for a previously unreviewed flow. Save draft writes only the notes. Unsaved edits and pending verdicts remain in page memory across flow changes and are lost on reload. If another save changes the revision, compare notes before keeping or discarding your edits. Keeping edits requires another explicit save.
 5. Choose Benign, Suspicious or Inconclusive and supply a rationale. Check the import ID, flow ID, note and verdict in the confirmation dialog. Cancel leaves the case editable. Confirm closure permanently locks the review and makes the optional CSV annotation available for that flow. AI stays offline. When the flow leaves the current filter, use View flow to inspect it again.
 
+## Phase 2.11 · Model intelligence
+
+[Performance](design/model-performance.png) · [Family metrics on mobile](design/model-families-mobile.png)
+
+Open **Model intelligence** from Overview or from Model details in an investigation. Use Close or Escape to return to the current view. The frontend reads the [frozen aggregate report](evaluation_results.json) at build time. Opening the dialog does not run inference or evaluate the current import. The model card applies to Vigil ML 1.0.0 and warns when the selected import has a different version.
+
+- Performance compares alert-only results with alerts plus anomaly reviews. On the grouped test split, counting reviews reduced missed attacks from 19 to 17 and increased flagged benign flows from 348 to 6,410.
+- Families reports end-to-end precision, recall and labeled support across six families. The macro F1 includes errors from routing and fusion. A family's benchmark precision is distinct from the model's confidence for one flow.
+- Decision rules explains binary gating, conditional family classification, independent PCA and fusion. Reconstruction error measures deviation. Investigate network context before assigning intent.
+
+Test is the default benchmark. Validation informed selection. Neither split measures performance on a new network. Keep the [evaluation protocol](EVALUATION.md) and [model card](MODEL_CARD.md) together when reviewing limitations.
+
 ## Input and storage
 
 Use [validated CICIDS-2017 CSV](INFERENCE.md) only. The new API caps each request at 128 MiB and 500,000 rows. Full-file validation, context and scoring use memory proportional to input. The browser sends the file for preflight and again for execution. No original CSV file is stored. Invalid core rows stop the batch. Correct the source before retrying. Dividing captures changes history. The original archive is not a single compatible upload.
@@ -77,7 +89,7 @@ The overview groups counts by normalized capture hour. Predicted family distribu
 
 ## Verification
 
-Run the following separately after building. All use disposable storage. The last two checks require the private validation split, source archive and evaluation results.
+Run the following separately after building. All use disposable storage. The last two checks require the private validation split, source archive and evaluation results. If the ZIP has moved from Downloads, set VIGIL_CSV_ZIP to its absolute path. The validation exporter verifies the source checksum.
 
 ```sh
 uv run --locked pytest -q

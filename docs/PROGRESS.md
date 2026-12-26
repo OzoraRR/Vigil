@@ -1,5 +1,12 @@
 # Current progress
 
+## Phase 2.11 | Model intelligence
+
+Phase 2.10 checkpoint f18b44c verified on private GitHub main with passing GitHub Actions. Added web/intelligence.tsx, linked it from web/live.tsx and web/detection.tsx, styled web/live.css and expanded scripts/live_demo.py. See [guide and synthetic screenshots](LIVE.md#phase-211--model-intelligence) and ROADMAP.md. The UI uses the frozen evaluation report. D25, model weights, thresholds, label isolation and retention remain unchanged.
+
+122 pytest checks passed with the existing Starlette warning. TypeScript and Vite build passed with Lucide warnings. Scoped Ruff, Prettier and legacy browser checks passed. Corrected a test selector that matched both DoS and DDoS. Chromium matched both benchmark splits and all six families at the displayed precision, checked four widths, Escape and draft preservation. The first private replay could not find the archive in Downloads. After setting VIGIL_CSV_ZIP to the relocated checksum-matched ZIP, the 425,311-flow validation walkthrough passed. No test rescore or cross-browser audit. Next exercise for Phase 2.12: verify keyboard focus, zoom and reading order in the benchmark and investigation dialogs.
+
+
 ## Phase 2.10 | Investigation workspace
 
 Updated vigil/pipeline.py, vigil/live.py, web/live.tsx, web/live.css and web/detection.tsx. Added reason-specific guidance, score margins, applicable fusion checks, feature units and verified PCA contributions. Improved note conflict handling, pending verdicts, permanent closure confirmation and navigation after closure. D25 and D40 unchanged. See [guide and synthetic screenshots](LIVE.md#phase-210--investigation-workspace) and ROADMAP.md.

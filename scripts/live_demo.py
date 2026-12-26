@@ -53,6 +53,50 @@ def main():
         click("Run analysis")
         expect(p.locator(".metrics strong")).to_have_text(["150", "6", "106", "38"])
 
+        # Compare the rendered benchmark to the frozen report, never to import labels.
+        reference = json.loads(Path("docs/evaluation_results.json").read_text())
+        dialog = p.get_by_role("dialog", name="Model intelligence")
+        click("Model intelligence")
+
+        def check_dialog():
+            for width in (320, 390, 768, 1280):
+                p.set_viewport_size({"width": width, "height": 900})
+                assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth+1"), width
+
+        for split in ("Test", "Validation"):
+            dialog.get_by_label("Evaluation split").select_option(split)
+            results = reference[split.lower()]
+            expect(dialog).to_contain_text(f"{results['flows']:,} flows")
+            for i, metric in enumerate(
+                ("precision", "recall", "fpr", "f1", "fp", "fn")
+            ):
+                values = [results[scope][metric] for scope in ("alerts", "queue")]
+                expect(dialog.locator("tbody tr").nth(i).locator("td")).to_have_text(
+                    [f"{value:.4%}" if i < 4 else f"{value:,}" for value in values]
+                )
+            check_dialog()
+            click("Families")
+            for family, stats in results["final_family"]["per_family"].items():
+                expect(
+                    dialog.locator("tbody tr")
+                    .filter(has=p.get_by_role("rowheader", name=family, exact=True))
+                    .locator("td")
+                ).to_have_text(
+                    [
+                        f"{stats['support']:,}",
+                        f"{stats['precision']:.2%}",
+                        f"{stats['recall']:.2%}",
+                    ]
+                )
+            check_dialog()
+            click("Performance")
+        click("Decision rules")
+        expect(dialog.locator("h3")).to_have_count(4)
+        check_dialog()
+        p.keyboard.press("Escape")
+        expect(dialog).not_to_be_visible()
+        expect(p.locator(".metrics strong")).to_have_text(["150", "6", "106", "38"])
+
         def check_layout():
             for width in (320, 390, 768, 1024, 1090, 1280):
                 p.set_viewport_size({"width": width, "height": 900})
@@ -217,6 +261,13 @@ def main():
         notes = p.locator("textarea")
         verdict = p.get_by_label("Verdict", exact=True)
         notes.fill("Unsaved local note")
+        p.get_by_text("Model details", exact=True).click()
+        click("Model intelligence")
+        click("Decision rules")
+        expect(dialog.get_by_text("Binary classifier", exact=False)).to_be_visible()
+        click("Close")
+        expect(notes).to_have_value("Unsaved local note")
+        expect(p.locator("body")).not_to_contain_text("PRIVATE_LABEL")
         search.fill("#3")
         expect(p.locator(".queue button")).to_have_text(["#3"])
         expect(notes).to_have_value("")
