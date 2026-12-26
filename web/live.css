@@ -7,14 +7,14 @@
   padding-right: 6px;
 }
 .live .flow-scroll {
-  max-height: 60vh;
   overflow: auto;
 }
 .live .metrics strong {
   font-size: clamp(1.3rem, 4vw, 2rem);
 }
 .live .family {
-  grid-template-columns: min(49%, 10rem) 1fr 6rem;
+  grid-template-columns: min(48%, 10rem) 1fr min(37%, 6rem);
+  min-height: 44px;
 }
 .live .capture {
   display: block;
@@ -163,18 +163,6 @@
 }
 .live .import-row :is(code, span) {
   text-align: right;
-}
-@media (max-width: 58rem) {
-  .live .import-row {
-    grid-template-columns: 1fr auto;
-  }
-  .live .import-row button,
-  .live .import-row small {
-    grid-column: 1/-1;
-  }
-  .live .import-row code {
-    text-align: left;
-  }
 }
 .live .queue-tools,
 .live .queue-filters .row {
@@ -401,5 +389,271 @@
   }
   .live .intelligence p {
     font-size: 0.9rem;
+  }
+}
+
+/* Reflow based on available text space, including user font overrides. */
+.live main {
+  container: workspace / inline-size;
+}
+.live .skip {
+  position: absolute;
+  left: var(--gutter);
+  top: 8px;
+  z-index: 5;
+  background: var(--bg);
+  color: var(--mint);
+  padding: 10px;
+}
+.live .skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+}
+.live .skip-review {
+  left: 5px;
+  top: 5px;
+}
+.live .split > section:first-child {
+  position: relative;
+}
+.live :is(main, .review-panel):focus-visible {
+  outline-offset: 4px;
+}
+.live :is(button, summary, input, select, textarea, [tabindex]) {
+  scroll-margin-block: 6px;
+}
+.live :is(input, textarea)::placeholder {
+  color: var(--subtle);
+  opacity: 1;
+}
+.live summary {
+  min-height: 44px;
+  padding-block: 10px;
+}
+.live .review-panel .model-info dl {
+  max-height: none;
+  overflow: visible;
+  grid-template-columns: 1fr 1fr;
+}
+.live .review-panel .feature-info dl {
+  scrollbar-gutter: stable;
+}
+.live .review-panel .feature-info dl:focus-visible {
+  outline-offset: 2px;
+}
+.live .review-panel .note-copy:focus-visible {
+  outline-offset: 2px;
+}
+.live dialog {
+  max-width: 95vw;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.live .intelligence {
+  scroll-padding-top: 5rem;
+}
+.live .intelligence .benchmark {
+  container: benchmark / inline-size;
+}
+.live .history button {
+  overflow-wrap: anywhere;
+}
+.live .metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@container workspace (max-width:55rem) {
+  .live .import-row {
+    grid-template-columns: 1fr auto;
+  }
+  .live .import-row :is(button, small) {
+    grid-column: 1/-1;
+  }
+  .live .import-row code {
+    text-align: left;
+  }
+  .live .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container workspace (max-width:23rem) {
+  .live .import-row {
+    grid-template-columns: 1fr;
+  }
+  .live .import-row span {
+    text-align: left;
+  }
+  .live .family {
+    grid-template-columns: 1fr auto;
+  }
+  .live .family i {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .live .wizard dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .live .wizard dd {
+    text-align: left;
+    margin-bottom: 8px;
+  }
+}
+@container workspace (max-width:17rem) {
+  .live .metrics {
+    grid-template-columns: 1fr;
+  }
+  .live .metrics button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+@container benchmark (max-width:19rem) {
+  .live .intelligence thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .live .intelligence tbody tr {
+    display: grid;
+    padding: 6px 0;
+    border-bottom: var(--line);
+  }
+  .live .intelligence tbody :is(td, th) {
+    border: 0;
+    padding: 2px;
+    font-size: 0.875rem;
+  }
+  .live .intelligence td {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 8px;
+    white-space: normal;
+  }
+  .live .intelligence td::before {
+    content: attr(data-label);
+    font-family: system-ui, sans-serif;
+    color: var(--subtle);
+    text-align: left;
+  }
+  .live .intelligence tbody th {
+    font-weight: 600;
+    color: var(--text);
+  }
+}
+@container (max-width:19rem) {
+  .live .activity thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .live .activity tbody tr {
+    display: grid;
+    border-bottom: var(--line);
+    padding-block: 8px;
+  }
+  .live .activity tbody :is(td, th) {
+    height: auto;
+    border: 0;
+  }
+  .live .activity td {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 8px;
+  }
+  .live .activity td::before {
+    content: attr(data-label);
+    font-family: system-ui, sans-serif;
+    color: var(--subtle);
+    text-align: left;
+  }
+  .live .activity td button {
+    width: auto;
+    min-width: 44px;
+  }
+  .live .review-panel :is(.feature-info, .model-info) dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .live .review-panel details dd {
+    text-align: left;
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 68rem) {
+  .live .skip-review {
+    display: none;
+  }
+  .live .queue button {
+    min-height: 44px;
+  }
+}
+@media (max-height: 32rem) {
+  .live .intelligence header {
+    position: static;
+  }
+  .live .intelligence {
+    scroll-padding-top: 0;
+  }
+  .live .flow-scroll {
+    max-height: 70dvh;
+  }
+}
+@container workspace (max-width: 19rem) {
+  .live h1 {
+    font-size: 1.2rem;
+  }
+}
+@media (forced-colors: active) {
+  .live {
+    --bg: Canvas;
+    --text: CanvasText;
+    --subtle: CanvasText;
+    --mint: LinkText;
+    --rule: CanvasText;
+    --control: ButtonText;
+    --hover: Canvas;
+    --selection: Canvas;
+  }
+  .live button.primary {
+    background: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+  .live .dashboard progress {
+    appearance: auto;
+  }
+
+  .live .choices [aria-pressed="true"] {
+    border-bottom-color: Highlight;
+    text-decoration: underline;
+  }
+  .live .queue tr.current {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .live :focus-visible {
+    outline-color: Highlight;
+  }
+  .live dialog {
+    border-color: CanvasText;
+  }
+  .live .hour-track,
+  .live .family i {
+    display: none;
   }
 }

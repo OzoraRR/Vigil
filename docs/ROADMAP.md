@@ -6,7 +6,7 @@ Work in order as time permits. Record verified results, blockers and the next ex
 
 ## Phase 2 · UI/UX
 
-[Design system](design/SYSTEM.md) available in isolation. [Connected Phase 2.5 prototype](design/PROTOTYPE.md) verified with synthetic data. [Phase 2.6 live integration](LIVE.md) verified locally. [Phase 2.7 Overview](LIVE.md#phase-27--overview) verified locally. [Phase 2.8 dataset import and management](LIVE.md#phase-28--dataset-import-and-management) verified locally. [Phase 2.9 alert queues](LIVE.md#phase-29--alert-queues) verified locally. [Phase 2.10 investigation workspace](LIVE.md#phase-210--investigation-workspace) verified locally. [Phase 2.11 model intelligence](LIVE.md#phase-211--model-intelligence) verified locally. Next is Phase 2.12 responsive design and accessibility.
+[Design system](design/SYSTEM.md) available in isolation. [Connected Phase 2.5 prototype](design/PROTOTYPE.md) verified with synthetic data. [Phase 2.6 live integration](LIVE.md) verified locally. [Phase 2.7 Overview](LIVE.md#phase-27--overview) verified locally. [Phase 2.8 dataset import and management](LIVE.md#phase-28--dataset-import-and-management) verified locally. [Phase 2.9 alert queues](LIVE.md#phase-29--alert-queues) verified locally. [Phase 2.10 investigation workspace](LIVE.md#phase-210--investigation-workspace) verified locally. [Phase 2.11 model intelligence](LIVE.md#phase-211--model-intelligence) verified locally. [Phase 2.12 responsive design and accessibility](design/ACCESSIBILITY.md) verified in Chromium. Next is Phase 2.13 usability testing.
 
 ## Phase 1 refinement · CICIDS-2017 only
 

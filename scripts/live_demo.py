@@ -3,6 +3,7 @@
 import argparse
 import json
 import time
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -14,14 +15,9 @@ from vigil.live import sample
 from vigil.workbench import create_app
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--validation",
-        action="store_true",
-        help="Also import the private validation split through Chromium.",
-    )
-    args = parser.parse_args()
+@contextmanager
+def live_browser():
+    """Serve the production build with a disposable database and browser."""
     with TemporaryDirectory() as folder, sync_playwright() as pw:
         server = uvicorn.Server(
             uvicorn.Config(
@@ -43,6 +39,25 @@ def main():
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(5000)
+
+        try:
+            yield p, port, folder
+            assert not errors, errors
+        finally:
+            browser.close()
+            server.should_exit = True
+            thread.join(5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--validation",
+        action="store_true",
+        help="Also import the private validation split through Chromium.",
+    )
+    args = parser.parse_args()
+    with live_browser() as (p, port, folder):
 
         def click(label):
             p.get_by_role("button", name=label, exact=True).click()
@@ -430,10 +445,6 @@ def main():
         expect(p.locator(".activity tbody tr")).to_have_count(len(hours))
         expect(p.locator(".activity tbody tr").last).to_contain_text("07 Jul")
         check_layout()
-        assert not errors, errors
-        browser.close()
-        server.should_exit = True
-        thread.join(5)
         print("Live UI checks passed")
 
 

@@ -177,12 +177,12 @@ export function DetectionEvidence({
               value={term}
               onChange={(e) => search(e.target.value)}
             />
-            <small>
+            <small role="status">
               {matches.length} of {features.length}
             </small>
           </div>
           {matches.length ? (
-            <dl>
+            <dl tabIndex={0} aria-label="Observed feature values">
               {matches.map((k) => (
                 <div className="pair" key={k}>
                   <dt>{k.replaceAll("_", " ")}</dt>

@@ -147,6 +147,17 @@ function App() {
   const b = good.find((x) => x.id === id) ?? good[0];
   const [version, refresh] = useState(0);
   const current = pages.includes(page) || page === "Upload" ? page : pages[0];
+  const previousPage = useRef(current);
+  useLayoutEffect(() => {
+    document.title =
+      "Vigil · " + (current === "Upload" ? "Import CSV" : current);
+    if (previousPage.current !== current) {
+      document
+        .querySelector<HTMLElement>("main h1")
+        ?.focus({ preventScroll: true });
+      previousPage.current = current;
+    }
+  }, [current]);
   function select(id: number) {
     choose(id);
     localStorage.setItem("vigil.active", String(id));
@@ -177,10 +188,20 @@ function App() {
   }
   return (
     <div className="vigil proto live">
+      <a
+        className="skip"
+        href="#content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("content")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <header className="bar">
         <div className="wrap row mast">
           <strong className="wordmark">VIGIL</strong>
-          <nav>
+          <nav aria-label="Main">
             <Choices
               label="Navigation"
               items={pages}
@@ -193,7 +214,7 @@ function App() {
           </Button>
         </div>
       </header>
-      <main className="wrap">
+      <main id="content" tabIndex={-1} className="wrap">
         {error && (
           <Notice error>
             {error} <Button onClick={reload}>Retry</Button>
@@ -205,7 +226,7 @@ function App() {
           <>
             <div className="row spread">
               <div className="row">
-                <h1>{current}</h1>
+                <h1 tabIndex={-1}>{current}</h1>
                 {current === "Overview" && (
                   <ModelIntelligence importVersion={b?.version} />
                 )}
@@ -230,7 +251,7 @@ function App() {
               )}
             </div>
             {!list ? (
-              <p>Loading imports…</p>
+              <p role="status">Loading imports…</p>
             ) : current === "Imports" ? (
               <section className="stack section">
                 <div className="row spread">
@@ -427,6 +448,17 @@ function Upload({
     };
   }, []);
   const step = stage ?? (preview ? "Review" : "Upload");
+  const lastStage = useRef(step);
+  useLayoutEffect(() => {
+    if ((lastStage.current !== step || error) && !stage) {
+      document
+        .querySelector<HTMLElement>(
+          ".wizard [role=alert], .wizard h2, .wizard .picker",
+        )
+        ?.focus();
+    }
+    lastStage.current = step;
+  }, [step, stage, error]);
   function reset() {
     choose(undefined);
     setPreview(undefined);
@@ -478,7 +510,7 @@ function Upload({
   return (
     <section className="wizard stack section">
       <div className="row spread">
-        <h1>Import CSV</h1>
+        <h1 tabIndex={-1}>Import CSV</h1>
         {!stage && (
           <Button tone="quiet" onClick={() => go("Imports")}>
             Cancel
@@ -510,7 +542,7 @@ function Upload({
       )}
       {file && (
         <div className="row spread">
-          <h2>{file.name}</h2>
+          <h2 tabIndex={-1}>{file.name}</h2>
           <code>{storageSize(file.size)}</code>
         </div>
       )}
@@ -571,7 +603,10 @@ function Upload({
               }}
             />
             <div>
-              <Button onClick={() => picker.current?.click()}>
+              <Button
+                className="picker"
+                onClick={() => picker.current?.click()}
+              >
                 {file ? "Change CSV" : "Choose local CSV"}
               </Button>
             </div>
@@ -714,7 +749,7 @@ function Overview({
                           </div>
                         </th>
                         {[alerts, reviews, flows].map((count, index) => (
-                          <td key={index}>
+                          <td key={index} data-label={queues[index]}>
                             {count ? (
                               <button
                                 aria-label={
@@ -834,6 +869,9 @@ function Workspace({
   const viewKey = "view" + b.id + q;
   const scrollKey = "scroll" + b.id + q;
   const scroller = useRef<HTMLDivElement>(null);
+  const searchBox = useRef<HTMLInputElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const wasDetail = useRef(false);
   const [completed, report] = useState<{ id: number; closed: boolean }>();
   function prior(queue: string): QueueView {
     return {
@@ -867,6 +905,10 @@ function Workspace({
     sessionStorage.removeItem(scrollKey);
     persist(next);
   }
+  function resetQuery() {
+    change(filters);
+    searchBox.current?.focus();
+  }
   const params = new URLSearchParams({
     page: String(v.page),
     size: "25",
@@ -896,6 +938,15 @@ function Workspace({
     if (!data) return;
     const el = scroller.current;
     if (el) el.scrollTop = Number(sessionStorage.getItem(scrollKey) ?? 0);
+    if (
+      detail !== wasDetail.current &&
+      matchMedia("(max-width:68rem)").matches
+    ) {
+      if (detail && selected) panel.current?.focus();
+      else if (wasDetail.current)
+        el?.querySelector<HTMLButtonElement>(".current button")?.focus();
+    }
+    wasDetail.current = detail;
     if (data.page !== v.page || (v.id && selected?.flow_id !== v.id)) {
       persist({ ...v, page: data.page, id: selected?.flow_id ?? 0 });
     }
@@ -916,11 +967,19 @@ function Workspace({
         (e.target as Element)?.closest("input,select,textarea")
       )
         return;
-      if (e.key === "/" && !detail) {
+      if (
+        e.key === "/" &&
+        !detail &&
+        (e.target as Element)?.closest(".show-list")
+      ) {
         e.preventDefault();
-        document.querySelector<HTMLInputElement>(".search")?.focus();
+        searchBox.current?.focus();
       }
-      if (!selected || !["j", "k", "ArrowDown", "ArrowUp"].includes(e.key))
+      if (
+        !selected ||
+        !scroller.current?.contains(e.target as Node) ||
+        !["j", "k", "ArrowDown", "ArrowUp"].includes(e.key)
+      )
         return;
       e.preventDefault();
       const next =
@@ -928,7 +987,7 @@ function Workspace({
           rows.indexOf(selected) + (["j", "ArrowDown"].includes(e.key) ? 1 : -1)
         ];
       if (next) {
-        select(next.flow_id);
+        persist({ ...v, id: next.flow_id });
         if (!detail)
           scroller.current
             ?.querySelectorAll<HTMLButtonElement>("tbody button")
@@ -1010,6 +1069,7 @@ function Workspace({
             <input
               className="search"
               type="search"
+              ref={searchBox}
               aria-label="Search"
               maxLength={100}
               placeholder="Flow #, IP or port"
@@ -1071,7 +1131,7 @@ function Workspace({
                   .filter(Boolean)
                   .join(" · ")}
               </small>
-              <Button tone="quiet" onClick={() => change(filters)}>
+              <Button tone="quiet" onClick={resetQuery}>
                 Reset
               </Button>
             </div>
@@ -1083,10 +1143,16 @@ function Workspace({
           ) : !selected ? (
             <Notice>
               No matching flows.{" "}
-              <Button onClick={() => change(filters)}>Clear filters</Button>
+              <Button onClick={resetQuery}>Clear filters</Button>
             </Notice>
           ) : (
             <>
+              <button
+                className="skip skip-review"
+                onClick={() => panel.current?.focus()}
+              >
+                Skip to investigation
+              </button>
               <div
                 className="flow-scroll"
                 ref={scroller}
@@ -1168,7 +1234,16 @@ function Workspace({
             </>
           )}
         </section>
-        <section className="stack review-panel" aria-label="Flow investigation">
+        <section
+          className="stack review-panel"
+          tabIndex={-1}
+          ref={panel}
+          aria-label={
+            selected
+              ? "Flow investigation #" + selected.flow_id
+              : "Flow investigation"
+          }
+        >
           <button
             type="button"
             className="back"
@@ -1314,7 +1389,9 @@ function Panel({
               ? "Your unsaved text is shown below for copying."
               : "Compare the saved note below with your edits before continuing."}
           </p>
-          <p className="note-copy">{closed ? draft.text : stored.text}</p>
+          <p className="note-copy" tabIndex={0}>
+            {closed ? draft.text : stored.text}
+          </p>
           <div className="row">
             {!closed && (
               <Button
@@ -1380,7 +1457,9 @@ function Panel({
                     <p>
                       Import #{b.id} · Flow #{id} · <strong>{d.verdict}</strong>
                     </p>
-                    <p className="note-copy">{d.text}</p>
+                    <p className="note-copy" tabIndex={0}>
+                      {d.text}
+                    </p>
                     <p>
                       This saves your notes and permanently locks the verdict.
                     </p>

@@ -30,6 +30,7 @@ export function Choices({
           key={item}
           type="button"
           aria-pressed={item === value}
+          aria-description={counts ? counts[index] + " flows" : undefined}
           onClick={() => onChange(item)}
         >
           {item}
@@ -52,7 +53,11 @@ export function Notice({
   error?: boolean;
 }) {
   return (
-    <div className="notice" role={error ? "alert" : "status"}>
+    <div
+      className="notice"
+      tabIndex={error ? -1 : undefined}
+      role={error ? "alert" : "status"}
+    >
       {children}
     </div>
   );
@@ -70,7 +75,9 @@ export function Confirm({
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <Button onClick={() => ref.current?.showModal()}>Close review…</Button>
+      <Button aria-haspopup="dialog" onClick={() => ref.current?.showModal()}>
+        Close review…
+      </Button>
       <dialog ref={ref} aria-label={title}>
         <form method="dialog" className="stack">
           <h2>{title}</h2>
@@ -138,7 +145,17 @@ export function FlowTable({
             onClick={() => onPick(row.id)}
           >
             <td>
-              <button type="button" aria-pressed={row.id === selected}>
+              <button
+                type="button"
+                aria-pressed={row.id === selected}
+                aria-description={
+                  row.status
+                    ? [row.summary, row.time, row.protocol, row.status].join(
+                        ", ",
+                      )
+                    : undefined
+                }
+              >
                 #{row.id}
               </button>
             </td>

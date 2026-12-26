@@ -31,8 +31,8 @@ function Performance({ results: r }: { results: Results }) {
           {rows.map(([label, a, b]) => (
             <tr key={label}>
               <th scope="row">{label}</th>
-              <td>{a}</td>
-              <td>{b}</td>
+              <td data-label="Alerts only">{a}</td>
+              <td data-label="Alerts + reviews">{b}</td>
             </tr>
           ))}
         </tbody>
@@ -77,9 +77,9 @@ function Families({ results: r }: { results: Results }) {
           {Object.entries(family.per_family).map(([name, v]) => (
             <tr key={name}>
               <th scope="row">{name}</th>
-              <td>{count(v.support)}</td>
-              <td>{(100 * v.precision).toFixed(2)}%</td>
-              <td>{(100 * v.recall).toFixed(2)}%</td>
+              <td data-label="Attacks">{count(v.support)}</td>
+              <td data-label="Precision">{(100 * v.precision).toFixed(2)}%</td>
+              <td data-label="Recall">{(100 * v.recall).toFixed(2)}%</td>
             </tr>
           ))}
         </tbody>

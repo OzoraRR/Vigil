@@ -1,5 +1,12 @@
 # Current progress
 
+## Phase 2.12 | Responsive design and accessibility
+
+Updated the live workspace, shared controls, detection and model panels, and archived UI in web/. Added scripts/accessibility.py with the disposable server shared by scripts/live_demo.py. See the [keyboard and layout guide](design/ACCESSIBILITY.md), screenshots, LIVE.md and ROADMAP.md. D25 and D37–D40 unchanged.
+
+Initial checks caught overflow at enlarged text sizes, a feature list unreachable by keyboard and a forced-colors contrast issue. After fixes, Chromium passed 423 layout checks and axe-core 4.10.3 reported no violations under the selected rule tags in 18 states. Keyboard checks include focus restoration, dialog cancellation and queue navigation. 122 pytest checks passed. Build, component, prototype, legacy and live walkthroughs passed including 425,311 validation flows. Existing Starlette and Lucide warnings remain. Scoped Ruff, Prettier and diff checks passed. No test split rescore. Other engines, actual browser zoom, assistive technology and physical touch use remain unverified. Next exercise for Phase 2.13: observe a user reviewing a flow using only the keyboard and record navigation barriers.
+
+
 ## Phase 2.11 | Model intelligence
 
 Phase 2.10 checkpoint f18b44c verified on private GitHub main with passing GitHub Actions. Added web/intelligence.tsx, linked it from web/live.tsx and web/detection.tsx, styled web/live.css and expanded scripts/live_demo.py. See [guide and synthetic screenshots](LIVE.md#phase-211--model-intelligence) and ROADMAP.md. The UI uses the frozen evaluation report. D25, model weights, thresholds, label isolation and retention remain unchanged.

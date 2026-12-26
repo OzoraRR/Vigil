@@ -237,6 +237,7 @@ function App() {
                     {visible.map((a) => (
                       <button
                         key={a.id}
+                        aria-pressed={a.id === d?.id}
                         className={a.id === d?.id ? "selected" : ""}
                         onClick={() =>
                           task(async () => setD(await api("detail/" + a.id)))
@@ -275,7 +276,12 @@ function App() {
                         ))}
                       </div>
                       <h3>Flow evidence</h3>
-                      <div className="scroll">
+                      <div
+                        className="scroll"
+                        tabIndex={0}
+                        role="region"
+                        aria-label="Flow evidence"
+                      >
                         <table>
                           <thead>
                             <tr>
@@ -295,6 +301,7 @@ function App() {
                                     className={!i && v > row[2] ? "high" : ""}
                                   >
                                     {fmt(v)}
+                                    {!i && v > row[2] ? " ↑" : ""}
                                   </td>
                                 ))}
                               </tr>
@@ -303,7 +310,7 @@ function App() {
                         </table>
                       </div>
                       <p>
-                        Amber indicates values above the reference P95. An
+                        An arrow marks values above the reference P95. An
                         anomaly alone cannot confirm an attack.
                       </p>
                     </>
@@ -419,7 +426,7 @@ function App() {
           )}
         </fieldset>
       </main>
-      <dialog ref={modal} onClose={() => err("")}>
+      <dialog aria-label="Import flows" ref={modal} onClose={() => err("")}>
         <div className="row">
           <h2>Import flows</h2>
           <button aria-label="Close" onClick={() => modal.current?.close()}>
