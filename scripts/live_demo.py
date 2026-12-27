@@ -16,12 +16,12 @@ from vigil.workbench import create_app
 
 
 @contextmanager
-def live_browser():
+def live_browser(*, assistant=None):
     """Serve the production build with a disposable database and browser."""
     with TemporaryDirectory() as folder, sync_playwright() as pw:
         server = uvicorn.Server(
             uvicorn.Config(
-                create_app(Path(folder) / "demo.sqlite"),
+                create_app(Path(folder) / "demo.sqlite", assistant=assistant),
                 host="127.0.0.1",
                 port=0,
                 log_level="error",
@@ -438,6 +438,12 @@ def main():
             click("View closed")
             expect(notes).to_have_value(note)
             expect(notes).not_to_be_editable()
+            p.locator(".ai-panel summary").click()
+            click("Generate analysis")
+            expect(p.locator(".ai-panel [role=status]")).to_have_text(
+                "Measured facts only"
+            )
+            expect(p.locator(".ai-panel tbody tr")).to_have_count(4)
             click("Imports")
             click("#3 · validation.csv")
             click("Delete import")

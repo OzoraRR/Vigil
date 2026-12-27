@@ -50,6 +50,7 @@ Updated 27 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D44 | Confirmed scope | Phase 3.3 · Benchmark the 1.5B candidate only for now. Runtime selection remains open. |
 | D45 | Confirmed direction | Phase 3.4 · Evaluate A–E with E built on D. Keep numeric observations under backend control. Compare model interpretation separately from deterministic rendering. See [prompt study](PROMPT_STUDY.md). |
 | D46 | Confirmed | Phase 3.5 · Option E. Retry an invalid response at most once with corrective feedback, then fall back to explicit backend facts. See [six-layer validation](RESPONSE_VALIDATION.md). |
+| D47 | Confirmed | Phase 3.7 · Offer local assistance on demand in a collapsed section below a permanently closed review. Keep validated leads distinct from facts-only results. Preserve the independent verdict and store no AI output. See [interface](design/AI_ASSISTANCE.md). |
 
 ## Change history
 

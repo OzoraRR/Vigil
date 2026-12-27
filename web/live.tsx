@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Button, Choices, Notice, FlowTable, Confirm } from "./system";
 import { queues, filters, type Filters } from "./scenario";
 import { DetectionEvidence, type Detection } from "./detection";
+import { Assistance } from "./assistance";
 import { ModelIntelligence } from "./intelligence";
 import columns from "./columns.json";
 import "./prototype.css";
@@ -91,8 +92,14 @@ function storageSize(bytes: number) {
   return (bytes / 1048576).toFixed(2) + " MiB";
 }
 const format = (n: number) => n.toLocaleString("en-US");
-async function api<T>(url: string, body?: BodyInit, name?: string): Promise<T> {
+async function api<T>(
+  url: string,
+  body?: BodyInit,
+  name?: string,
+  signal?: AbortSignal,
+): Promise<T> {
   const r = await fetch(base + url, {
+    signal,
     method: body === undefined ? "GET" : "POST",
     body,
     headers: {
@@ -1452,7 +1459,14 @@ function Panel({
               <Notice>
                 Dataset annotation · {String(f.annotation || "Unavailable")}
               </Notice>
-              <small>Closed {r?.updated} UTC · Assistance offline</small>
+              <small>Closed {r?.updated} UTC</small>
+              <Assistance
+                key={url + "#" + stored.revision}
+                batch={b.id}
+                flow={id}
+                revision={stored.revision}
+                load={(signal) => api(url + "/advice", "", undefined, signal)}
+              />
             </>
           ) : (
             <>

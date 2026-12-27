@@ -49,7 +49,7 @@ D-hybrid reached 89.03% temporal validation recall. Historical Friday replay rea
 
 ## Optional assistance
 
-The current ML workspace has an [optional local assistance API](docs/ASSISTANCE_API.md) for closed cases. Run the assisted launcher to use the verified Qwen package. UI controls are pending.
+The current ML workspace has an [optional local assistance API](docs/ASSISTANCE_API.md) for closed cases. Run the assisted launcher to use the verified Qwen package. Open [AI assistance](docs/design/AI_ASSISTANCE.md) under a closed verdict and select Generate analysis.
 
 ### Legacy prototype
 
