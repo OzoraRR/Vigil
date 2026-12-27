@@ -121,31 +121,31 @@ GUIDES = {
     "polling": Guidance(
         "schedule",
         "Scheduled polling could explain repeated matching flows.",
-        "The host schedule is unknown.",
-        "Compare matching flow times with the host job schedule.",
+        "Counts alone do not show regular intervals or identify a scheduled job.",
+        "Check the spacing of matching connections against the host job schedule.",
     ),
     "client_jobs": Guidance(
         "processes",
-        "A client process could account for the source activity.",
-        "Process attribution is unavailable.",
+        "More flows share the source than the destination. A client job could explain the difference.",
+        "The counts do not identify the process or the number of distinct peers.",
         "Check process and connection logs on the source host.",
     ),
     "service_demand": Guidance(
         "service_logs",
-        "Service demand could explain the destination activity.",
-        "Service context is unavailable.",
+        "More flows share the destination than the source. Service demand could explain the difference.",
+        "These counts do not identify distinct clients or confirm a service request.",
         "Compare destination service logs with the observed interval.",
     ),
     "transfer": Guidance(
         "transfer_logs",
-        "A data transfer could explain the elevated packet count.",
-        "Transfer context is unavailable.",
-        "Compare application transfer logs with this flow.",
+        "The packet count exceeds the benign P95. A data transfer is one possible explanation.",
+        "Packet count alone does not establish the volume or purpose of a transfer.",
+        "Compare application transfer times and byte counts with this flow.",
     ),
     "capture_gap": Guidance(
         "capture_logs",
-        "Limited capture coverage could affect the observed counts.",
-        "The reason for the coverage gap is unknown.",
+        "The window starts before the observed capture history. Earlier activity may be missing.",
+        "Coverage before the first recorded flow is unknown.",
         "Inspect capture start time and collector continuity logs.",
     ),
 }
@@ -201,6 +201,46 @@ def retry_schema(e: Evidence):
         }.items():
             schema["properties"][field]["enum"] = list(dict.fromkeys(choices))
     return schema
+
+
+def candidates(e: Evidence):
+    """Build complete options from measurements, never from generated prose."""
+    choices = []
+    for source, hypothesis in supported(e):
+        group, field = source.split(".")
+        choices.append(
+            Claim(
+                source=source,
+                value=getattr(getattr(e, group), field),
+                unit="packets" if group == "packets" else "flows",
+                hypothesis=hypothesis,
+                check=GUIDES[hypothesis].check,
+            )
+        )
+    return choices
+
+
+def selection_request(facts, choices, reason=None):
+    """Narrow individual fields, but always revalidate the whole returned claim."""
+    if not choices:
+        raise ValueError("No eligible lead")
+    schema = Claim.model_json_schema()
+    for field in Claim.model_fields:
+        values = list(dict.fromkeys(getattr(option, field) for option in choices))
+        schema["properties"][field]["enum"] = values
+    options = "\n".join(option.model_dump_json() for option in choices)
+    retry = "\nCorrection: " + FEEDBACK[reason] if reason else ""
+    return (
+        f"""<|im_start|>system
+Select one eligible investigation check. Return one complete JSON row exactly as listed. Never mix rows or give a verdict. Prefer direct observations over speculation. When coverage is incomplete consider capture validation. Prefer shorter windows for the same pattern. Counts overlap. Exact matches share source, destination, destination port and protocol. A count alone cannot prove intent or a schedule.{retry}<|im_end|>
+<|im_start|>user
+{facts}
+Eligible rows:
+{options}<|im_end|>
+<|im_start|>assistant
+""",
+        schema,
+    )
 
 
 def validate(raw: str, e: Evidence):
@@ -271,29 +311,36 @@ def review(
     *,
     closed: bool,
     guided: bool = True,
+    constrained: bool = False,
 ):
     if closed is not True:
         raise PermissionError("Close the review first")
     if not isinstance(e, Evidence):
         raise TypeError("Validated evidence required")
     warning = coverage_warning(e)
+    choices = candidates(e) if constrained else None
+    if choices == []:
+        return fallback(e, ("no_match",))
     reasons = []
     for attempt in range(2):
-        correction = bool(attempt and guided)
-        text = instructions(e, reasons[-1] if reasons else None)
-        if correction:
-            options = [f"{s} -> {h} + {GUIDES[h].check}" for s, h in supported(e)]
-            text = text.replace(
-                e.facts(),
-                e.facts()
-                + "\nEligible evidence, hypothesis and check combinations: "
-                + json.dumps(options),
-            )
+        reason = reasons[-1] if reasons else None
+        if choices:
+            text, schema = selection_request(e.facts(), choices, reason)
+        else:
+            # Historical controls for the Phase 3.5 and 3.9 comparisons.
+            text = instructions(e, reason)
+            schema = Claim.model_json_schema()
+            if attempt and guided:
+                options = [f"{s} -> {h} + {GUIDES[h].check}" for s, h in supported(e)]
+                text = text.replace(
+                    e.facts(),
+                    e.facts()
+                    + "\nEligible evidence, hypothesis and check combinations: "
+                    + json.dumps(options),
+                )
+                schema = retry_schema(e)
         try:
-            raw = generate(
-                text,
-                retry_schema(e) if correction else Claim.model_json_schema(),
-            )
+            raw = generate(text, schema)
             claim = validate(raw, e)
         except Rejected as exc:
             reasons.append(str(exc))
@@ -332,6 +379,10 @@ def fallback(e: Evidence, reasons: tuple[str, ...]):
         "backend_only",
         e.facts(),
         coverage_warning(e)
-        + "AI assistance unavailable. Review the measured evidence manually.",
+        + (
+            "No supported hypothesis for this evidence. Review the measurements manually."
+            if reasons == ("no_match",)
+            else "AI assistance unavailable. Review the measured evidence manually."
+        ),
         reasons,
     )

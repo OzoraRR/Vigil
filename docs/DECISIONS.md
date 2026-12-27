@@ -52,6 +52,7 @@ Updated 27 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D46 | Confirmed | Phase 3.5 · Option E. Retry an invalid response at most once with corrective feedback, then fall back to explicit backend facts. See [six-layer validation](RESPONSE_VALIDATION.md). |
 | D47 | Confirmed | Phase 3.7 · Offer local assistance on demand in a collapsed section below a permanently closed review. Keep validated leads distinct from facts-only results. Preserve the independent verdict and store no AI output. See [interface](design/AI_ASSISTANCE.md). |
 | D48 | Confirmed scope | Phase 3.8 · Test privacy, untrusted inputs and preservation of ML decisions and analyst verdicts. See [evidence and limits](AI_SECURITY.md). |
+| D49 | Confirmed scope | Phase 3.9 · Investigate first-pass failures and optimize evidence-grounded suggestions. Preserve D25 and D46. See [quality comparison](AI_QUALITY.md). |
 
 ## Change history
 

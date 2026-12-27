@@ -1,0 +1,110 @@
+{
+  "replay_baseline": {
+    "cases": 15,
+    "eligible": 13,
+    "multiple": 7,
+    "first": {
+      "transfer_at_or_below_p95": 14,
+      "valid": 1
+    },
+    "accepted": 13,
+    "calls": 29,
+    "median_seconds": 5.48,
+    "selected_hour": 0,
+    "leads": {}
+  },
+  "additional_baseline": {
+    "cases": 15,
+    "eligible": 14,
+    "multiple": 10,
+    "first": {
+      "transfer_at_or_below_p95": 14,
+      "valid": 1
+    },
+    "accepted": 14,
+    "calls": 29,
+    "median_seconds": 7.259,
+    "selected_hour": 0,
+    "leads": {}
+  },
+  "additional_hour": {
+    "cases": 15,
+    "eligible": 14,
+    "multiple": 10,
+    "first": {
+      "valid": 14,
+      "skipped": 1
+    },
+    "accepted": 14,
+    "calls": 14,
+    "median_seconds": 4.92,
+    "selected_hour": 0,
+    "leads": {
+      "client_jobs": 3,
+      "service_demand": 2,
+      "capture_gap": 1,
+      "polling": 8
+    }
+  },
+  "additional_optimized": {
+    "cases": 15,
+    "eligible": 14,
+    "multiple": 10,
+    "first": {
+      "valid": 14,
+      "skipped": 1
+    },
+    "accepted": 14,
+    "calls": 14,
+    "median_seconds": 3.82,
+    "selected_hour": 0,
+    "leads": {
+      "client_jobs": 3,
+      "service_demand": 3,
+      "capture_gap": 1,
+      "polling": 7
+    }
+  },
+  "replay_hour": {
+    "cases": 15,
+    "eligible": 14,
+    "multiple": 9,
+    "first": {
+      "skipped": 1,
+      "valid": 14
+    },
+    "accepted": 14,
+    "calls": 14,
+    "median_seconds": 2.846,
+    "selected_hour": 1,
+    "leads": {
+      "client_jobs": 6,
+      "service_demand": 2,
+      "polling": 6
+    }
+  },
+  "replay_optimized": {
+    "cases": 15,
+    "eligible": 13,
+    "multiple": 7,
+    "first": {
+      "skipped": 2,
+      "valid": 13
+    },
+    "accepted": 13,
+    "calls": 13,
+    "median_seconds": 3.477,
+    "selected_hour": 0,
+    "leads": {
+      "client_jobs": 5,
+      "service_demand": 2,
+      "polling": 6
+    }
+  },
+  "replay_without_transfer_example": {
+    "w60.exact / polling / zero": 7,
+    "valid": 6,
+    "w60.src / client_jobs / zero": 1,
+    "w60.src / polling / zero": 1
+  }
+}

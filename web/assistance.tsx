@@ -55,6 +55,8 @@ function reference(key: string, e: Evidence) {
 
 function fallback(reasons: string[]) {
   switch (reasons.at(-1)) {
+    case "no_match":
+      return "No supported hypothesis for this evidence. Review the measurements manually.";
     case "offline":
       return "Local AI is offline.";
     case "busy":
@@ -174,6 +176,7 @@ export function Assistance({
   const [error, setError] = useState("");
   const current = useRef<AbortController | null>(null);
   const content = useRef<HTMLDivElement>(null);
+  const status = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const el = content.current;
     if (
@@ -237,6 +240,11 @@ export function Assistance({
           throw Error("Incomplete analysis.");
         data.sources.forEach((key) => reference(key, e));
       } else if (data.mode !== "backend_only") throw Error("Unknown response.");
+      if (
+        data.reasons.at(-1) === "no_match" &&
+        content.current?.contains(document.activeElement)
+      )
+        status.current?.focus({ preventScroll: true });
       setResult(data);
     } catch (exc) {
       if (current.current === controller)
@@ -261,20 +269,22 @@ export function Assistance({
       <summary>AI assistance</summary>
       <div className="stack" ref={content}>
         <div className="row spread">
-          <Button
-            tone={result ? "quiet" : "primary"}
-            onClick={analyze}
-            aria-disabled={pending}
-          >
-            {pending
-              ? "Analyzing…"
-              : lead
-                ? "Generate again"
-                : result || error
-                  ? "Try again"
-                  : "Generate analysis"}
-          </Button>
-          <small role="status">
+          {result?.reasons.at(-1) !== "no_match" && (
+            <Button
+              tone={result ? "quiet" : "primary"}
+              onClick={analyze}
+              aria-disabled={pending}
+            >
+              {pending
+                ? "Analyzing…"
+                : lead
+                  ? "Generate again"
+                  : result || error
+                    ? "Try again"
+                    : "Generate analysis"}
+            </Button>
+          )}
+          <small role="status" tabIndex={-1} ref={status}>
             {pending
               ? "Running locally…"
               : lead

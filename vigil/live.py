@@ -681,7 +681,9 @@ def api(dbfile, *, assistant=None):
             result = advice.fallback(evidence, ("busy",))
         else:
             try:
-                result = advice.review(evidence, generate, closed=True)
+                result = advice.review(
+                    evidence, generate, closed=True, constrained=True
+                )
             finally:
                 generating.release()
         recheck()
@@ -691,7 +693,7 @@ def api(dbfile, *, assistant=None):
             "revision": revision,
             "evidence": evidence.model_dump(),
             "attempts": 0
-            if result.reasons in (("offline",), ("busy",))
+            if result.reasons in (("offline",), ("busy",), ("no_match",))
             else len(result.reasons) + int(result.mode == "validated_selection"),
             **asdict(result),
         }

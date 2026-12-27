@@ -203,3 +203,111 @@ def test_unrelated_capture_flag_and_wrong_field_fail():
         )
     with pytest.raises(Rejected, match="semantic"):
         validate(claim(source="w60.dst", value=84), evidence())
+
+
+@pytest.mark.parametrize("case", ["equal_p95", "single_repeat"])
+def test_no_match_skips_generation(case):
+    generate = Mock()
+    result = review(dict(scenarios())[case], generate, closed=True, constrained=True)
+    generate.assert_not_called()
+    assert result.mode == "backend_only" and result.reasons == ("no_match",)
+    assert result.check is result.hypothesis is None and not result.sources
+
+
+def test_constrained_rejects_low_packet_transfer_even_with_correct_number():
+    e = evidence("destination")
+    wrong = claim(
+        source="packets.observed",
+        value=e.packets.observed,
+        unit="packets",
+        hypothesis="transfer",
+        check="transfer_logs",
+    )
+    right = claim(
+        source="w60.dst", value=93, hypothesis="service_demand", check="service_logs"
+    )
+    generate = Mock(side_effect=[wrong, right])
+    result = review(e, generate, closed=True, constrained=True)
+    assert result.reasons == ("semantic",)
+    assert result.sources == ("w60.dst", "w60.src")
+    for text, schema in [item.args for item in generate.call_args_list]:
+        assert "transfer_logs" not in text
+        assert "Example for" not in text
+        assert schema["properties"]["source"]["enum"] == ["w60.dst"]
+        assert schema["properties"]["value"]["enum"] == [93]
+    assert "Correction:" in generate.call_args.args[0]
+
+
+def test_constrained_rechecks_entire_row_after_generation():
+    e = evidence()
+    mixed = claim(check="transfer_logs")
+    generate = Mock(return_value=mixed)
+    result = review(e, generate, closed=True, constrained=True)
+    properties = generate.call_args.args[1]["properties"]
+    assert all(
+        value in properties[key]["enum"] for key, value in json.loads(mixed).items()
+    )
+    assert result.mode == "backend_only" and result.reasons == ("semantic", "semantic")
+    assert generate.call_count == 2
+
+
+def test_all_eligible_rows_are_grounded():
+    from vigil.advice import candidates, supported
+
+    for _, e in scenarios():
+        if e is None:
+            continue
+        rows = candidates(e)
+        assert [(r.source, r.hypothesis) for r in rows] == supported(e)
+        for row in rows:
+            assert validate(row.model_dump_json(), e) == row
+
+
+def test_hour_option_is_study_only():
+    from scripts.ai_quality import extended
+    from vigil.advice import Window
+
+    e = dict(scenarios())["single_repeat"]
+    raw = claim(source="w3600.exact", value=4)
+    with pytest.raises(Rejected, match="evidence"):
+        validate(raw, e)
+    history = Window(src=4, dst=4, exact=4, unique=4, partial=False)
+    assert extended(e, history, Mock(return_value=raw))["hour"]
+    assert (
+        extended(e, history, Mock(return_value=claim(source="w3600.exact", value=5)))[
+            "mode"
+        ]
+        == "backend_only"
+    )
+
+
+def test_ablation_removes_just_the_transfer_example():
+    from scripts.ai_quality import ablate
+    from vigil.advice import Claim, instructions
+
+    e = evidence()
+    generate = Mock(return_value=claim())
+    assert ablate(e, generate) == "valid"
+    text, schema = generate.call_args.args
+    assert (
+        text
+        == instructions(e).split("\nExample for 51")[0]
+        + "<|im_end|>\n<|im_start|>user\n"
+        + e.facts()
+        + "<|im_end|>\n<|im_start|>assistant\n"
+    )
+    assert schema == Claim.model_json_schema()
+
+
+def test_optimized_diagnosis_keeps_numeric_and_semantic_errors_separate():
+    from scripts.ai_quality import diagnose
+
+    e = evidence("source")
+    proposal = {
+        "source": "packets.observed",
+        "unit": "packets",
+        "hypothesis": "transfer",
+        "check": "transfer_logs",
+    }
+    assert diagnose(e, claim(**proposal, value=9)) == "transfer_at_or_below_p95"
+    assert diagnose(e, claim(**proposal, value=10)) == "numeric"

@@ -180,6 +180,13 @@ def regression():
         p.reload()
         expect(panel.locator("summary")).to_be_visible()
         expect(panel.locator(".ai-findings")).to_have_count(0)
+        override(mode="backend_only", reasons=["no_match"], attempts=0)
+        panel.locator("summary").click()
+        run()
+        expect(status).to_be_focused()
+        expect(panel).to_contain_text("No supported hypothesis")
+        expect(panel.get_by_role("button")).to_have_count(0)
+        expect(panel.locator("tbody tr")).to_have_count(4)
     print(
         "UI regression passed, 36 layouts, axe:",
         bool(os.getenv("VIGIL_AXE")),

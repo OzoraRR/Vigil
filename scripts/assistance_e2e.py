@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import resource
 import time
 from contextlib import contextmanager
 from http.client import HTTPConnection
@@ -16,8 +17,9 @@ import uvicorn
 from scripts.assisted_workbench import local_assistant
 from scripts.context_windows import build, counts
 from scripts.packet_reference import reference
+from vigil.advice import GUIDES, supported
 from vigil.benchmark import export_validation
-from vigil.flow_context import REFERENCE
+from vigil.flow_context import REFERENCE, FlowEvidence
 from vigil.workbench import create_app
 
 
@@ -126,6 +128,7 @@ def run(folder):
     stores = [path, folder / "study-flows/1.parquet"]
     original = [snapshot(store) for store in stores]
     results = []
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     with local_assistant() as llm:
         prompts = []
 
@@ -150,13 +153,30 @@ def run(folder):
                 )
                 assert "PRIVATE" not in json.dumps(r)
                 elapsed = time.perf_counter() - start
-                assert (
-                    r["attempts"] == len(prompts) - attempts and 1 <= r["attempts"] <= 2
-                )
+                assert r["attempts"] == len(prompts) - attempts
+                if r["reasons"] == ["no_match"]:
+                    assert r["mode"] == "backend_only" and r["attempts"] == 0
+                else:
+                    assert 1 <= r["attempts"] <= 2
                 assert "runtime" not in r["reasons"]
                 assert before == call("GET", url)
                 assert r["revision"] == 2 and r["flow"] == fid
                 ev = r["evidence"]
+                evidence = FlowEvidence.model_validate(ev)
+                choices = supported(evidence)
+                assert bool(choices) == bool(r["attempts"])
+                assert ("Incomplete history" in r["missing"]) == bool(
+                    evidence.incomplete
+                )
+                if r["mode"] == "validated_selection":
+                    assert any(
+                        r["sources"][0] == source
+                        and r["hypothesis"] == GUIDES[lead].hypothesis
+                        and r["check"] == GUIDES[lead].action
+                        for source, lead in choices
+                    )
+                else:
+                    assert not r["sources"] and r["hypothesis"] is r["check"] is None
                 row = frame.row(fid - 1, named=True)
                 assert ev["packets"]["observed"] == row["total_packets"]
                 assert ev["detector"]["reason"] == row["reason"]
@@ -183,10 +203,19 @@ def run(folder):
             call("POST", "1/delete")
             call("POST", url + "/advice", status=404)
             assert call("GET", "imports") == [] and not list(folder.rglob("*.parquet"))
-    return {"totals": totals, "calls": len(prompts), "reviews": results}
+    end = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return {
+        "totals": totals,
+        "calls": len(prompts),
+        "reviews": results,
+        "child_cpu_seconds": round(
+            end.ru_utime + end.ru_stime - usage.ru_stime - usage.ru_utime, 2
+        ),
+        "max_child_rss_kib_linux": end.ru_maxrss,
+    }
 
 
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         report = run(Path(tmp))
-    Path("docs/assistance_e2e.json").write_text(json.dumps(report, indent=2) + "\n")
+    Path("docs/quality_e2e.json").write_text(json.dumps(report, indent=2) + "\n")
