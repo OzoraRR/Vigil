@@ -48,6 +48,7 @@ Updated 27 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D42 | Confirmed | Phase 3.2 · Related activity option D combines exact directional matches, all same-source flows and all same-destination flows. Revisit bidirectional analysis and service statistics after AI quality evaluation. See the [matching rules](ARCHITECTURE.md#phase-32-evidence-contract). |
 | D43 | Confirmed | Phase 3.2 · Owner selected option B (60, 300, 900 seconds) after the [experiment](CONTEXT_WINDOWS.md). Compare option C adding 3600 seconds at LLM quality evaluation. The original experiment control used only 60 and 900 seconds. |
 | D44 | Confirmed scope | Phase 3.3 · Benchmark the 1.5B candidate only for now. Runtime selection remains open. |
+| D45 | Confirmed direction | Phase 3.4 · Evaluate A–E with E built on D. Keep numeric observations under backend control. Compare model interpretation separately from deterministic rendering. See [prompt study](PROMPT_STUDY.md). |
 
 ## Change history
 

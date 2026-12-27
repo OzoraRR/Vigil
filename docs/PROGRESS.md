@@ -1,5 +1,9 @@
 # Current progress
 
+## Phase 3.4 | Prompt engineering
+
+D45 recorded in DECISIONS.md and ARCHITECTURE.md. See [comparison](PROMPT_STUDY.md), prompt_review.json, scripts/prompt_study.py and tests/test_prompt_study.py. Tested six arms on eight synthetic scenarios under Ollama four threads. E had 3/8 evidence errors versus 7/8 for the fresh control. Its backend observations were accurate but both missing fields omitted partial history. Two responses across B and D were truncated. 143 pytest checks passed with the existing Starlette warning. No live changes. Next exercise for Phase 3.5 is to reject unsupported claims and distinguish a zero count from unavailable history.
+
 ## Phase 3.3 | Local runtime benchmark
 
 D43 and D44 recorded. Added scripts/local_llm.py, tests/test_local_llm.py and [benchmark protocol](LOCAL_LLM.md). Both isolated CPU runtimes passed plumbing checks at four and eight threads using a tiny fixture. 126 tests passed with the existing Starlette warning. Verified Qwen 1.5B Q4_K_M and measured four configurations on synthetic cases. See docs/local_llm_results.json. Ollama four threads is the proposed development setting. All 24 warm answers parsed but 14 of 16 burst and sustained observations confused flows with packets. No live integration. Next exercise is to compare one answer with the measured flow and packet counts and test explicit units in Phase 3.4.

@@ -84,6 +84,10 @@ Count each flow ID once per group per window. A combined count must use the unio
 
 Use endpoints locally for grouping. Exclude raw addresses, labels, filenames, notes, verdicts and raw rows from prompts. Require evidence references and explicit uncertainty. Do not retrieve external material in this phase.
 
+## Phase 3.4 prompt experiment
+
+[D45](DECISIONS.md) separates backend-rendered facts from model-generated hypotheses, missing evidence, suggested checks and evidence references. A model must not override the facts. The [offline comparison](PROMPT_STUDY.md) does not activate assistance on the live workspace.
+
 ## Optional assistance and learning
 
 Give the model only the necessary statistics and approved excerpts. Feature percentiles describe unusual values, not causal contributions. Require separate fields for observations, hypotheses, missing evidence, suggested checks and source IDs. Validate source IDs against retrieved passages. Allow an empty ATT&CK mapping. A timeout or invalid response must leave manual review available.

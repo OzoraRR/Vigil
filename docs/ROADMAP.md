@@ -6,7 +6,7 @@ Work in order as time permits. Record verified results, blockers and the next ex
 
 ## Phase 3 · AI integration
 
-[Scope decision D41](DECISIONS.md) recorded. The [evidence contract](ARCHITECTURE.md#phase-32-evidence-contract) is in design. [Related groups D42](DECISIONS.md) confirmed. [Window benchmark](CONTEXT_WINDOWS.md) completed on validation. [Local runtime benchmark](LOCAL_LLM.md) completed on one model under D44. Next test prompt grounding and unit handling in Phase 3.4. Retrieval remains deferred.
+[Scope decision D41](DECISIONS.md) recorded. The [evidence contract](ARCHITECTURE.md#phase-32-evidence-contract) is in design. [Related groups D42](DECISIONS.md) confirmed. [Window benchmark](CONTEXT_WINDOWS.md) completed on validation. [Local runtime benchmark](LOCAL_LLM.md) completed on one model under D44. [Phase 3.4 prompt comparison](PROMPT_STUDY.md) completed on synthetic cases. Next validate structured responses and fallback in Phase 3.5. Retrieval remains deferred.
 
 ## Phase 2 · UI/UX
 
