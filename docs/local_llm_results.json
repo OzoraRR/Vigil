@@ -1,0 +1,430 @@
+{
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "smoke_only": false,
+  "results": [
+    {
+      "runtime": "llama",
+      "threads": 4,
+      "startup_s": 0.811,
+      "first": {
+        "case": "burst",
+        "wall_s": 6.1942,
+        "cpu_s": 22.05,
+        "rss_mib": 1855.3,
+        "tokens": 114,
+        "tokens_s": 30.31,
+        "schema": true,
+        "refs": true,
+        "count": false,
+        "partial": true,
+        "unique_packet_phrase": false
+      },
+      "warm": [
+        {
+          "case": "burst",
+          "wall_s": 7.5103,
+          "cpu_s": 27.28,
+          "rss_mib": 1859.9,
+          "tokens": 152,
+          "tokens_s": 30.32,
+          "schema": true,
+          "refs": false,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        },
+        {
+          "case": "sustained",
+          "wall_s": 7.729,
+          "cpu_s": 28.22,
+          "rss_mib": 1859.9,
+          "tokens": 160,
+          "tokens_s": 30.13,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "partial",
+          "wall_s": 6.3103,
+          "cpu_s": 22.87,
+          "rss_mib": 1860.0,
+          "tokens": 112,
+          "tokens_s": 29.38,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        },
+        {
+          "case": "burst",
+          "wall_s": 7.3276,
+          "cpu_s": 26.74,
+          "rss_mib": 1860.0,
+          "tokens": 139,
+          "tokens_s": 29.93,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "sustained",
+          "wall_s": 6.4832,
+          "cpu_s": 23.54,
+          "rss_mib": 1860.2,
+          "tokens": 117,
+          "tokens_s": 29.51,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "partial",
+          "wall_s": 6.2567,
+          "cpu_s": 22.94,
+          "rss_mib": 1860.2,
+          "tokens": 114,
+          "tokens_s": 30.3,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        }
+      ],
+      "summary": {
+        "wall_s": 6.905,
+        "cpu_s": 25.14,
+        "tokens_s": 30.03,
+        "rss_mib": 1860.2,
+        "valid": 5,
+        "checks": 0
+      }
+    },
+    {
+      "runtime": "ollama",
+      "threads": 8,
+      "startup_s": 0.101,
+      "first": {
+        "case": "burst",
+        "wall_s": 6.6885,
+        "cpu_s": 47.74,
+        "rss_mib": 1302.8,
+        "tokens": 170,
+        "tokens_s": 37.34,
+        "schema": true,
+        "refs": true,
+        "count": false,
+        "partial": true,
+        "unique_packet_phrase": true
+      },
+      "warm": [
+        {
+          "case": "burst",
+          "wall_s": 5.5218,
+          "cpu_s": 44.32,
+          "rss_mib": 1315.9,
+          "tokens": 155,
+          "tokens_s": 35.88,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "sustained",
+          "wall_s": 4.1921,
+          "cpu_s": 33.72,
+          "rss_mib": 1327.6,
+          "tokens": 108,
+          "tokens_s": 35.23,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "partial",
+          "wall_s": 5.8165,
+          "cpu_s": 46.66,
+          "rss_mib": 1338.0,
+          "tokens": 170,
+          "tokens_s": 35.66,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        },
+        {
+          "case": "burst",
+          "wall_s": 4.7042,
+          "cpu_s": 37.79,
+          "rss_mib": 1349.6,
+          "tokens": 126,
+          "tokens_s": 35.84,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "sustained",
+          "wall_s": 5.4204,
+          "cpu_s": 43.48,
+          "rss_mib": 1360.8,
+          "tokens": 154,
+          "tokens_s": 35.55,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "partial",
+          "wall_s": 4.1687,
+          "cpu_s": 33.49,
+          "rss_mib": 1372.2,
+          "tokens": 112,
+          "tokens_s": 36.39,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        }
+      ],
+      "summary": {
+        "wall_s": 5.062,
+        "cpu_s": 40.635,
+        "tokens_s": 35.75,
+        "rss_mib": 1372.2,
+        "valid": 6,
+        "checks": 0
+      }
+    },
+    {
+      "runtime": "llama",
+      "threads": 8,
+      "startup_s": 0.824,
+      "first": {
+        "case": "burst",
+        "wall_s": 7.6247,
+        "cpu_s": 48.49,
+        "rss_mib": 1855.0,
+        "tokens": 173,
+        "tokens_s": 31.27,
+        "schema": true,
+        "refs": true,
+        "count": false,
+        "partial": true,
+        "unique_packet_phrase": true
+      },
+      "warm": [
+        {
+          "case": "burst",
+          "wall_s": 5.6783,
+          "cpu_s": 36.53,
+          "rss_mib": 1859.5,
+          "tokens": 114,
+          "tokens_s": 31.91,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        },
+        {
+          "case": "sustained",
+          "wall_s": 6.382,
+          "cpu_s": 40.69,
+          "rss_mib": 1859.5,
+          "tokens": 140,
+          "tokens_s": 31.8,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "partial",
+          "wall_s": 4.9506,
+          "cpu_s": 31.76,
+          "rss_mib": 1859.5,
+          "tokens": 94,
+          "tokens_s": 31.5,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": false,
+          "unique_packet_phrase": false
+        },
+        {
+          "case": "burst",
+          "wall_s": 7.4282,
+          "cpu_s": 47.44,
+          "rss_mib": 1859.7,
+          "tokens": 170,
+          "tokens_s": 31.6,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "sustained",
+          "wall_s": 5.7658,
+          "cpu_s": 36.92,
+          "rss_mib": 1859.9,
+          "tokens": 121,
+          "tokens_s": 31.99,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "partial",
+          "wall_s": 6.9982,
+          "cpu_s": 44.55,
+          "rss_mib": 1859.9,
+          "tokens": 162,
+          "tokens_s": 31.7,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        }
+      ],
+      "summary": {
+        "wall_s": 6.074,
+        "cpu_s": 38.805,
+        "tokens_s": 31.75,
+        "rss_mib": 1859.9,
+        "valid": 6,
+        "checks": 0
+      }
+    },
+    {
+      "runtime": "ollama",
+      "threads": 4,
+      "startup_s": 0.101,
+      "first": {
+        "case": "burst",
+        "wall_s": 8.4027,
+        "cpu_s": 31.03,
+        "rss_mib": 1319.8,
+        "tokens": 169,
+        "tokens_s": 30.18,
+        "schema": true,
+        "refs": true,
+        "count": false,
+        "partial": true,
+        "unique_packet_phrase": true
+      },
+      "warm": [
+        {
+          "case": "burst",
+          "wall_s": 5.3235,
+          "cpu_s": 21.32,
+          "rss_mib": 1332.6,
+          "tokens": 116,
+          "tokens_s": 30.43,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "sustained",
+          "wall_s": 5.8072,
+          "cpu_s": 23.27,
+          "rss_mib": 1343.4,
+          "tokens": 124,
+          "tokens_s": 30.64,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "partial",
+          "wall_s": 8.5231,
+          "cpu_s": 34.09,
+          "rss_mib": 1354.4,
+          "tokens": 209,
+          "tokens_s": 30.93,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        },
+        {
+          "case": "burst",
+          "wall_s": 5.654,
+          "cpu_s": 22.66,
+          "rss_mib": 1367.0,
+          "tokens": 124,
+          "tokens_s": 30.91,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "sustained",
+          "wall_s": 8.2569,
+          "cpu_s": 33.03,
+          "rss_mib": 1378.1,
+          "tokens": 200,
+          "tokens_s": 30.42,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": true
+        },
+        {
+          "case": "partial",
+          "wall_s": 6.4309,
+          "cpu_s": 25.78,
+          "rss_mib": 1390.6,
+          "tokens": 168,
+          "tokens_s": 32.09,
+          "schema": true,
+          "refs": true,
+          "count": false,
+          "partial": true,
+          "unique_packet_phrase": false
+        }
+      ],
+      "summary": {
+        "wall_s": 6.119,
+        "cpu_s": 24.525,
+        "tokens_s": 30.775,
+        "rss_mib": 1390.6,
+        "valid": 6,
+        "checks": 0
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Current progress
 
+## Phase 3.3 | Local runtime benchmark
+
+D43 and D44 recorded. Added scripts/local_llm.py, tests/test_local_llm.py and [benchmark protocol](LOCAL_LLM.md). Both isolated CPU runtimes passed plumbing checks at four and eight threads using a tiny fixture. 126 tests passed with the existing Starlette warning. Verified Qwen 1.5B Q4_K_M and measured four configurations on synthetic cases. See docs/local_llm_results.json. Ollama four threads is the proposed development setting. All 24 warm answers parsed but 14 of 16 burst and sustained observations confused flows with packets. No live integration. Next exercise is to compare one answer with the measured flow and packet counts and test explicit units in Phase 3.4.
+
 ## Phase 3.2 | Time window experiment
 
 [Study and limitations](CONTEXT_WINDOWS.md) with aggregate context_windows.json, scripts/context_windows.py and tests/test_context_windows.py. Compared 31 timing combinations on the validation import. The proposed 1, 5 and 15 minute summary reduced queue reconstruction error by 53.1% versus B. Adding an hour gave the lowest error. No production changes or test split access. 124 tests passed with one existing Starlette warning. Next compare short and long summaries in a local runtime benchmark and check whether the extra hour changes supported observations.
