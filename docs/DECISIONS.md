@@ -45,6 +45,7 @@ Updated 21 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D39 | Confirmed | Phase 2.3 · Owner selected C. Add All Flows as the third Investigations tab for manual inspection. Storage and retention are pending. D25 remains fixed. |
 | D40 | Confirmed | Owner selected B and manual retention. Keep local metadata, predictions and 98 features until explicit deletion. No retained CSV copy. D39 scope unchanged. |
 | D41 | Confirmed direction | Phase 3.2 · Option D includes selected flow features, ML outputs, normal reference statistics and time-bounded summaries of related flows. Revisit option E (curated retrieval) only after AI quality evaluation. D25 and D40 remain unchanged. |
+| D42 | Confirmed | Phase 3.2 · Related activity option D combines exact directional matches, all same-source flows and all same-destination flows. Revisit bidirectional analysis and service statistics after AI quality evaluation. See the [matching rules](ARCHITECTURE.md#phase-32-evidence-contract). |
 
 ## Change history
 

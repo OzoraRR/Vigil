@@ -1,5 +1,9 @@
 # Current progress
 
+## Phase 3.2 | Related activity groups
+
+D42 recorded in DECISIONS.md, ARCHITECTURE.md and ROADMAP.md. Verified the synthetic four-flow example using set membership. This supersedes the earlier pending grouping proposal. No runtime changes. Next compare burst and sustained activity across candidate windows and check history coverage.
+
 ## Phase 3.2 | Evidence scope
 
 GitHub main verified at 0cb0841 through Phase 2.13. Recorded D41 in DECISIONS.md and linked the design in ROADMAP.md and ARCHITECTURE.md. Checked vigil/live.py for local timestamps and endpoint metadata. Grouping and windows are proposals. No aggregation, inference or new data retention implemented. Next exercise is to distinguish repeated flows from failed authentication attempts and choose the scope of related activity.

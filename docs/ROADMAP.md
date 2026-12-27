@@ -6,7 +6,7 @@ Work in order as time permits. Record verified results, blockers and the next ex
 
 ## Phase 3 · AI integration
 
-[Scope decision D41](DECISIONS.md) recorded. The [evidence contract](ARCHITECTURE.md#phase-32-evidence-contract) is in design. Next confirm related-flow rules and time windows, then benchmark local inference with synthetic cases. Retrieval remains deferred.
+[Scope decision D41](DECISIONS.md) recorded. The [evidence contract](ARCHITECTURE.md#phase-32-evidence-contract) is in design. [Related groups D42](DECISIONS.md) confirmed. Next evaluate time windows, then benchmark local inference with synthetic cases. Retrieval remains deferred.
 
 ## Phase 2 · UI/UX
 

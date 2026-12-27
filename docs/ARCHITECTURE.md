@@ -70,7 +70,17 @@ Keep workflow status separate from verdict. An analyst may close a review as inc
 | Normal reference | Version-matched benign training median and P95 per feature. Mark unavailable if absent or incompatible. |
 | Related activity | Matching rule, window, number of other flows, distinct counts and coverage limitations |
 
-Proposed baseline for evaluation only. Within the same import, count earlier flows from the same observed source to the same destination, destination port and protocol. Allow source ports to vary. Compare 60-second and 15-minute windows using [t − window, t) at the selected timestamp t. Count each row once within each window. Never sum overlapping windows. Report incomplete history and distinguish missing data from zero matches. An observed endpoint does not identify a person. Flow counts do not measure authentication failures.
+[D42](DECISIONS.md) defines three overlapping groups within the same import. Preserve the recorded direction.
+
+| Group | Match against the selected flow |
+| --- | --- |
+| Exact | Same source IP, destination IP, destination port and protocol. Source port may vary. |
+| Source | Same source IP across all destinations, ports and protocols. |
+| Destination | Same destination IP across all sources, ports and protocols. |
+
+Count each flow ID once per group per window. A combined count must use the union of matching IDs. For example, four earlier flows matching respectively the exact tuple, the same endpoint pair on another port, only the source and only the destination yield 1 exact, 3 source, 3 destination and 4 unique flows. The intersection of source and destination includes both of the first two flows.
+
+Proposed timing for evaluation only. Compare 60-second and 15-minute windows using [t − window, t) at the selected timestamp t. Never sum overlapping windows. Report incomplete history and distinguish missing data from zero matches. An observed endpoint does not identify a person. Flow counts do not measure authentication failures.
 
 Use endpoints locally for grouping. Exclude raw addresses, labels, filenames, notes, verdicts and raw rows from prompts. Require evidence references and explicit uncertainty. Do not retrieve external material in this phase.
 
