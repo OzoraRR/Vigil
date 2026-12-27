@@ -1,5 +1,11 @@
 # Current progress
 
+## Phase 2.13 | Usability walkthroughs
+
+[Task results and reproduction](design/USABILITY.md) cover keyboard, emulated touch and local validation. Updated web/live.tsx and web/system.tsx for row activation, post-save focus and whitespace feedback. Added scripts/usability.py and extended scripts/live_demo.py through a persisted validation verdict. Updated LIVE.md and ROADMAP.md. Detection, storage and retention contracts unchanged.
+
+First anomaly to notes fell from 28 to 3 Tabs after Enter. Production build, both input paths, component, prototype, legacy and live checks passed. Validation matched all 425,311 flows and one temporary closed review was verified before import deletion. 122 pytest checks passed. Chromium passed 423 layout checks with axe-core enabled. Scoped Ruff and Prettier passed. Existing Starlette and Lucide warnings remain. No test split rescore or participant study. Next exercise is to observe a first-time reviewer finding a saved case without prompts and record any confusion about permanent closure.
+
 ## Phase 2.12 | Responsive design and accessibility
 
 Updated the live workspace, shared controls, detection and model panels, and archived UI in web/. Added scripts/accessibility.py with the disposable server shared by scripts/live_demo.py. See the [keyboard and layout guide](design/ACCESSIBILITY.md), screenshots, LIVE.md and ROADMAP.md. D25 and D37–D40 unchanged.

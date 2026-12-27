@@ -117,7 +117,7 @@ export function FlowTable({
   rows: FlowRow[];
   heading: string;
   selected?: number;
-  onPick: (id: number) => void;
+  onPick: (id: number, keyboard: boolean) => void;
 }) {
   const hasStatus = rows.some((r) => r.status);
   return (
@@ -142,7 +142,7 @@ export function FlowTable({
           <tr
             key={row.id}
             className={row.id === selected ? "current" : ""}
-            onClick={() => onPick(row.id)}
+            onClick={(event) => onPick(row.id, event.detail === 0)}
           >
             <td>
               <button

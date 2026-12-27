@@ -872,6 +872,13 @@ function Workspace({
   const searchBox = useRef<HTMLInputElement>(null);
   const panel = useRef<HTMLElement>(null);
   const wasDetail = useRef(false);
+  const focusAfterSave = useRef<number | null>(null);
+  const result = useRef<HTMLDivElement>(null);
+  function restoreFocus(id: number, control: HTMLElement | null) {
+    if (!control || focusAfterSave.current !== id) return;
+    focusAfterSave.current = null;
+    if (document.activeElement === document.body) control.focus();
+  }
   const [completed, report] = useState<{ id: number; closed: boolean }>();
   function prior(queue: string): QueueView {
     return {
@@ -943,19 +950,27 @@ function Workspace({
       matchMedia("(max-width:68rem)").matches
     ) {
       if (detail && selected) panel.current?.focus();
-      else if (wasDetail.current)
+      else if (wasDetail.current && focusAfterSave.current === null)
         el?.querySelector<HTMLButtonElement>(".current button")?.focus();
     }
     wasDetail.current = detail;
+    if (completed)
+      restoreFocus(
+        completed.id,
+        result.current?.querySelector("button") ?? null,
+      );
+    if (focusAfterSave.current !== selected?.flow_id)
+      focusAfterSave.current = null;
     if (data.page !== v.page || (v.id && selected?.flow_id !== v.id)) {
       persist({ ...v, page: data.page, id: selected?.flow_id ?? 0 });
     }
   }, [data, scrollKey, detail]);
-  function select(fid: number) {
+  function select(fid: number, keyboard: boolean) {
     report(undefined);
     persist({ ...v, id: fid });
     if (!detail && matchMedia("(max-width:68rem)").matches)
       go("Investigations/detail");
+    else if (keyboard) panel.current?.focus();
   }
   useEffect(() => {
     function press(e: KeyboardEvent) {
@@ -1046,7 +1061,7 @@ function Workspace({
         </small>
       </div>
       {completed && (
-        <div className="row spread review-result bar">
+        <div ref={result} className="row spread review-result bar">
           <small role="status">
             Flow #{completed.id} ·{" "}
             {completed.closed ? "Review closed" : "Investigation started"}
@@ -1257,7 +1272,9 @@ function Workspace({
               b={b}
               id={selected.flow_id}
               version={version}
+              restoreFocus={restoreFocus}
               saved={(closed, manual, active) => {
+                if (active) focusAfterSave.current = selected.flow_id;
                 if (
                   active &&
                   ((manual && v.status === "Unreviewed") ||
@@ -1287,7 +1304,9 @@ function Panel({
   id,
   version,
   saved,
+  restoreFocus,
 }: {
+  restoreFocus: (id: number, control: HTMLElement | null) => void;
   b: Batch;
   id: number;
   version: number;
@@ -1413,6 +1432,12 @@ function Panel({
           <label className="note-label">
             <strong>Investigation notes</strong>
             <textarea
+              ref={
+                closed || !r?.note
+                  ? (node) => restoreFocus(id, node)
+                  : undefined
+              }
+              aria-describedby={closed ? undefined : "review-status"}
               rows={4}
               value={d.text}
               maxLength={10000}
@@ -1439,6 +1464,8 @@ function Panel({
                   Save draft
                 </Button>
                 <select
+                  ref={(node) => restoreFocus(id, node)}
+                  aria-describedby="review-status"
                   aria-label="Verdict"
                   value={d.verdict}
                   disabled={busy || !!conflict}
@@ -1467,14 +1494,14 @@ function Panel({
                 )}
               </div>
               <div className="row spread">
-                <small role="status">
+                <small id="review-status" role="status">
                   {busy
                     ? "Saving…"
-                    : dirty
-                      ? "Unsaved changes"
-                      : r?.note
-                        ? "Draft saved · " + r.updated + " UTC"
-                        : "Notes required to close"}
+                    : !d.text.trim()
+                      ? "Notes required to close"
+                      : dirty || !r
+                        ? "Unsaved changes"
+                        : "Draft saved · " + r.updated + " UTC"}
                   {d.verdict && " · Verdict pending"}
                 </small>
                 {draft && !busy && !conflict && (
