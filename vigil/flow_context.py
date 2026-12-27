@@ -7,6 +7,7 @@ from pydantic import Field, model_validator
 
 from vigil.advice import Detector, Evidence, Packets, Window
 from vigil.bundle import manifest
+from vigil.fusion import apply_rule
 from vigil.label_audit import FAMILIES
 
 # Reproduce with python -m scripts.packet_reference. No runtime training-data access.
@@ -128,7 +129,7 @@ def context(frame: pl.LazyFrame, row: dict):
     }
 
 
-def build(frame: pl.LazyFrame, row: dict):
+def build(frame: pl.LazyFrame, row: dict, model):
     spec = manifest()
     if (
         any(row["version"] != v for v in (REFERENCE["version"], spec["version"]))
@@ -153,6 +154,21 @@ def build(frame: pl.LazyFrame, row: dict):
         "anomaly_flag"
     ] != (d.pca_error > d.threshold):
         raise ValueError("Flag mismatch")
+    if (
+        d.binary_threshold != model.b["threshold"]
+        or d.threshold != model.a["threshold"]
+    ):
+        raise ValueError("Unexpected threshold")
+    if d.family is not None:
+        accepted = apply_rule(
+            d.probability,
+            d.confidence,
+            d.pca_error,
+            row["anomaly_flag"],
+            model.rules[d.family],
+        )
+        if accepted != (d.queue == "ATTACK_ALERT"):
+            raise ValueError("Fusion policy mismatch")
     return FlowEvidence(
         **context(frame, row),
         detector=d,

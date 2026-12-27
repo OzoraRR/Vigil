@@ -1,5 +1,6 @@
 """Real loopback API and local Ollama against a disposable CICIDS validation import."""
 
+import hashlib
 import json
 import re
 import time
@@ -71,6 +72,11 @@ def serve(path, assistant=None):
         thread.join(10)
 
 
+def snapshot(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").digest()
+
+
 def run(folder):
     assert reference() == REFERENCE
     path = folder / "study.sqlite"
@@ -117,13 +123,16 @@ def run(folder):
             call("POST", url + "/advice", status=409)
             call("POST", url, note | {"revision": 1, "verdict": "Inconclusive"})
         assert call("POST", url + "/advice")["reasons"] == ["offline"]
+    stores = [path, folder / "study-flows/1.parquet"]
+    original = [snapshot(store) for store in stores]
     results = []
     with local_assistant() as llm:
         prompts = []
 
         def audited(text, schema):
             assert not re.search(
-                r"PRIVATE|Inconclusive|annotation|(?:\d{1,3}\.){3}\d{1,3}", text
+                r"PRIVATE|Inconclusive|annotation|(?:\d{1,3}\.){3}\d{1,3}",
+                text + json.dumps(schema),
             )
             prompts.append(True)
             return llm(text, schema)
@@ -134,7 +143,12 @@ def run(folder):
                 before = call("GET", url)
                 start = time.perf_counter()
                 attempts = len(prompts)
-                r = call("POST", url + "/advice")
+                r = call(
+                    "POST",
+                    url + "/advice",
+                    {"verdict": "PRIVATE_OVERRIDE", "evidence": "PRIVATE_OVERRIDE"},
+                )
+                assert "PRIVATE" not in json.dumps(r)
                 elapsed = time.perf_counter() - start
                 assert (
                     r["attempts"] == len(prompts) - attempts and 1 <= r["attempts"] <= 2
@@ -164,6 +178,8 @@ def run(folder):
                 print(results[-1], flush=True)
             stats = call("GET", "imports")[0]
             assert stats["closed"] == len(sample) and stats["stats"]["totals"] == totals
+            assert [snapshot(store) for store in stores] == original
+            print("SQLite and Parquet unchanged", flush=True)
             call("POST", "1/delete")
             call("POST", url + "/advice", status=404)
             assert call("GET", "imports") == [] and not list(folder.rglob("*.parquet"))

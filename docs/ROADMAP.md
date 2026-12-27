@@ -6,7 +6,7 @@ Work in order as time permits. Record verified results, blockers and the next ex
 
 ## Phase 3 · AI integration
 
-[Scope decision D41](DECISIONS.md) recorded. The [evidence contract](ARCHITECTURE.md#phase-32-evidence-contract) is in design. [Related groups D42](DECISIONS.md) confirmed. [Window benchmark](CONTEXT_WINDOWS.md) completed on validation. [Local runtime benchmark](LOCAL_LLM.md) completed on one model under D44. [Phase 3.4 prompt comparison](PROMPT_STUDY.md) completed on synthetic cases. [Phase 3.5 validation](RESPONSE_VALIDATION.md) tested offline. [Phase 3.6 backend](ASSISTANCE_API.md) verified on the local validation import. [Phase 3.7 interface](design/AI_ASSISTANCE.md) verified in Chromium. Next test AI security and privacy in Phase 3.8. Retrieval remains deferred.
+[Scope decision D41](DECISIONS.md) recorded. The [evidence contract](ARCHITECTURE.md#phase-32-evidence-contract) is in design. [Related groups D42](DECISIONS.md) confirmed. [Window benchmark](CONTEXT_WINDOWS.md) completed on validation. [Local runtime benchmark](LOCAL_LLM.md) completed on one model under D44. [Phase 3.4 prompt comparison](PROMPT_STUDY.md) completed on synthetic cases. [Phase 3.5 validation](RESPONSE_VALIDATION.md) tested offline. [Phase 3.6 backend](ASSISTANCE_API.md) verified on the local validation import. [Phase 3.7 interface](design/AI_ASSISTANCE.md) verified in Chromium. [Phase 3.8 security and privacy](AI_SECURITY.md) tested on the local ML workflow. Next evaluate suggestion quality and retry behavior. Retrieval remains deferred.
 
 ## Phase 2 · UI/UX
 

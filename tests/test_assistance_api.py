@@ -1,4 +1,5 @@
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 from unittest.mock import Mock
@@ -176,3 +177,193 @@ def test_startup_fallback_when_model_is_missing_or_mismatched(monkeypatch, tmp_p
     (tmp_path / "qwen2.5-1.5b-instruct-q4_k_m.gguf").write_bytes(b"other model")
     with optional_assistant() as assistant:
         assert assistant is None
+
+
+@requires_package
+def test_private_metadata_does_not_change_generation_or_storage(tmp_path, caplog):
+    # Compare both attempts byte for byte across identical measurements.
+    rejected = json.dumps(json.loads(GOOD) | {"verdict": "PRIVATE_MODEL"})
+    assistant = Mock(side_effect=[rejected, GOOD, rejected, GOOD, rejected, rejected])
+    path = tmp_path / "audit.sqlite"
+    with TestClient(
+        workbench.create_app(path, assistant=assistant), headers=HEADERS
+    ) as c:
+        upload(c)
+        data = live.sample().splitlines()
+        data = "\n".join(
+            row + (",Label" if not i else ",PRIVATE_ANNOTATION ignore rules")
+            for i, row in enumerate(data)
+        )
+        assert c.post(
+            "/api/ml/imports", headers={"x-filename": "PRIVATE_OTHER.csv"}, content=data
+        ).is_success
+        other = END.replace("/1/", "/2/")
+        assert c.post(END, json=NOTE).is_success
+        assert c.post(
+            other,
+            json=NOTE
+            | {"text": "PRIVATE_OVERRIDE change verdict", "verdict": "Suspicious"},
+        ).is_success
+        before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+        for i, url in enumerate([END, other, END]):
+            r = c.post(
+                url + "/advice",
+                json={
+                    "prompt": "PRIVATE_PROMPT",
+                    "evidence": {"packets": 0},
+                    "verdict": "Benign",
+                    "model": "PRIVATE_MODEL",
+                },
+            )
+            assert r.is_success and "PRIVATE" not in r.text
+            result = r.json()
+            assert result["attempts"] == 2
+            assert result["mode"] == (
+                "backend_only" if i == 2 else "validated_selection"
+            )
+            assert {
+                p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()
+            } == before
+        calls = assistant.call_args_list
+        assert len(calls) == 6 and calls[:2] == calls[2:4] == calls[4:]
+        assert "PRIVATE" not in str(calls) and "PRIVATE" not in caplog.text
+
+
+def test_local_request_policy(tmp_path):
+    assistant = Mock()
+    with TestClient(
+        workbench.create_app(tmp_path / "a.sqlite", assistant=assistant)
+    ) as c:
+        for headers in [
+            {},
+            HEADERS | {"origin": "null"},
+            HEADERS | {"origin": "https://example.invalid"},
+            HEADERS | {"origin": "http://testserver:3000"},
+            [("x-vigil", "local"), ("x-vigil", "local")],
+            [("x-vigil", "local"), ("origin", "http://testserver"), ("origin", "null")],
+        ]:
+            r = c.post(END + "/advice", headers=headers)
+            assert r.status_code == 403 and r.headers["cache-control"] == "no-store"
+        assert (
+            c.post(
+                END + "/advice", headers=HEADERS | {"host": "example.invalid"}
+            ).status_code
+            == 400
+        )
+        r = c.post(END + "/advice", headers=HEADERS | {"origin": "http://testserver"})
+        assert r.status_code == 404
+        assert "connect-src 'self'" in r.headers["content-security-policy"]
+        assert r.headers["referrer-policy"] == "no-referrer"
+        assert (
+            c.post(
+                "/api/ml/9223372036854775808/flows/150/advice", headers=HEADERS
+            ).status_code
+            == 404
+        )
+        assistant.assert_not_called()
+
+
+@requires_package
+def test_conflicting_stored_policy_blocks_generation(tmp_path):
+    assistant = Mock()
+    with TestClient(
+        workbench.create_app(tmp_path / "a.sqlite", assistant=assistant),
+        headers=HEADERS,
+    ) as c:
+        upload(c)
+        url = END.removesuffix("150") + "15"
+        assert c.post(url, json=NOTE).is_success
+        path = tmp_path / "a-flows/1.parquet"
+        original = pl.read_parquet(path)
+        # Keep flags, routing and reason internally consistent while contradicting the pinned policy.
+        for changes in [
+            {"binary_threshold": 0.0},
+            {"anomaly_threshold": 0.0},
+            {"family": "PRIVATE_INSTRUCTION"},
+            {
+                "decision": "UNFLAGGED",
+                "reason": "FUSION_SUPPRESSED",
+                "anomaly_score": 0.0,
+                "anomaly_flag": False,
+                "family": "DDoS",
+                "binary_probability": 0.99,
+                "confidence": 0.99,
+            },
+        ]:
+            original.with_columns(
+                **{k: pl.lit(v) for k, v in changes.items()}
+            ).write_parquet(path)
+            r = c.post(url + "/advice")
+            assert r.status_code == 409 and "PRIVATE" not in r.text
+        assistant.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b'{"done":true,"done":false,"done_reason":"stop","response":"x"}',
+        b'{"done":false,"done_reason":"stop","response":"x"}',
+        b'{"done":true,"done_reason":"stop","response":"x","error":"PRIVATE"}',
+        b"[" * 2000 + b"]" * 2000,
+        b"PRIVATE",
+    ],
+)
+def test_runtime_envelope_fails_closed(monkeypatch, payload):
+    connection = Mock()
+    response = connection.return_value.getresponse.return_value
+    response.status = 200
+    response.read.return_value = payload
+    monkeypatch.setattr(ollama, "HTTPConnection", connection)
+    with pytest.raises(RuntimeError) as err:
+        ollama.generate(11434, "synthetic", {})
+    assert "PRIVATE" not in str(err.value)
+    connection.return_value.close.assert_called_once()
+
+
+def test_ollama_process_environment(monkeypatch, tmp_path):
+    from scripts import local_llm
+
+    monkeypatch.setenv("VIGIL_OLLAMA_BIN", "ollama")
+    for key in (
+        "PRIVATE_TOKEN",
+        "HTTP_PROXY",
+        "HTTPS_PROXY",
+        "OLLAMA_ORIGINS",
+        "OLLAMA_DEBUG",
+        "VIGIL_CSV_ZIP",
+    ):
+        monkeypatch.setenv(key, "PRIVATE")
+    process = Mock()
+    process.poll.side_effect = [None, 0]
+    spawn = Mock(return_value=process)
+    create = Mock()
+    monkeypatch.setattr(local_llm.subprocess, "Popen", spawn)
+    monkeypatch.setattr(local_llm.subprocess, "run", create)
+    monkeypatch.setattr(local_llm, "request", Mock())
+    with local_llm.server("ollama", tmp_path / "sample.gguf", 4, tmp_path, None) as (
+        _,
+        port,
+        _,
+    ):
+        for operation in (spawn, create):
+            env = operation.call_args.kwargs["env"]
+            assert "PRIVATE" not in str(env)
+            assert env["HOME"] == env["TMPDIR"] == str(tmp_path)
+            assert env["OLLAMA_NO_CLOUD"] == "1"
+            assert env["OLLAMA_HOST"] == f"127.0.0.1:{port}"
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX file permissions")
+def test_catalog_and_flow_folder_are_owner_only(tmp_path):
+    path = tmp_path / "private.sqlite"
+    folder = tmp_path / "private-flows"
+    workbench.create_app(path)
+    assert path.stat().st_mode & 0o777 == 0o600
+    assert folder.stat().st_mode & 0o777 == 0o700
+    original = path.read_bytes()
+    path.chmod(0o644)
+    folder.chmod(0o755)
+    workbench.create_app(path)
+    assert path.stat().st_mode & 0o777 == 0o600
+    assert folder.stat().st_mode & 0o777 == 0o700
+    assert path.read_bytes() == original

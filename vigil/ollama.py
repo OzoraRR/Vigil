@@ -4,6 +4,13 @@ import json
 from http.client import HTTPConnection
 
 
+def _object(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate runtime field")
+    return result
+
+
 def request(port, path, body=None, timeout=90):
     connection = HTTPConnection("127.0.0.1", port, timeout=timeout)
     try:
@@ -19,7 +26,10 @@ def request(port, path, body=None, timeout=90):
         payload = response.read(131073)
         if len(payload) > 131072:
             raise RuntimeError("Oversized model response")
-        return json.loads(payload)
+        try:
+            return json.loads(payload, object_pairs_hook=_object)
+        except (ValueError, RecursionError):
+            raise RuntimeError("Invalid local runtime response") from None
     finally:
         connection.close()
 
@@ -44,6 +54,8 @@ def generate(port, text, schema):
     out = request(port, "/api/generate", body, timeout=20)
     if (
         not isinstance(out, dict)
+        or out.get("done") is not True
+        or "error" in out
         or out.get("done_reason") != "stop"
         or not isinstance(out.get("response"), str)
     ):

@@ -62,8 +62,6 @@ def inspect(p, name):
             path = Path(os.environ["VIGIL_CAPTURE"]) / f"{name}-{width}.png"
             p.locator(".review-panel").screenshot(path=path)
         if width in (1280, 390) and os.getenv("VIGIL_AXE"):
-            if not p.evaluate("!!window.axe"):
-                p.add_script_tag(path=os.environ["VIGIL_AXE"])
             issues = p.evaluate(
                 """async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])"""
             )
@@ -89,6 +87,8 @@ def regression():
         )
 
     with live_browser(assistant=assistant) as (p, port, _):
+        if os.getenv("VIGIL_AXE"):
+            p.add_init_script(path=os.environ["VIGIL_AXE"])
         close_sample(p, port)
         assert not calls
         panel = p.locator(".ai-panel")
@@ -192,7 +192,12 @@ def real():
         local_assistant() as assistant,
         live_browser(assistant=assistant) as (p, port, _),
     ):
+        requests = []
+        p.on("request", lambda req: requests.append(req))
         close_sample(p, port)
+        start = len(requests)
+        storage = "[{...localStorage}, {...sessionStorage}]"
+        before = p.evaluate(storage)
         with p.expect_response("**/flows/*/advice", timeout=50000) as response:
             p.keyboard.press("Enter")
         result = response.value.json()
@@ -201,6 +206,11 @@ def real():
         expect(panel).to_contain_text(result["hypothesis"])
         expect(panel).to_contain_text(result["check"])
         expect(p.locator("textarea")).not_to_be_editable()
+        assert all(req.url.startswith(f"http://127.0.0.1:{port}/") for req in requests)
+        sent = requests[start:]
+        assert len(sent) == 1 and sent[0].method == "POST" and not sent[0].post_data
+        assert sent[0].url.endswith("/api/ml/1/flows/150/advice")
+        assert p.evaluate(storage) == before
         print("Local Qwen passed", result["attempts"], flush=True)
 
 

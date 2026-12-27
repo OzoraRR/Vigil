@@ -21,9 +21,9 @@ SIZES = [
 def main():
     with live_browser() as (p, port, _):
         axe = os.getenv("VIGIL_AXE")
-        p.goto(f"http://127.0.0.1:{port}/")
         if axe:
-            p.add_script_tag(path=axe)
+            p.add_init_script(path=axe)
+        p.goto(f"http://127.0.0.1:{port}/")
         errors = []
         checks = 0
 
@@ -127,7 +127,7 @@ def main():
         p.get_by_text("Feature evidence", exact=True).click()
         inspect("evidence")
         p.locator(".feature-info dl").press("End")
-        p.wait_for_function("document.querySelector('.feature-info dl').scrollTop>0")
+        expect(p.locator(".feature-info dl")).not_to_have_js_property("scrollTop", 0)
         expect(buttons.nth(1)).to_have_attribute("aria-pressed", "true")
         p.locator("textarea").fill("Checking a long note. " + "X" * 200)
         p.get_by_label("Verdict", exact=True).select_option("Suspicious")
@@ -155,8 +155,6 @@ def main():
         expect(p.get_by_text("Dataset annotation", exact=False)).to_be_visible()
         inspect("closed")
         p.goto(f"http://127.0.0.1:{port}/legacy.html")
-        if axe:
-            p.add_script_tag(path=axe)
         click("Explore sample")
         expect(p.get_by_role("dialog")).to_be_visible()
         inspect("legacy import")

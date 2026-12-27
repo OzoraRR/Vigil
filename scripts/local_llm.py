@@ -92,10 +92,14 @@ def server(runtime, model, threads, directory, log):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
-    env = os.environ.copy()
+    env = {}
     ollama = runtime == "ollama"
     if ollama:
-        exe = env["VIGIL_OLLAMA_BIN"]
+        exe = os.environ["VIGIL_OLLAMA_BIN"]
+        # Both serve and create receive the same minimal environment.
+        env.update(
+            PATH=os.defpath, TMPDIR=str(directory), NO_PROXY="127.0.0.1,localhost"
+        )
         env.update(
             HOME=str(directory),
             OLLAMA_HOST=f"127.0.0.1:{port}",
@@ -105,6 +109,7 @@ def server(runtime, model, threads, directory, log):
         )
         cmd = [exe, "serve"]
     else:
+        env = os.environ.copy()
         cmd = [
             env["VIGIL_LLAMA"],
             "-m",

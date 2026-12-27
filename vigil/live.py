@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import math
+import os
 import sqlite3
 from contextlib import closing, contextmanager
 from dataclasses import asdict
@@ -312,12 +313,16 @@ def api(dbfile, *, assistant=None):
     router = APIRouter(prefix="/api/ml")
     folder = dbfile.parent / (dbfile.stem + "-flows")
     folder.mkdir(exist_ok=True, mode=0o700)
+    if os.name == "posix":
+        folder.chmod(0o700, follow_symlinks=False)
     lock = Lock()
     generating = Lock()
 
     @contextmanager
-    def db():
+    def db(*, read_only=False):
         with closing(sqlite3.connect(dbfile, timeout=30)) as conn, conn:
+            if read_only:
+                conn.execute("PRAGMA query_only=ON")
             conn.row_factory = sqlite3.Row
             conn.execute("PRAGMA foreign_keys=ON")
             yield conn
@@ -630,7 +635,9 @@ def api(dbfile, *, assistant=None):
     @router.post("/{bid}/flows/{fid}/advice")
     def assistance(bid: int, fid: int):
         # Never accept evidence, labels, model settings or closure state from the client.
-        with lock, db() as conn:
+        if not (0 < bid < 2**63 and 0 < fid < 2**63):
+            raise HTTPException(404, "Unknown flow")
+        with lock, db(read_only=True) as conn:
             frame = source(conn, bid)
             try:
                 selected = (
@@ -643,7 +650,9 @@ def api(dbfile, *, assistant=None):
                 revision = closed_revision(conn, bid, fid)
                 if selected.height != 1:
                     raise ValueError("Ambiguous flow")
-                evidence = flow_context.build(frame, selected.row(0, named=True))
+                evidence = flow_context.build(
+                    frame, selected.row(0, named=True), pipeline()
+                )
             except (
                 ValueError,
                 TypeError,
@@ -656,7 +665,7 @@ def api(dbfile, *, assistant=None):
                 ) from exc
 
         def recheck():
-            with lock, db() as conn:
+            with lock, db(read_only=True) as conn:
                 source(conn, bid)
                 if closed_revision(conn, bid, fid) != revision:
                     raise HTTPException(409, "Review changed. Reload the case.")

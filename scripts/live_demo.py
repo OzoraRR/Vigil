@@ -184,9 +184,10 @@ def main():
         expect(p.locator(".queue tbody tr").first).to_contain_text("Cutoff")
         queue = p.locator(".flow-scroll")
         queue.evaluate("el=>el.scrollTop=250")
-        p.wait_for_function(
-            "()=>sessionStorage.getItem('scroll1Anomaly review')==='250'"
-        )
+        deadline = time.monotonic() + 5
+        while p.evaluate("sessionStorage.getItem('scroll1Anomaly review')") != "250":
+            assert time.monotonic() < deadline, "Queue position was not saved"
+            time.sleep(0.05)
         click("Attack alerts")
         click("Anomaly review")
         expect(sort).to_have_value("PCA error")

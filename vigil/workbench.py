@@ -248,6 +248,13 @@ def assist(evidence, live):
 
 def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if os.name == "posix":
+        # Restrict the single-user catalog before SQLite writes any review data.
+        fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+        try:
+            os.fchmod(fd, 0o600)
+        finally:
+            os.close(fd)
 
     def connect():
         db = sqlite3.connect(path)
@@ -266,9 +273,22 @@ def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
 
     @app.middleware("http")
     async def local(request: Request, call_next):
-        if request.method == "POST" and request.headers.get("x-vigil") != "local":
-            return JSONResponse({}, 403)
-        response = await call_next(request)
+        headers = request.headers
+        origin = f"{request.scope['scheme']}://{headers.get('host', '')}"
+        if (
+            len(headers.getlist("host")) != 1
+            or headers.getlist("origin") not in ([], [origin])
+            or (request.method == "POST" and headers.getlist("x-vigil") != ["local"])
+        ):
+            response = JSONResponse({}, 403)
+        else:
+            response = await call_next(request)
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; "
+            "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        )
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Frame-Options"] = "DENY"
         return response
