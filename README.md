@@ -49,6 +49,10 @@ D-hybrid reached 89.03% temporal validation recall. Historical Friday replay rea
 
 ## Optional assistance
 
+The current ML workspace has an [optional local assistance API](docs/ASSISTANCE_API.md) for closed cases. Run the assisted launcher to use the verified Qwen package. UI controls are pending.
+
+### Legacy prototype
+
 Simulation generates a deterministic example without inference. For an existing local Ollama installation, set VIGIL_OLLAMA to an installed model tag before starting the service. The adapter sends numeric evidence to the loopback generation endpoint, checks structured fields and evidence keys, and times out after 20 seconds. It does not send flow identities, labels or analyst notes. Suggested explanations require human verification. A live runtime was unavailable during local verification. No model recommendation or latency claim is made.
 
 ## Verify

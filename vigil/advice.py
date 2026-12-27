@@ -1,4 +1,4 @@
-"""Closed-case evidence validation for the offline assistant study."""
+"""Closed-case evidence validation for the local assistant."""
 
 import json
 from collections.abc import Callable
@@ -85,7 +85,7 @@ class Evidence(Strict):
             f"packets.observed={self.packets.observed} packets, benign P95={self.packets.benign_p95:g} packets"
         )
         lines.append(
-            f"Anomaly review: PCA error {self.detector.pca_error}, threshold {self.detector.threshold}"
+            f"{self.detector.queue}: PCA error {self.detector.pca_error}, threshold {self.detector.threshold}"
         )
         return "\n".join(lines)
 
@@ -276,9 +276,7 @@ def review(
         raise PermissionError("Close the review first")
     if not isinstance(e, Evidence):
         raise TypeError("Validated evidence required")
-    warning = (
-        "Incomplete history: " + ", ".join(e.incomplete) + ". " if e.incomplete else ""
-    )
+    warning = coverage_warning(e)
     reasons = []
     for attempt in range(2):
         correction = bool(attempt and guided)
@@ -320,9 +318,20 @@ def review(
             guide.hypothesis,
             guide.action,
         )
+    return fallback(e, tuple(reasons))
+
+
+def coverage_warning(e: Evidence):
+    return (
+        "Incomplete history: " + ", ".join(e.incomplete) + ". " if e.incomplete else ""
+    )
+
+
+def fallback(e: Evidence, reasons: tuple[str, ...]):
     return Result(
         "backend_only",
         e.facts(),
-        warning + "AI assistance unavailable. Review the measured evidence manually.",
-        tuple(reasons),
+        coverage_warning(e)
+        + "AI assistance unavailable. Review the measured evidence manually.",
+        reasons,
     )

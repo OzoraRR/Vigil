@@ -1,5 +1,9 @@
 # Current progress
 
+## Phase 3.6 | Local backend and CICIDS validation
+
+[API and reproduction](ASSISTANCE_API.md) and [aggregate results](assistance_e2e.json). Updated vigil/live.py, workbench.py and advice.py, added flow_context.py and ollama.py, shared the runtime client with earlier scripts. Added scripts/assisted_workbench.py, packet_reference.py, assistance_e2e.py and tests/test_assistance_api.py. The frozen validation import passed with 425,311 rows. All 45 sampled window summaries matched. Of 15 closed cases, one passed immediately, 12 recovered on guided retry and two received factual fallback. No test partition access or saved AI output. 188 pytest checks passed with an existing Starlette warning. The synthetic live UI walkthrough passed. Next exercise for Phase 3.7 is to show a validated lead and a fallback distinctly while preserving the verdict and queue state. Investigate first-pass rejection and usefulness in quality review.
+
 ## Phase 3.5 | Validation and bounded recovery
 
 D46 recorded. Added vigil/advice.py, scripts/validation_study.py, tests/test_advice.py and [results](RESPONSE_VALIDATION.md) with validation_results.json. Updated the architecture, roadmap and Phase 3.4 fixture caveat. Seven identical cases yielded three first-pass selections and four successful guided retries. Two additional no-match probes fell back. Invalid overlap was rejected before prompting and the corrected variant tested separately. Replayed both runs locally. 181 tests passed with one existing Starlette warning. No live route or changes to model decisions. Next exercise is to distinguish verified evidence from a plausible suggestion and enforce closure from persisted review state in Phase 3.6.

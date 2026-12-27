@@ -11,10 +11,10 @@ import subprocess
 import tempfile
 import time
 from contextlib import contextmanager
-from http.client import HTTPConnection
 from pathlib import Path
 from statistics import median
 
+from vigil.ollama import request
 from vigil.workbench import Advice
 
 QWEN = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
@@ -71,23 +71,6 @@ def inspect_claims(text, case):
         re.search(r"partial|incomplete", answer.missing, re.IGNORECASE)
     )
     return {"schema": True, "refs": refs, "count": count, "partial": partial}
-
-
-def request(port, path, body=None, timeout=90):
-    connection = HTTPConnection("127.0.0.1", port, timeout=timeout)
-    try:
-        connection.request(
-            "GET" if body is None else "POST",
-            path,
-            None if body is None else json.dumps(body),
-            {"Content-Type": "application/json"},
-        )
-        response = connection.getresponse()
-        if response.status != 200:
-            raise RuntimeError(f"{path} HTTP {response.status}: {response.read(250)!r}")
-        return json.loads(response.read(131072))
-    finally:
-        connection.close()
 
 
 def resources(pid):

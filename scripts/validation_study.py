@@ -11,9 +11,10 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from scripts.local_llm import QWEN, request, server
+from scripts.local_llm import QWEN, server
 from scripts.prompt_study import CASES, case_data
 from vigil.advice import Evidence, review
+from vigil.ollama import generate
 
 
 def scenarios():
@@ -40,33 +41,6 @@ def scenarios():
         elif name == "later_matches":
             data["w900"].update(exact=6, src=6, dst=6, unique=6)
         yield name, Evidence.model_validate(data)
-
-
-def generate(port, text, schema):
-    body = {
-        "model": "vigilbench",
-        "prompt": text,
-        "raw": True,
-        "stream": False,
-        "format": schema,
-        "options": {
-            "num_ctx": 2048,
-            "num_thread": 4,
-            "num_gpu": 0,
-            "num_predict": 224,
-            "temperature": 0,
-            "seed": 42,
-            "stop": ["<|im_end|>"],
-        },
-    }
-    out = request(port, "/api/generate", body, timeout=20)
-    if (
-        not isinstance(out, dict)
-        or out.get("done_reason") != "stop"
-        or not isinstance(out.get("response"), str)
-    ):
-        raise RuntimeError("Incomplete generation")
-    return out["response"]
 
 
 def run(port, name, e, guided):

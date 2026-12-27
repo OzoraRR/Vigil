@@ -1,0 +1,160 @@
+{
+  "totals": {
+    "UNFLAGGED": 335247,
+    "ANOMALY_REVIEW": 6245,
+    "ATTACK_ALERT": 83819
+  },
+  "calls": 29,
+  "reviews": [
+    {
+      "decision": "ATTACK_ALERT",
+      "reason": "BOTH_POSITIVE",
+      "mode": "backend_only",
+      "rejections": [
+        "semantic",
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 7.555
+    },
+    {
+      "decision": "ATTACK_ALERT",
+      "reason": "BOTH_POSITIVE",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 5.5
+    },
+    {
+      "decision": "ATTACK_ALERT",
+      "reason": "BOTH_POSITIVE",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 5.449
+    },
+    {
+      "decision": "ATTACK_ALERT",
+      "reason": "FUSION_ACCEPTED",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 4.387
+    },
+    {
+      "decision": "ATTACK_ALERT",
+      "reason": "FUSION_ACCEPTED",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 5.094
+    },
+    {
+      "decision": "ATTACK_ALERT",
+      "reason": "FUSION_ACCEPTED",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 4.946
+    },
+    {
+      "decision": "UNFLAGGED",
+      "reason": "FUSION_SUPPRESSED",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 5.34
+    },
+    {
+      "decision": "UNFLAGGED",
+      "reason": "FUSION_SUPPRESSED",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 5.231
+    },
+    {
+      "decision": "UNFLAGGED",
+      "reason": "FUSION_SUPPRESSED",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 5.065
+    },
+    {
+      "decision": "UNFLAGGED",
+      "reason": "NEITHER",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 4.458
+    },
+    {
+      "decision": "UNFLAGGED",
+      "reason": "NEITHER",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 4.617
+    },
+    {
+      "decision": "UNFLAGGED",
+      "reason": "NEITHER",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 4.626
+    },
+    {
+      "decision": "ANOMALY_REVIEW",
+      "reason": "PCA_ONLY",
+      "mode": "validated_selection",
+      "rejections": [],
+      "attempts": 1,
+      "seconds": 2.177
+    },
+    {
+      "decision": "ANOMALY_REVIEW",
+      "reason": "PCA_ONLY",
+      "mode": "validated_selection",
+      "rejections": [
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 4.836
+    },
+    {
+      "decision": "ANOMALY_REVIEW",
+      "reason": "PCA_ONLY",
+      "mode": "backend_only",
+      "rejections": [
+        "semantic",
+        "semantic"
+      ],
+      "attempts": 2,
+      "seconds": 4.358
+    }
+  ]
+}

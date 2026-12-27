@@ -246,7 +246,7 @@ def assist(evidence, live):
         raise HTTPException(503, "Local AI failed validation or timed out.") from exc
 
 
-def create_app(path=ROOT / "data/vigil.sqlite"):
+def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
     path.parent.mkdir(parents=True, exist_ok=True)
 
     def connect():
@@ -386,7 +386,7 @@ def create_app(path=ROOT / "data/vigil.sqlite"):
 
     from vigil.live import api
 
-    app.include_router(api(path))
+    app.include_router(api(path, assistant=assistant))
 
     if (ROOT / "web/dist").exists():
         app.mount("/", StaticFiles(directory=ROOT / "web/dist", html=True))

@@ -61,7 +61,7 @@ Keep workflow status separate from verdict. An analyst may close a review as inc
 
 ## Phase 3.2 evidence contract
 
-[Scope D41](DECISIONS.md) applies to optional analysis requested after permanent closure. Live integration is pending. Build a fresh evidence summary on the backend and keep model decisions and analyst records read-only.
+[Scope D41](DECISIONS.md) applies to optional analysis requested after permanent closure. [Live backend integration](ASSISTANCE_API.md) is available on request for closed reviews. Build a fresh evidence summary on the backend and keep model decisions and analyst records read-only.
 
 | Evidence | Proposed representation |
 | --- | --- |
@@ -90,7 +90,7 @@ Use endpoints locally for grouping. Exclude raw addresses, labels, filenames, no
 
 ## Phase 3.5 validation boundary
 
-[Six-layer validation](RESPONSE_VALIDATION.md) implements D46 in an offline anomaly-review prototype. Reject impossible input before prompting. The model selects a constrained evidence-linked lead. Only validated selections can render approved text. Use a single correction attempt and then facts alone on failure. Keep closure enforcement in the trusted backend for future API integration.
+[Six-layer validation](RESPONSE_VALIDATION.md) implements D46 in an offline anomaly-review prototype. Reject impossible input before prompting. The model selects a constrained evidence-linked lead. Only validated selections can render approved text. Use a single correction attempt and then facts alone on failure. Phase 3.6 enforces closure in the backend using persisted SQLite state before local inference.
 
 ## Optional assistance and learning
 

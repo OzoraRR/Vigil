@@ -50,7 +50,7 @@ Choose Investigations. Tab totals cover the entire active import. The matching c
 2. Read the recorded decision and [reason](INFERENCE.md#results). Binary probability uses an inclusive cutoff. PCA error uses a strict cutoff. Model details shows signed margins before display rounding and the applicable [fusion checks](FUSION.md). A suppressed family is a candidate only. An ungated flow has no family prediction.
 3. Feature evidence searches all 98 stored values with units. The five largest PCA contributions describe reconstruction error, not causality. Vigil recomputes 60 terms locally from the stored feature row without rerunning the classifiers. It withholds the breakdown if the package is unavailable, the version differs or the sum disagrees with the saved score (relative tolerance 0.0001, absolute tolerance 0.00000001). The saved decision remains authoritative.
 4. Select Start investigation for a previously unreviewed flow. Save draft writes only the notes. Unsaved edits and pending verdicts remain in page memory across flow changes and are lost on reload. If another save changes the revision, compare notes before keeping or discarding your edits. Keeping edits requires another explicit save.
-5. Choose Benign, Suspicious or Inconclusive and supply a rationale. Check the import ID, flow ID, note and verdict in the confirmation dialog. Cancel leaves the case editable. Confirm closure permanently locks the review and makes the optional CSV annotation available for that flow. AI stays offline. When the flow leaves the current filter, use View flow to inspect it again.
+5. Choose Benign, Suspicious or Inconclusive and supply a rationale. Check the import ID, flow ID, note and verdict in the confirmation dialog. Cancel leaves the case editable. Confirm closure permanently locks the review and makes the optional CSV annotation available for that flow. Optional assistance is available through the [closed-case API](ASSISTANCE_API.md). The UI does not invoke it yet. When the flow leaves the current filter, use View flow to inspect it again.
 
 ## Phase 2.11 · Model intelligence
 
@@ -68,7 +68,7 @@ Test is the default benchmark. Validation informed selection. Neither split meas
 
 Use [validated CICIDS-2017 CSV](INFERENCE.md) only. The new API caps each request at 128 MiB and 500,000 rows. Full-file validation, context and scoring use memory proportional to input. The browser sends the file for preflight and again for execution. No original CSV file is stored. Invalid core rows stop the batch. Correct the source before retrying. Dividing captures changes history. The original archive is not a single compatible upload.
 
-D40 stores the catalog, cached aggregates, revisioned notes and final verdicts in data/vigil.sqlite, plus one local data/vigil-flows/{id}.parquet per successful import. Parquet includes clock and endpoints, 98 predictors, model outputs and optional annotation. Labels never enter model inputs. The API omits annotations until closure. Saved notes persist. Unsaved edits stay in page memory only. Search and filters use tab session storage. Explicit deletion removes the selected ML import and its reviews and file. Protect these unencrypted files locally. Deletion is logical and cannot remove user originals, backups or other browser sessions. No external service is involved. AI assistance remains offline.
+D40 stores the catalog, cached aggregates, revisioned notes and final verdicts in data/vigil.sqlite, plus one local data/vigil-flows/{id}.parquet per successful import. Parquet includes clock and endpoints, 98 predictors, model outputs and optional annotation. Labels never enter model inputs. The API omits annotations until closure. Saved notes persist. Unsaved edits stay in page memory only. Search and filters use tab session storage. Explicit deletion removes the selected ML import and its reviews and file. Protect these unencrypted files locally. Deletion is logical and cannot remove user originals, backups or other browser sessions. No external service is involved. The [assisted launcher](ASSISTANCE_API.md) optionally starts local inference.
 
 ## API
 
@@ -83,6 +83,7 @@ All paths below follow /api/ml. POST requires X-Vigil set to local. Use the trus
 | GET or POST /{id}/flows | Filter and sort before pagination. POST accepts the search string as JSON. Default 100, maximum 200, UI 25 |
 | GET /{id}/flows/{flow} | Read evidence, units, verified PCA contributions when available and review scoped to the import |
 | POST /{id}/flows/{flow} | Supply text, revision and optional verdict. Conflicting or closed revisions return 409 |
+| POST /{id}/flows/{flow}/advice | [Closed reviews only](ASSISTANCE_API.md). Return a validated selection or backend facts. No persistence |
 | POST /{id}/delete | Remove the import and cascade reviews |
 
 The overview groups counts by normalized capture hour. Predicted family distribution counts only final attack alerts. The open workload includes manual cases. Manual review leaves detection unchanged. Full feature evidence shows stored numeric values without fabricated training references.

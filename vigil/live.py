@@ -6,6 +6,7 @@ import json
 import math
 import sqlite3
 from contextlib import closing, contextmanager
+from dataclasses import asdict
 from functools import lru_cache
 from ipaddress import ip_address
 from pathlib import Path
@@ -18,6 +19,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
+from vigil import advice, flow_context
 from vigil.bundle import VERSION, registry
 from vigil.pipeline import COLUMNS, VigilPipeline, engineer, read_csv
 from vigil.splits import timestamp
@@ -306,11 +308,12 @@ def summary(df):
     }
 
 
-def api(dbfile):
+def api(dbfile, *, assistant=None):
     router = APIRouter(prefix="/api/ml")
     folder = dbfile.parent / (dbfile.stem + "-flows")
     folder.mkdir(exist_ok=True, mode=0o700)
     lock = Lock()
+    generating = Lock()
 
     @contextmanager
     def db():
@@ -614,5 +617,74 @@ def api(dbfile):
                 ),
             )
             return {"revision": review.revision + 1}
+
+    def closed_revision(conn, bid, fid):
+        saved = conn.execute(
+            "SELECT revision FROM ml_reviews WHERE batch=? AND flow=? AND verdict IN ('Benign','Suspicious','Inconclusive') AND length(trim(note))>0",
+            (bid, fid),
+        ).fetchone()
+        if not saved:
+            raise HTTPException(409, "Close the review before requesting assistance.")
+        return saved["revision"]
+
+    @router.post("/{bid}/flows/{fid}/advice")
+    def assistance(bid: int, fid: int):
+        # Never accept evidence, labels, model settings or closure state from the client.
+        with lock, db() as conn:
+            frame = source(conn, bid)
+            try:
+                selected = (
+                    frame.filter(pl.col("flow_id") == fid)
+                    .select(flow_context.INPUTS)
+                    .collect()
+                )
+                if selected.is_empty():
+                    raise HTTPException(404, "Unknown flow")
+                revision = closed_revision(conn, bid, fid)
+                if selected.height != 1:
+                    raise ValueError("Ambiguous flow")
+                evidence = flow_context.build(frame, selected.row(0, named=True))
+            except (
+                ValueError,
+                TypeError,
+                KeyError,
+                OSError,
+                pl.exceptions.PolarsError,
+            ) as exc:
+                raise HTTPException(
+                    409, "Stored evidence unavailable or incompatible."
+                ) from exc
+
+        def recheck():
+            with lock, db() as conn:
+                source(conn, bid)
+                if closed_revision(conn, bid, fid) != revision:
+                    raise HTTPException(409, "Review changed. Reload the case.")
+
+        def generate(text, schema):
+            recheck()
+            return assistant(text, schema)
+
+        # Keep SQLite and the workspace lock out of model calls.
+        if assistant is None:
+            result = advice.fallback(evidence, ("offline",))
+        elif not generating.acquire(blocking=False):
+            result = advice.fallback(evidence, ("busy",))
+        else:
+            try:
+                result = advice.review(evidence, generate, closed=True)
+            finally:
+                generating.release()
+        recheck()
+        return {
+            "batch": bid,
+            "flow": fid,
+            "revision": revision,
+            "evidence": evidence.model_dump(),
+            "attempts": 0
+            if result.reasons in (("offline",), ("busy",))
+            else len(result.reasons) + int(result.mode == "validated_selection"),
+            **asdict(result),
+        }
 
     return router
