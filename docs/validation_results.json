@@ -1,0 +1,396 @@
+[
+  {
+    "variant": "generic",
+    "case": "burst",
+    "eligible_pairs": 5,
+    "attempts": 1,
+    "seconds": 0.998,
+    "mode": "validated_selection",
+    "reasons": [],
+    "sources": [
+      "packets.observed",
+      "packets.benign_p95"
+    ],
+    "incomplete": [],
+    "check": "Compare application transfer logs with this flow."
+  },
+  {
+    "variant": "generic",
+    "case": "sustained",
+    "eligible_pairs": 3,
+    "attempts": 1,
+    "seconds": 1.589,
+    "mode": "validated_selection",
+    "reasons": [],
+    "sources": [
+      "w60.src",
+      "w60.dst"
+    ],
+    "incomplete": [],
+    "check": "Check process and connection logs on the source host."
+  },
+  {
+    "variant": "generic",
+    "case": "partial",
+    "eligible_pairs": 3,
+    "attempts": 2,
+    "seconds": 3.73,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [
+      "w300",
+      "w900"
+    ],
+    "check": null
+  },
+  {
+    "variant": "generic",
+    "case": "source",
+    "eligible_pairs": 1,
+    "attempts": 2,
+    "seconds": 3.703,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w60.src",
+      "w60.dst"
+    ],
+    "incomplete": [],
+    "check": "Check process and connection logs on the source host."
+  },
+  {
+    "variant": "generic",
+    "case": "destination",
+    "eligible_pairs": 1,
+    "attempts": 2,
+    "seconds": 3.766,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [],
+    "check": null
+  },
+  {
+    "variant": "generic",
+    "case": "quiet",
+    "eligible_pairs": 1,
+    "attempts": 1,
+    "seconds": 1.706,
+    "mode": "validated_selection",
+    "reasons": [],
+    "sources": [
+      "packets.observed",
+      "packets.benign_p95"
+    ],
+    "incomplete": [],
+    "check": "Compare application transfer logs with this flow."
+  },
+  {
+    "variant": "generic",
+    "case": "overlap_corrected",
+    "eligible_pairs": 4,
+    "attempts": 2,
+    "seconds": 3.409,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [],
+    "check": null
+  },
+  {
+    "variant": "generic",
+    "case": "limited",
+    "eligible_pairs": 8,
+    "attempts": 2,
+    "seconds": 3.977,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w60.exact"
+    ],
+    "incomplete": [
+      "w60",
+      "w300",
+      "w900"
+    ],
+    "check": "Compare matching flow times with the host job schedule."
+  },
+  {
+    "variant": "generic",
+    "case": "equal_p95",
+    "eligible_pairs": 0,
+    "attempts": 2,
+    "seconds": 3.588,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [],
+    "check": null
+  },
+  {
+    "variant": "generic",
+    "case": "single_repeat",
+    "eligible_pairs": 0,
+    "attempts": 2,
+    "seconds": 3.581,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [],
+    "check": null
+  },
+  {
+    "variant": "generic",
+    "case": "partial_zero",
+    "eligible_pairs": 1,
+    "attempts": 2,
+    "seconds": 4.043,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [
+      "w900"
+    ],
+    "check": null
+  },
+  {
+    "variant": "generic",
+    "case": "later_matches",
+    "eligible_pairs": 1,
+    "attempts": 2,
+    "seconds": 3.116,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [],
+    "check": null
+  },
+  {
+    "variant": "guided",
+    "case": "burst",
+    "eligible_pairs": 5,
+    "attempts": 1,
+    "seconds": 1.118,
+    "mode": "validated_selection",
+    "reasons": [],
+    "sources": [
+      "packets.observed",
+      "packets.benign_p95"
+    ],
+    "incomplete": [],
+    "check": "Compare application transfer logs with this flow."
+  },
+  {
+    "variant": "guided",
+    "case": "sustained",
+    "eligible_pairs": 3,
+    "attempts": 1,
+    "seconds": 1.702,
+    "mode": "validated_selection",
+    "reasons": [],
+    "sources": [
+      "w60.src",
+      "w60.dst"
+    ],
+    "incomplete": [],
+    "check": "Check process and connection logs on the source host."
+  },
+  {
+    "variant": "guided",
+    "case": "partial",
+    "eligible_pairs": 3,
+    "attempts": 2,
+    "seconds": 3.861,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w60.src",
+      "w60.dst"
+    ],
+    "incomplete": [
+      "w300",
+      "w900"
+    ],
+    "check": "Check process and connection logs on the source host."
+  },
+  {
+    "variant": "guided",
+    "case": "source",
+    "eligible_pairs": 1,
+    "attempts": 2,
+    "seconds": 3.742,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w60.src",
+      "w60.dst"
+    ],
+    "incomplete": [],
+    "check": "Check process and connection logs on the source host."
+  },
+  {
+    "variant": "guided",
+    "case": "destination",
+    "eligible_pairs": 1,
+    "attempts": 2,
+    "seconds": 4.197,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w60.dst",
+      "w60.src"
+    ],
+    "incomplete": [],
+    "check": "Compare destination service logs with the observed interval."
+  },
+  {
+    "variant": "guided",
+    "case": "quiet",
+    "eligible_pairs": 1,
+    "attempts": 1,
+    "seconds": 1.76,
+    "mode": "validated_selection",
+    "reasons": [],
+    "sources": [
+      "packets.observed",
+      "packets.benign_p95"
+    ],
+    "incomplete": [],
+    "check": "Compare application transfer logs with this flow."
+  },
+  {
+    "variant": "guided",
+    "case": "overlap_corrected",
+    "eligible_pairs": 4,
+    "attempts": 2,
+    "seconds": 3.893,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w60.dst",
+      "w60.src"
+    ],
+    "incomplete": [],
+    "check": "Compare destination service logs with the observed interval."
+  },
+  {
+    "variant": "guided",
+    "case": "limited",
+    "eligible_pairs": 8,
+    "attempts": 2,
+    "seconds": 3.95,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w60.exact",
+      "w60.partial"
+    ],
+    "incomplete": [
+      "w60",
+      "w300",
+      "w900"
+    ],
+    "check": "Inspect capture start time and collector continuity logs."
+  },
+  {
+    "variant": "guided",
+    "case": "equal_p95",
+    "eligible_pairs": 0,
+    "attempts": 2,
+    "seconds": 3.598,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [],
+    "check": null
+  },
+  {
+    "variant": "guided",
+    "case": "single_repeat",
+    "eligible_pairs": 0,
+    "attempts": 2,
+    "seconds": 3.752,
+    "mode": "backend_only",
+    "reasons": [
+      "semantic",
+      "semantic"
+    ],
+    "sources": [],
+    "incomplete": [],
+    "check": null
+  },
+  {
+    "variant": "guided",
+    "case": "partial_zero",
+    "eligible_pairs": 1,
+    "attempts": 2,
+    "seconds": 3.629,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w900.exact",
+      "w900.partial"
+    ],
+    "incomplete": [
+      "w900"
+    ],
+    "check": "Inspect capture start time and collector continuity logs."
+  },
+  {
+    "variant": "guided",
+    "case": "later_matches",
+    "eligible_pairs": 1,
+    "attempts": 2,
+    "seconds": 3.673,
+    "mode": "validated_selection",
+    "reasons": [
+      "semantic"
+    ],
+    "sources": [
+      "w900.exact"
+    ],
+    "incomplete": [],
+    "check": "Compare matching flow times with the host job schedule."
+  }
+]

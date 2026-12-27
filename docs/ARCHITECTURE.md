@@ -88,6 +88,10 @@ Use endpoints locally for grouping. Exclude raw addresses, labels, filenames, no
 
 [D45](DECISIONS.md) separates backend-rendered facts from model-generated hypotheses, missing evidence, suggested checks and evidence references. A model must not override the facts. The [offline comparison](PROMPT_STUDY.md) does not activate assistance on the live workspace.
 
+## Phase 3.5 validation boundary
+
+[Six-layer validation](RESPONSE_VALIDATION.md) implements D46 in an offline anomaly-review prototype. Reject impossible input before prompting. The model selects a constrained evidence-linked lead. Only validated selections can render approved text. Use a single correction attempt and then facts alone on failure. Keep closure enforcement in the trusted backend for future API integration.
+
 ## Optional assistance and learning
 
 Give the model only the necessary statistics and approved excerpts. Feature percentiles describe unusual values, not causal contributions. Require separate fields for observations, hypotheses, missing evidence, suggested checks and source IDs. Validate source IDs against retrieved passages. Allow an empty ATT&CK mapping. A timeout or invalid response must leave manual review available.

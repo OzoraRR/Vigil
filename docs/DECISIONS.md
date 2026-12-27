@@ -49,6 +49,7 @@ Updated 27 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D43 | Confirmed | Phase 3.2 · Owner selected option B (60, 300, 900 seconds) after the [experiment](CONTEXT_WINDOWS.md). Compare option C adding 3600 seconds at LLM quality evaluation. The original experiment control used only 60 and 900 seconds. |
 | D44 | Confirmed scope | Phase 3.3 · Benchmark the 1.5B candidate only for now. Runtime selection remains open. |
 | D45 | Confirmed direction | Phase 3.4 · Evaluate A–E with E built on D. Keep numeric observations under backend control. Compare model interpretation separately from deterministic rendering. See [prompt study](PROMPT_STUDY.md). |
+| D46 | Confirmed | Phase 3.5 · Option E. Retry an invalid response at most once with corrective feedback, then fall back to explicit backend facts. See [six-layer validation](RESPONSE_VALIDATION.md). |
 
 ## Change history
 

@@ -1,5 +1,9 @@
 # Current progress
 
+## Phase 3.5 | Validation and bounded recovery
+
+D46 recorded. Added vigil/advice.py, scripts/validation_study.py, tests/test_advice.py and [results](RESPONSE_VALIDATION.md) with validation_results.json. Updated the architecture, roadmap and Phase 3.4 fixture caveat. Seven identical cases yielded three first-pass selections and four successful guided retries. Two additional no-match probes fell back. Invalid overlap was rejected before prompting and the corrected variant tested separately. Replayed both runs locally. 181 tests passed with one existing Starlette warning. No live route or changes to model decisions. Next exercise is to distinguish verified evidence from a plausible suggestion and enforce closure from persisted review state in Phase 3.6.
+
 ## Phase 3.4 | Prompt engineering
 
 D45 recorded in DECISIONS.md and ARCHITECTURE.md. See [comparison](PROMPT_STUDY.md), prompt_review.json, scripts/prompt_study.py and tests/test_prompt_study.py. Tested six arms on eight synthetic scenarios under Ollama four threads. E had 3/8 evidence errors versus 7/8 for the fresh control. Its backend observations were accurate but both missing fields omitted partial history. Two responses across B and D were truncated. 143 pytest checks passed with the existing Starlette warning. No live changes. Next exercise for Phase 3.5 is to reject unsupported claims and distinguish a zero count from unavailable history.

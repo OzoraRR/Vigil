@@ -2,6 +2,8 @@
 
 [Experiment](../scripts/prompt_study.py) · [Scope](DECISIONS.md) · [Runtime measurements](LOCAL_LLM.md)
 
+**Subsequent audit.** [Phase 3.5](RESPONSE_VALIDATION.md) identified an impossible increment in the historical overlap case. Retain the original eight-case results for traceability. Use only the seven unchanged valid cases for paired comparisons.
+
 ## Protocol
 
 Use Qwen2.5 1.5B Instruct Q4_K_M through isolated loopback Ollama with four CPU threads. Use the verified Phase 3.3 weights, seed 42, temperature zero, raw chat template, 2048 context and a 224-token output limit. One untimed warmup. Randomize arm order within each case with seed 42. Use one response per case and arm. Caching and output length may affect elapsed time. Keep prompts, tests and outputs separate from the live API.
