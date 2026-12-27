@@ -4,6 +4,10 @@ Target · 31 December 2026 · Asia/Jakarta · [D20](DECISIONS.md)
 
 Work in order as time permits. Record verified results, blockers and the next executable step in [progress](PROGRESS.md) after each session. Keep technical review and tests throughout delivery. Defer guided exercises until after upload.
 
+## Phase 3 · AI integration
+
+[Scope decision D41](DECISIONS.md) recorded. The [evidence contract](ARCHITECTURE.md#phase-32-evidence-contract) is in design. Next confirm related-flow rules and time windows, then benchmark local inference with synthetic cases. Retrieval remains deferred.
+
 ## Phase 2 · UI/UX
 
 [Design system](design/SYSTEM.md) available in isolation. [Connected Phase 2.5 prototype](design/PROTOTYPE.md) verified with synthetic data. [Phase 2.6 live integration](LIVE.md) verified locally. [Phase 2.7 Overview](LIVE.md#phase-27--overview) verified locally. [Phase 2.8 dataset import and management](LIVE.md#phase-28--dataset-import-and-management) verified locally. [Phase 2.9 alert queues](LIVE.md#phase-29--alert-queues) verified locally. [Phase 2.10 investigation workspace](LIVE.md#phase-210--investigation-workspace) verified locally. [Phase 2.11 model intelligence](LIVE.md#phase-211--model-intelligence) verified locally. [Phase 2.12 responsive design and accessibility](design/ACCESSIBILITY.md) verified in Chromium. [Phase 2.13 usability walkthroughs](design/USABILITY.md) passed in Chromium. Human observation remains open. Next planned review is AI integration.

@@ -1,5 +1,17 @@
 # Current progress
 
+## Phase 3.2 | Evidence scope
+
+GitHub main verified at 0cb0841 through Phase 2.13. Recorded D41 in DECISIONS.md and linked the design in ROADMAP.md and ARCHITECTURE.md. Checked vigil/live.py for local timestamps and endpoint metadata. Grouping and windows are proposals. No aggregation, inference or new data retention implemented. Next exercise is to distinguish repeated flows from failed authentication attempts and choose the scope of related activity.
+
+## Phase 3.1 | AI integration audit and proposed sequence
+
+Reviewed vigil/workbench.py, vigil/live.py, web/live.tsx and the [locked design](ARCHITECTURE.md#locked-detection-design). The legacy advice endpoint supports simulation and optional loopback generation. Its observed/median/P95 input does not describe the live ML evidence. The live workspace locks the verdict at closure and has no active AI endpoint. Follow the independent review lock from D25 and LIVE.md over the early provisional-verdict example in PROJECT_BASELINE.md. No runtime selected or installed in this audit.
+
+Proposed next steps, pending review, are to define a minimal evidence contract, benchmark local candidates on synthetic cases, validate structured responses and source references, enforce closure in the live API, integrate an optional closed-case panel and test failure handling and quality. Preserve manual operation, omit labels even after closure and keep generated content separate from analyst records. No storage or API changes made.
+
+Existing workbench and live suites passed 22 tests with one Starlette warning. No real LLM inference tested. Next exercise is to separate a measured deviation from a hypothesis and identify the missing evidence for a synthetic flow.
+
 ## Phase 2.13 | Usability walkthroughs
 
 [Task results and reproduction](design/USABILITY.md) cover keyboard, emulated touch and local validation. Updated web/live.tsx and web/system.tsx for row activation, post-save focus and whitespace feedback. Added scripts/usability.py and extended scripts/live_demo.py through a persisted validation verdict. Updated LIVE.md and ROADMAP.md. Detection, storage and retention contracts unchanged.

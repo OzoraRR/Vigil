@@ -59,6 +59,21 @@ Separate feature values from flow identity, addresses, ports, timestamps and lab
 
 Keep workflow status separate from verdict. An analyst may close a review as inconclusive. Use a neutral priority until a documented rule supports ranking. Preserve filter state when opening and closing an alert. Show severity with text as well as color.
 
+## Phase 3.2 evidence contract
+
+[Scope D41](DECISIONS.md) applies to optional analysis requested after permanent closure. Live integration is pending. Build a fresh evidence summary on the backend and keep model decisions and analyst records read-only.
+
+| Evidence | Proposed representation |
+| --- | --- |
+| Selected flow | Allowlisted numeric measurements, feature IDs and units |
+| ML outputs | Model version, scores, applicable thresholds and fusion reason. Omit family when skipped. |
+| Normal reference | Version-matched benign training median and P95 per feature. Mark unavailable if absent or incompatible. |
+| Related activity | Matching rule, window, number of other flows, distinct counts and coverage limitations |
+
+Proposed baseline for evaluation only. Within the same import, count earlier flows from the same observed source to the same destination, destination port and protocol. Allow source ports to vary. Compare 60-second and 15-minute windows using [t − window, t) at the selected timestamp t. Count each row once within each window. Never sum overlapping windows. Report incomplete history and distinguish missing data from zero matches. An observed endpoint does not identify a person. Flow counts do not measure authentication failures.
+
+Use endpoints locally for grouping. Exclude raw addresses, labels, filenames, notes, verdicts and raw rows from prompts. Require evidence references and explicit uncertainty. Do not retrieve external material in this phase.
+
 ## Optional assistance and learning
 
 Give the model only the necessary statistics and approved excerpts. Feature percentiles describe unusual values, not causal contributions. Require separate fields for observations, hypotheses, missing evidence, suggested checks and source IDs. Validate source IDs against retrieved passages. Allow an empty ATT&CK mapping. A timeout or invalid response must leave manual review available.

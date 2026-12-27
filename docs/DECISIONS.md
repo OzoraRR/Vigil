@@ -44,6 +44,7 @@ Updated 21 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D38 | Confirmed | Owner retained D37 and selected the VIGIL text-only wordmark. Keep spacing compact and prevent overlap across screen sizes. |
 | D39 | Confirmed | Phase 2.3 · Owner selected C. Add All Flows as the third Investigations tab for manual inspection. Storage and retention are pending. D25 remains fixed. |
 | D40 | Confirmed | Owner selected B and manual retention. Keep local metadata, predictions and 98 features until explicit deletion. No retained CSV copy. D39 scope unchanged. |
+| D41 | Confirmed direction | Phase 3.2 · Option D includes selected flow features, ML outputs, normal reference statistics and time-bounded summaries of related flows. Revisit option E (curated retrieval) only after AI quality evaluation. D25 and D40 remain unchanged. |
 
 ## Change history
 
