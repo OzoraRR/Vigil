@@ -1,5 +1,9 @@
 # Current progress
 
+## Phase 3.2 | Time window experiment
+
+[Study and limitations](CONTEXT_WINDOWS.md) with aggregate context_windows.json, scripts/context_windows.py and tests/test_context_windows.py. Compared 31 timing combinations on the validation import. The proposed 1, 5 and 15 minute summary reduced queue reconstruction error by 53.1% versus B. Adding an hour gave the lowest error. No production changes or test split access. 124 tests passed with one existing Starlette warning. Next compare short and long summaries in a local runtime benchmark and check whether the extra hour changes supported observations.
+
 ## Phase 3.2 | Related activity groups
 
 D42 recorded in DECISIONS.md, ARCHITECTURE.md and ROADMAP.md. Verified the synthetic four-flow example using set membership. This supersedes the earlier pending grouping proposal. No runtime changes. Next compare burst and sustained activity across candidate windows and check history coverage.
