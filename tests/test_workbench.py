@@ -150,3 +150,38 @@ def test_ids_outside_storage_range_are_refused(api, url):
     response = api.get(url.format(2**63))
     assert response.status_code == 422
     assert str(2**63) not in response.text
+
+
+def test_browser_boundary(api):
+    for site in ("cross-site", "same-site"):
+        blocked = api.get("/api/sample", headers={"sec-fetch-site": site})
+        assert blocked.status_code == 403
+        assert blocked.headers["cache-control"] == "no-store"
+    assert api.get("/openapi.json").status_code == 404
+    page = api.get("/api/sample", headers={"sec-fetch-site": "same-origin"})
+    assert page.is_success
+    assert page.headers["cross-origin-resource-policy"] == "same-origin"
+    assert page.headers["cross-origin-opener-policy"] == "same-origin"
+    assert "camera=()" in page.headers["permissions-policy"]
+
+
+def test_stream_limit_before_decoding(api, monkeypatch):
+    from vigil import http_limits
+
+    monkeypatch.setattr(http_limits, "JSON_LIMIT", 16)
+    monkeypatch.setattr(http_limits, "LEGACY_LIMIT", 64)
+    for content in (b"a" * 65, iter([b"a" * 42, b"b" * 23])):
+        assert api.post("/api/import", content=content).status_code == 413
+    assert api.post("/api/review/1", content=b"x" * 17).status_code == 413
+    assert api.post("/api/import", content=b"x" * 64).status_code == 422
+    assert api.get("/api/batches").json() == []
+
+
+def test_invalid_request_length(api):
+    for value in ("-1", "123456789012345678901", "unknown"):
+        assert (
+            api.post(
+                "/api/import", headers={"content-length": value}, content=b"{}"
+            ).status_code
+            == 400
+        )

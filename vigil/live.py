@@ -11,6 +11,7 @@ from dataclasses import asdict
 from functools import lru_cache
 from ipaddress import ip_address
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from threading import Lock
 from typing import Annotated, Literal
 
@@ -318,6 +319,9 @@ def api(dbfile, *, assistant=None):
     folder.mkdir(exist_ok=True, mode=0o700)
     if os.name == "posix":
         folder.chmod(0o700, follow_symlinks=False)
+        for entry in folder.iterdir():
+            if entry.stem.isdecimal() and entry.suffix in {".parquet", ".removed"}:
+                entry.chmod(0o600, follow_symlinks=False)
     lock = Lock()
     generating = Lock()
 
@@ -385,7 +389,10 @@ def api(dbfile, *, assistant=None):
                     (name, VERSION, len(df), json.dumps(stats)),
                 ).lastrowid
                 path = file(bid)
-                tmp = path.with_suffix(".tmp")
+                with NamedTemporaryFile(
+                    dir=folder, suffix=".tmp", delete=False
+                ) as stage:
+                    tmp = Path(stage.name)
                 try:
                     df.write_parquet(tmp, row_group_size=16384)
                     tmp.replace(path)

@@ -1,10 +1,10 @@
-# Vigil 1.0.0
+# Vigil 1.0.1
 
-Local, single-analyst investigation of offline network flows. The ML workspace separates attack alerts from anomaly reviews, preserves evidence and notes, and offers optional local Qwen assistance after permanent verdicts.
+Security and CI maintenance for the private local workbench. The detection pipeline, ML 1.0.0 bundle, thresholds and evaluation split are unchanged.
 
-- Start with the README and the synthetic walkthrough in docs/investigation.webm.
-- A clean checkout can run the legacy fixture investigation and reproduce aggregate notebook figures. Full inference requires a separately provisioned trusted bundle. Private datasets, weights, local reviews and runtimes are excluded.
-- See docs/RELEASE_CHECKS.md for the verification matrix and SECURITY.md for operating limits. Keep the service on loopback. The optional notebook dependency group has an unresolved Pillow advisory at release review.
-- Evaluation covers a grouped CICIDS-2017 split. Cross-network performance and independent analyst usefulness remain unverified.
+- Node 24 actions, pinned downloads, weekly dependency and secret scans, and separate read-only checks before release publication.
+- The aggregate notebook uses 13 static SVG charts and no longer requires Pillow. Run `uv sync --locked --group notebook` to refresh a dedicated notebook environment, then restart its kernel.
+- Tightened request limits, cross-site restrictions and owner-only permissions for local flow files on POSIX systems.
+- Follow README.md and SECURITY.md before starting. Keep Vigil on loopback for a single trusted user. No private model, flow archive, reviews or local AI runtime is distributed. Use the synthetic demo in a clean checkout.
 
-This private source release does not deploy a service or change the frozen ML evaluation.
+This patch does not establish cross-network performance or independent analyst acceptance.

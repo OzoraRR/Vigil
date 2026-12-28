@@ -8,6 +8,27 @@ from pathlib import Path
 
 PRIVATE_SUFFIXES = {
     ".zip",
+    ".tar",
+    ".gz",
+    ".xz",
+    ".bz2",
+    ".7z",
+    ".rar",
+    ".zst",
+    ".tgz",
+    ".tmp",
+    ".removed",
+    ".bak",
+    ".p12",
+    ".pfx",
+    ".der",
+    ".safetensors",
+    ".onnx",
+    ".pt",
+    ".pth",
+    ".pickle",
+    ".ndjson",
+    ".jsonl",
     ".parquet",
     ".joblib",
     ".gguf",
@@ -34,7 +55,9 @@ def forbidden(path):
         for part in path.parts
     ):
         return True
-    if name.startswith((".env", "id_rsa", "id_ed25519")) or ".sqlite-" in name:
+    if name.startswith((".env", "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa")) or any(
+        ext in name for ext in (".db-", ".sqlite-", ".sqlite3-")
+    ):
         return True
     if path.suffix.lower() == ".csv":
         return path.as_posix() not in {
@@ -49,6 +72,8 @@ def check(tag=None):
     version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
     if json.loads(Path("web/package.json").read_text())["version"] != version:
         raise ValueError("Application versions disagree")
+    if Path("RELEASE.md").read_text().splitlines()[0] != f"# Vigil {version}":
+        raise ValueError("Release notes do not match the application version")
     if tag is not None and tag != f"v{version}":
         raise ValueError("Tag does not match the application version")
     names = (

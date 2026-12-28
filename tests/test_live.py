@@ -34,6 +34,8 @@ def test_real_pipeline(tmp_path):
         )
         assert c.post("/api/ml/imports", content=data).json()["id"] == 1
         file = tmp_path / "a-flows/1.parquet"
+        if live.os.name == "posix":
+            assert file.stat().st_mode & 0o777 == 0o600
         df = pl.read_parquet(file)
         assert set(registry()) <= set(df.columns)
         assert not list(tmp_path.rglob("*.csv"))

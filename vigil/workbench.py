@@ -25,6 +25,7 @@ from sklearn.ensemble import IsolationForest
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from vigil.context import CONTEXT, counts
+from vigil.http_limits import BodyLimit
 from vigil.improve import VERSION, D, cutoff, predict
 from vigil.mapping import CIC, Mapping
 from vigil.parser import parse_flow
@@ -259,8 +260,10 @@ def assist(evidence, live):
 
 
 def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     if os.name == "posix":
+        if path.parent == ROOT / "data":
+            path.parent.chmod(0o700, follow_symlinks=False)
         # Restrict the single-user catalog before SQLite writes any review data.
         fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
         try:
@@ -278,7 +281,8 @@ def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
         CREATE TABLE IF NOT EXISTS batches(id INTEGER PRIMARY KEY, info TEXT, independent INTEGER, created DEFAULT CURRENT_TIMESTAMP);
         CREATE TABLE IF NOT EXISTS alerts(id INTEGER PRIMARY KEY,batch INTEGER,payload TEXT,label TEXT,note TEXT DEFAULT '',verdict TEXT DEFAULT '',reviewer TEXT DEFAULT 'Analyst',revision INTEGER DEFAULT 0,updated TEXT,advice TEXT);
         """)
-    app = FastAPI(docs_url=None, redoc_url=None)
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    app.add_middleware(BodyLimit)
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
     )
@@ -289,12 +293,18 @@ def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
         origin = f"{request.scope['scheme']}://{headers.get('host', '')}"
         if (
             len(headers.getlist("host")) != 1
+            or headers.getlist("sec-fetch-site") not in ([], ["same-origin"], ["none"])
             or headers.getlist("origin") not in ([], [origin])
             or (request.method == "POST" and headers.getlist("x-vigil") != ["local"])
         ):
             response = JSONResponse({}, 403)
         else:
             response = await call_next(request)
+        response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+        response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+        response.headers["Permissions-Policy"] = (
+            "camera=(), microphone=(), geolocation=()"
+        )
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Content-Security-Policy"] = (

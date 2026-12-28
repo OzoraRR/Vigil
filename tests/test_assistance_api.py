@@ -367,3 +367,18 @@ def test_catalog_and_flow_folder_are_owner_only(tmp_path):
     assert path.stat().st_mode & 0o777 == 0o600
     assert folder.stat().st_mode & 0o777 == 0o700
     assert path.read_bytes() == original
+
+
+@pytest.mark.skipif(os.name != "posix", reason="POSIX file permissions")
+def test_existing_evidence_restricted(tmp_path, monkeypatch):
+    monkeypatch.setattr(workbench, "ROOT", tmp_path)
+    path = tmp_path / "data" / "private.sqlite"
+    folder = path.parent / "private-flows"
+    folder.mkdir(parents=True)
+    evidence = folder / "9.parquet"
+    evidence.write_bytes(b"fixture")
+    evidence.chmod(0o644)
+    workbench.create_app(path)
+    assert path.parent.stat().st_mode & 0o777 == 0o700
+    assert evidence.stat().st_mode & 0o777 == 0o600
+    assert evidence.read_bytes() == b"fixture"
