@@ -1,4 +1,5 @@
 """Stream mapped CSV records and report validation failures locally."""
+
 import csv
 from collections import Counter
 from pathlib import Path
@@ -10,13 +11,16 @@ from vigil.mapping import CIC, Mapping
 from vigil.parser import parse_flow
 
 
-def import_csv(file_path: str, source: Mapping = CIC, *, encoding: str = "utf-8-sig") -> None:
+def import_csv(
+    file_path: str, source: Mapping = CIC, *, encoding: str = "utf-8-sig"
+) -> None:
     with open(file_path, newline="", encoding=encoding) as file:
         import_stream(file, Path(file_path).name, source)
 
 
-def import_stream(file: TextIO, name: str, source: Mapping = CIC,
-                  log_dir: Path = Path("logs")) -> tuple[int, Counter, Path]:
+def import_stream(
+    file: TextIO, name: str, source: Mapping = CIC, log_dir: Path = Path("logs")
+) -> tuple[int, Counter, Path]:
     reader = csv.reader(file, strict=True)
     header = next(reader, None)
     if not header:

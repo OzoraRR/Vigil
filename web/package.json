@@ -1,6 +1,7 @@
 {
   "name": "vigil-web",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build"

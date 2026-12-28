@@ -8,10 +8,19 @@ def test_valid_flow(flow):
     assert validate_flow(*flow) is None
 
 
-@pytest.mark.parametrize("flow", [
-    (0.0, 0, 0), (1.5, 0, 0), (-1.0, 1, 0), (1.0, -1, 2), (1.0, 2, -1),
-    (float("nan"), 1, 0), (float("inf"), 1, 0), (float("-inf"), 1, 0),
-])
+@pytest.mark.parametrize(
+    "flow",
+    [
+        (0.0, 0, 0),
+        (1.5, 0, 0),
+        (-1.0, 1, 0),
+        (1.0, -1, 2),
+        (1.0, 2, -1),
+        (float("nan"), 1, 0),
+        (float("inf"), 1, 0),
+        (float("-inf"), 1, 0),
+    ],
+)
 def test_invalid_flow(flow):
     with pytest.raises(ValueError):
         validate_flow(*flow)

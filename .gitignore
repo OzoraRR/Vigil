@@ -17,3 +17,13 @@ web/dist/
 .ruff_cache/
 logs/
 artifacts/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.env.*
+*.pem
+*.key
+*.gguf
+*.db
+*.db-*

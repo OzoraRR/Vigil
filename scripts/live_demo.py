@@ -16,7 +16,7 @@ from vigil.workbench import create_app
 
 
 @contextmanager
-def live_browser(*, assistant=None):
+def live_browser(*, assistant=None, record=False):
     """Serve the production build with a disposable database and browser."""
     with TemporaryDirectory() as folder, sync_playwright() as pw:
         server = uvicorn.Server(
@@ -34,8 +34,14 @@ def live_browser(*, assistant=None):
                 break
             time.sleep(0.05)
         port = server.servers[0].sockets[0].getsockname()[1]
-        browser = pw.chromium.launch()
-        p = browser.new_page(viewport={"width": 1280, "height": 900})
+        browser = pw.chromium.launch(slow_mo=350 if record else 0)
+        viewport = {"width": 1280, "height": 900}
+        options = (
+            {"record_video_dir": folder, "record_video_size": viewport}
+            if record
+            else {}
+        )
+        p = browser.new_page(viewport=viewport, **options)
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.set_default_timeout(5000)

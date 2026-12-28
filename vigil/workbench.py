@@ -10,7 +10,7 @@ import urllib.request
 from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 import joblib
 import numpy as np
@@ -37,6 +37,13 @@ META = ["Source IP", "Destination IP", "Destination Port", "Timestamp"]
 MODEL = ROOT / "data/sprint21/r1/selected.joblib"
 
 
+# The legacy profile is optional. Verify the exact bytes that will be loaded.
+LEGACY_DIGEST = "8d607fce76e7f598d72c60d72b800a2ba89d5ac027b08f5ff4790fd313d3532d"
+
+
+RecordID = Annotated[int, Field(gt=0, lt=2**63)]
+
+
 class Batch(BaseModel):
     content: str = Field(max_length=8000000)
     profile: Literal["mapped", "CIC", "D-hybrid"] = "mapped"
@@ -51,7 +58,7 @@ class Review(BaseModel):
     note: str = Field(max_length=4000)
     verdict: Literal["", "Benign", "Suspicious", "Inconclusive"] = ""
     reviewer: str = Field(min_length=1, max_length=64)
-    revision: int
+    revision: int = Field(ge=0, lt=2**63 - 1)
 
 
 class Advice(BaseModel):
@@ -88,7 +95,12 @@ def score(rows, hybrid):
         x = np.array([[r[k] for k in names] for r in rows])
         return "Synthetic IF · v1", names, x, -m.score_samples(x), t, ref
     require(MODEL.is_file(), "Generate the local D-hybrid bundle first.")
-    b = joblib.load(MODEL)
+    payload = MODEL.read_bytes()
+    require(
+        hashlib.sha256(payload).hexdigest() == LEGACY_DIGEST,
+        "Unverified D-hybrid bundle.",
+    )
+    b = joblib.load(io.BytesIO(payload))
     names = D + CONTEXT
     require(
         b["version"] == VERSION
@@ -335,7 +347,7 @@ def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
             ]
 
     @app.get("/api/alerts/{bid}")
-    def queue(bid: int):
+    def queue(bid: RecordID):
         with closing(connect()) as db:
             return [
                 {
@@ -360,7 +372,7 @@ def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
         return dict(r)
 
     @app.get("/api/detail/{aid}")
-    def detail(aid: int):
+    def detail(aid: RecordID):
         with closing(connect()) as db:
             r = get(db, aid)
         if not r["verdict"]:
@@ -372,7 +384,7 @@ def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
         return r
 
     @app.post("/api/review/{aid}")
-    def review(aid: int, item: Review):
+    def review(aid: RecordID, item: Review):
         require(
             item.reviewer.strip() and (not item.verdict or item.note.strip()),
             "Provide reviewer and rationale",
@@ -388,7 +400,7 @@ def create_app(path=ROOT / "data/vigil.sqlite", *, assistant=None):
         return detail(aid)
 
     @app.post("/api/advice/{aid}")
-    def advice(aid: int, live: bool = False):
+    def advice(aid: RecordID, live: bool = False):
         with closing(connect()) as db, db:
             r = get(db, aid)
             require(

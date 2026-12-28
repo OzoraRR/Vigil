@@ -49,7 +49,9 @@ def main():
                 page.wait_for_timeout(650)
             page.get_by_role("button", name=name, exact=True).click()
 
-        page.goto(f"http://127.0.0.1:{port}/legacy.html")
+        page.goto(f"http://127.0.0.1:{port}/")
+        page.get_by_role("link", name="Try the sample without the ML bundle").click()
+        expect(page).to_have_url(f"http://127.0.0.1:{port}/legacy.html")
         click("Explore sample")
         click("Preview mapping")
         click("Run investigation")

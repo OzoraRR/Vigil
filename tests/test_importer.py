@@ -6,7 +6,9 @@ from vigil.importer import import_csv
 
 
 @pytest.mark.parametrize("rejected", [0, 9, 10, 11, 15])
-def test_error_preview_counts_rejections_not_rows(tmp_path, capsys, monkeypatch, rejected):
+def test_error_preview_counts_rejections_not_rows(
+    tmp_path, capsys, monkeypatch, rejected
+):
     monkeypatch.chdir(tmp_path)
     source = tmp_path / "flows.csv"
     source.write_text(
@@ -27,7 +29,9 @@ def test_error_preview_counts_rejections_not_rows(tmp_path, capsys, monkeypatch,
     with report.open(newline="", encoding="utf-8") as file:
         rows = list(csv.reader(file))
     assert rows[0] == ["source", "row_number", "reason"]
-    assert rows[1:] == [["flows.csv", str(14 + i), "NEGATIVE_DURATION"] for i in range(rejected)]
+    assert rows[1:] == [
+        ["flows.csv", str(14 + i), "NEGATIVE_DURATION"] for i in range(rejected)
+    ]
 
 
 def test_report_reasons_and_private_values(tmp_path, capsys, monkeypatch):
@@ -48,9 +52,14 @@ def test_report_reasons_and_private_values(tmp_path, capsys, monkeypatch):
     assert "private_data" not in report.read_text()
     with report.open(newline="", encoding="utf-8") as file:
         assert [row["reason"] for row in csv.DictReader(file)] == [
-            "NEGATIVE_DURATION", "MISSING_REQUIRED_VALUE", "INVALID_DURATION",
-            "INVALID_PACKET_COUNT", "NON_FINITE_DURATION", "NO_PACKETS",
-            "MISSING_REQUIRED_COLUMNS", "INVALID_PACKET_COUNT",
+            "NEGATIVE_DURATION",
+            "MISSING_REQUIRED_VALUE",
+            "INVALID_DURATION",
+            "INVALID_PACKET_COUNT",
+            "NON_FINITE_DURATION",
+            "NO_PACKETS",
+            "MISSING_REQUIRED_COLUMNS",
+            "INVALID_PACKET_COUNT",
         ]
 
 
@@ -75,13 +84,16 @@ def test_archive_encoding_and_reports(tmp_path, monkeypatch):
     archive = tmp_path / "fixture.zip"
     header = "Flow Duration,Total Fwd Packets,Total Backward Packets,Label\n"
     with ZipFile(archive, "w") as file:
-        file.writestr("test/WebAttacks.csv", (header + "1,2,3,–\n,,,\n").encode("cp1252"))
+        file.writestr(
+            "test/WebAttacks.csv", (header + "1,2,3,–\n,,,\n").encode("cp1252")
+        )
         file.writestr("normal.csv", header + "-1,2,1,x\n")
     summary = check_archive(archive)
     with summary.open(newline="", encoding="utf-8") as file:
         rows = list(csv.DictReader(file))
     assert [(r["accepted"], r["missing"], r["negative_duration"]) for r in rows] == [
-        ("1", "1", "0"), ("0", "0", "1")
+        ("1", "1", "0"),
+        ("0", "0", "1"),
     ]
 
 

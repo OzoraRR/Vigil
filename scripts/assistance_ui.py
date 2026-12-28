@@ -12,23 +12,32 @@ from scripts.assisted_workbench import local_assistant
 from scripts.live_demo import live_browser
 
 
-def close_sample(p, port):
+def close_sample(p, port, *, walkthrough=False):
+    def pause():
+        if walkthrough:
+            p.wait_for_timeout(1700)
+
     def click(title):
         p.get_by_role("button", name=title, exact=True).click()
 
     p.goto(f"http://127.0.0.1:{port}")
+    pause()
     click("Import CSV")
     click("Use synthetic sample")
+    pause()
     click("Run analysis")
+    pause()
     p.locator(".metrics button").nth(2).click()
     expect(p.locator(".queue button").first).to_have_text("#150")
     expect(p.locator(".ai-panel")).to_have_count(0)
+    pause()
     p.locator("textarea").fill("Check application transfer logs.")
     click("Save draft")
     expect(p.get_by_label("Verdict", exact=True)).to_be_focused()
     expect(p.locator(".ai-panel")).to_have_count(0)
     p.get_by_label("Verdict", exact=True).select_option("Inconclusive")
     click("Close review…")
+    pause()
     click("Confirm closure")
     expect(p.locator("textarea")).to_be_focused()
     expect(p.locator(".ai-panel summary")).to_be_visible()

@@ -193,7 +193,8 @@ def test_queue_filters_and_order(tmp_path):
         rows = query()["rows"]
         assert len(rows) == 150 and all("annotation" not in r for r in rows)
         assert query(" #42 ")["rows"][0]["flow_id"] == 42
-        assert query("#")["total"] == 0
+        for invalid in ("#", "#00042", "#-1", "#１２", "#" + "9" * 90):
+            assert query(invalid, page=50) == {"rows": [], "total": 0, "page": 0}
         assert query("ip:198.51.100.8")["total"] == 112
         assert query("ip:192.0.2.1")["total"] < query("192.0.2.1")["total"]
         assert query("port:50000")["total"] == 1

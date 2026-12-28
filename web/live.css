@@ -753,3 +753,9 @@
     color: var(--subtle);
   }
 }
+
+.live .fixture-link {
+  color: var(--mint);
+  width: fit-content;
+  text-underline-offset: 0.2em;
+}

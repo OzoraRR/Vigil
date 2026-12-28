@@ -12,7 +12,7 @@ from functools import lru_cache
 from ipaddress import ip_address
 from pathlib import Path
 from threading import Lock
-from typing import Literal
+from typing import Annotated, Literal
 
 import polars as pl
 from fastapi import APIRouter, Body, HTTPException, Query, Request
@@ -44,10 +44,13 @@ META = [
 ]
 
 
+RecordID = Annotated[int, Field(gt=0, lt=2**63)]
+
+
 class Review(BaseModel):
     text: str = Field(max_length=10000)
     verdict: Literal["", "Benign", "Suspicious", "Inconclusive"] = ""
-    revision: int = Field(ge=0)
+    revision: int = Field(ge=0, lt=2**63 - 1)
 
 
 @lru_cache(maxsize=1)
@@ -438,7 +441,7 @@ def api(dbfile, *, assistant=None):
             ]
 
     @router.post("/{bid}/delete")
-    def delete(bid: int):
+    def delete(bid: RecordID):
         with lock, db() as conn:
             path = file(bid)
             trash = path.with_suffix(".removed")
@@ -469,7 +472,7 @@ def api(dbfile, *, assistant=None):
     @router.post("/{bid}/flows")
     @router.get("/{bid}/flows")
     def flows(
-        bid: int,
+        bid: RecordID,
         q: str = Body("", max_length=100),
         decision: str = "",
         family: str = "",
@@ -486,12 +489,16 @@ def api(dbfile, *, assistant=None):
             reviews = conn.execute(
                 "SELECT flow,verdict FROM ml_reviews WHERE batch=?", (bid,)
             ).fetchall()
-            reviewed = pl.DataFrame(
-                [(r[0], "Closed" if r[1] else "Open") for r in reviews],
-                schema={"flow_id": pl.UInt32, "review": pl.String},
-                orient="row",
-            )
-            data = data.join(reviewed.lazy(), on="flow_id", how="left").with_columns(
+            if reviews:
+                reviewed = pl.DataFrame(
+                    [(r[0], "Closed" if r[1] else "Open") for r in reviews],
+                    schema={"flow_id": pl.UInt32, "review": pl.String},
+                    orient="row",
+                )
+                data = data.join(reviewed.lazy(), on="flow_id", how="left")
+            else:
+                data = data.with_columns(pl.lit(None, dtype=pl.String).alias("review"))
+            data = data.with_columns(
                 pl.coalesce(
                     "review",
                     pl.when(pl.col("decision") == "UNFLAGGED")
@@ -521,7 +528,16 @@ def api(dbfile, *, assistant=None):
                     raise HTTPException(422, "Invalid protocol filter.")
             q = q.strip()
             if q.startswith("#"):
-                data = data.filter(pl.col("flow_id").cast(pl.String) == q[1:])
+                # Match the canonical ID without casting every row to text.
+                digits = q[1:]
+                if not (
+                    digits.isascii()
+                    and digits.isdecimal()
+                    and not digits.startswith("0")
+                    and len(digits) <= len(str(MAX_ROWS))
+                ):
+                    return {"rows": [], "total": 0, "page": 0}
+                data = data.filter(pl.col("flow_id") == int(digits))
             elif q.lower().startswith(("ip:", "port:")):
                 field, term = q.split(":", 1)
                 term = term.strip()
@@ -578,7 +594,7 @@ def api(dbfile, *, assistant=None):
         return df.row(0, named=True)
 
     @router.get("/{bid}/flows/{fid}")
-    def detail(bid: int, fid: int):
+    def detail(bid: RecordID, fid: RecordID):
         with lock, db() as conn:
             row = get_flow(conn, bid, fid)
             review = conn.execute(
@@ -599,7 +615,7 @@ def api(dbfile, *, assistant=None):
             }
 
     @router.post("/{bid}/flows/{fid}")
-    def write(bid: int, fid: int, review: Review):
+    def write(bid: RecordID, fid: RecordID, review: Review):
         if review.verdict and not review.text.strip():
             raise HTTPException(422, "Add a rationale before closing.")
         with lock, db() as conn:

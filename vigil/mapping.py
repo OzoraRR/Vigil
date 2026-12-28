@@ -1,4 +1,5 @@
 """Explicit source columns for the three-field Sprint 1 exercise."""
+
 from dataclasses import dataclass
 
 
@@ -18,9 +19,16 @@ class Mapping:
             raise ValueError("Each feature requires a distinct source")
         for name in required:
             if columns.count(name) != 1:
-                raise ValueError(f"Expected one column named {name}, found {columns.count(name)}")
-        return dict(zip(("duration_s", "fwd_packets", "bwd_packets"),
-                        (columns.index(name) for name in required), strict=True))
+                raise ValueError(
+                    f"Expected one column named {name}, found {columns.count(name)}"
+                )
+        return dict(
+            zip(
+                ("duration_s", "fwd_packets", "bwd_packets"),
+                (columns.index(name) for name in required),
+                strict=True,
+            )
+        )
 
 
 CIC = Mapping("Flow Duration", "us", "Total Fwd Packets", "Total Backward Packets")

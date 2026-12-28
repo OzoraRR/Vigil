@@ -113,6 +113,9 @@ def test_hybrid_import_contract(api, tmp_path, monkeypatch):
     path = tmp_path / "fixture.joblib"
     w.joblib.dump(bundle, path)
     monkeypatch.setattr(w, "MODEL", path)
+    monkeypatch.setattr(
+        w, "LEGACY_DIGEST", w.hashlib.sha256(path.read_bytes()).hexdigest()
+    )
     fields = list(w.COLUMNS.values()) + w.META + ["Label"]
     common = ["1"] * len(w.D) + ["192.0.2.1", "192.0.2.2", "443"]
     data = io.StringIO()
@@ -128,3 +131,22 @@ def test_hybrid_import_contract(api, tmp_path, monkeypatch):
     assert detail["evidence"]["pair_starts"][0] == 1
     assert detail["event"] is None and "HIDDEN" not in str(detail)
     assert detail["evidence"]["duration_s"][0] == 1e-6
+
+
+def test_unverified_legacy_bytes_rejected_before_loading(tmp_path, monkeypatch):
+    model = tmp_path / "test.joblib"
+    model.write_bytes(b"unverified")
+    monkeypatch.setattr(w, "MODEL", model)
+    monkeypatch.setattr(w.joblib, "load", lambda _: pytest.fail("Unverified load"))
+    with pytest.raises(w.HTTPException, match="Unverified D-hybrid"):
+        w.score([], True)
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["/api/detail/{}", "/api/alerts/{}", "/api/ml/{}/flows", "/api/ml/1/flows/{}"],
+)
+def test_ids_outside_storage_range_are_refused(api, url):
+    response = api.get(url.format(2**63))
+    assert response.status_code == 422
+    assert str(2**63) not in response.text

@@ -397,14 +397,17 @@ function App() {
                   </Button>
                 )}
                 <p>
-                  Analyze a CICIDS-2017 CSV locally or try the synthetic sample
-                  with the real models.
+                  Analyze a CICIDS-2017 CSV or the synthetic sample with the
+                  local ML bundle.
                 </p>
                 <div>
                   <Button tone="primary" onClick={() => go("Upload")}>
                     Import CSV
                   </Button>
                 </div>
+                <a className="fixture-link" href="/legacy.html">
+                  Try the sample without the ML bundle
+                </a>
               </section>
             ) : current === "Overview" ? (
               <Overview b={b} open={open} />
@@ -540,11 +543,17 @@ function Upload({
         <Notice error>
           <strong>{preview ? "Analysis failed" : "Validation failed"}</strong>
           <p>{error}</p>
-          <p>
-            {preview
-              ? "Check Imports before retrying."
-              : "Correct the file and select it again. No import was saved."}
-          </p>
+          {preview && error.includes("ML bundle") ? (
+            <a className="fixture-link" href="/legacy.html">
+              Try the sample without the ML bundle
+            </a>
+          ) : (
+            <p>
+              {preview
+                ? "Check Imports before retrying."
+                : "Correct the file and select it again. No import was saved."}
+            </p>
+          )}
         </Notice>
       )}
       {file && (
