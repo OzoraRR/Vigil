@@ -120,33 +120,33 @@ class Guidance:
 GUIDES = {
     "polling": Guidance(
         "schedule",
-        "Scheduled polling could explain repeated matching flows.",
-        "Counts alone do not show regular intervals or identify a scheduled job.",
-        "Check the spacing of matching connections against the host job schedule.",
+        "Matching connections repeated. A scheduled task or a burst of retries could explain them.",
+        "Counts alone cannot show timing or connection outcomes.",
+        "Compare connection times and outcomes in host logs. Look for regular intervals or rapid retries after failures.",
     ),
     "client_jobs": Guidance(
         "processes",
-        "More flows share the source than the destination. A client job could explain the difference.",
+        "More flows share the source than the destination. One process may have opened several connections.",
         "The counts do not identify the process or the number of distinct peers.",
-        "Check process and connection logs on the source host.",
+        "Match the source host’s connection logs to process IDs in the preceding minute. Check whether one process accounts for the activity.",
     ),
     "service_demand": Guidance(
         "service_logs",
-        "More flows share the destination than the source. Service demand could explain the difference.",
+        "More flows share the destination than the source. Requests may be concentrated on one service.",
         "These counts do not identify distinct clients or confirm a service request.",
-        "Compare destination service logs with the observed interval.",
+        "Group destination logs by service and response status for the preceding minute. Check whether one service accounts for the activity.",
     ),
     "transfer": Guidance(
         "transfer_logs",
         "The packet count exceeds the benign P95. A data transfer is one possible explanation.",
         "Packet count alone does not establish the volume or purpose of a transfer.",
-        "Compare application transfer times and byte counts with this flow.",
+        "Compare application transfer logs with this flow’s time and byte count. Check for a matching transfer before attributing the packet count.",
     ),
     "capture_gap": Guidance(
         "capture_logs",
         "The window starts before the observed capture history. Earlier activity may be missing.",
         "Coverage before the first recorded flow is unknown.",
-        "Inspect capture start time and collector continuity logs.",
+        "Compare the collector start time and any recorded gaps with this window before interpreting low counts.",
     ),
 }
 FEEDBACK = {
@@ -218,6 +218,30 @@ def candidates(e: Evidence):
             )
         )
     return choices
+
+
+def investigation_choices(e: Evidence):
+    """Prioritize checks for review only. Detection and raw eligibility stay fixed."""
+    options = candidates(e)
+    high, low = sorted((e.w60.src, e.w60.dst), reverse=True)
+    directional = high - low >= 2 and high >= 2 * low
+    transfer = e.packets.observed > e.packets.benign_p95
+    selected = {}
+    for row in options:
+        if row.hypothesis in ("client_jobs", "service_demand"):
+            if not directional or transfer:
+                continue
+        elif row.hypothesis == "capture_gap" and transfer:
+            # Coverage is always disclosed. Current packet counts stand alone.
+            continue
+        elif row.hypothesis == "polling":
+            if getattr(e, row.source.split(".")[0]).partial:
+                continue
+            if row.source == "w900.exact" and (directional or transfer):
+                continue
+        # Windows are nested and ordered shortest first. Avoid duplicate advice.
+        selected.setdefault(row.hypothesis, row)
+    return list(selected.values())
 
 
 def selection_request(facts, choices, reason=None):
@@ -312,13 +336,16 @@ def review(
     closed: bool,
     guided: bool = True,
     constrained: bool = False,
+    prioritize: bool = True,
 ):
     if closed is not True:
         raise PermissionError("Close the review first")
     if not isinstance(e, Evidence):
         raise TypeError("Validated evidence required")
     warning = coverage_warning(e)
-    choices = candidates(e) if constrained else None
+    choices = None
+    if constrained:
+        choices = investigation_choices(e) if prioritize else candidates(e)
     if choices == []:
         return fallback(e, ("no_match",))
     reasons = []
@@ -342,6 +369,8 @@ def review(
         try:
             raw = generate(text, schema)
             claim = validate(raw, e)
+            if choices is not None and claim not in choices:
+                raise Rejected("semantic")
         except Rejected as exc:
             reasons.append(str(exc))
             continue

@@ -17,7 +17,7 @@ import uvicorn
 from scripts.assisted_workbench import local_assistant
 from scripts.context_windows import build, counts
 from scripts.packet_reference import reference
-from vigil.advice import GUIDES, supported
+from vigil.advice import GUIDES, investigation_choices
 from vigil.benchmark import export_validation
 from vigil.flow_context import REFERENCE, FlowEvidence
 from vigil.workbench import create_app
@@ -163,7 +163,9 @@ def run(folder):
                 assert r["revision"] == 2 and r["flow"] == fid
                 ev = r["evidence"]
                 evidence = FlowEvidence.model_validate(ev)
-                choices = supported(evidence)
+                choices = [
+                    (c.source, c.hypothesis) for c in investigation_choices(evidence)
+                ]
                 assert bool(choices) == bool(r["attempts"])
                 assert ("Incomplete history" in r["missing"]) == bool(
                     evidence.incomplete
@@ -218,4 +220,4 @@ def run(folder):
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         report = run(Path(tmp))
-    Path("docs/quality_e2e.json").write_text(json.dumps(report, indent=2) + "\n")
+    Path("docs/acceptance_e2e.json").write_text(json.dumps(report, indent=2) + "\n")

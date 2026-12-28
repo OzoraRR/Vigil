@@ -53,6 +53,7 @@ Updated 27 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D47 | Confirmed | Phase 3.7 · Offer local assistance on demand in a collapsed section below a permanently closed review. Keep validated leads distinct from facts-only results. Preserve the independent verdict and store no AI output. See [interface](design/AI_ASSISTANCE.md). |
 | D48 | Confirmed scope | Phase 3.8 · Test privacy, untrusted inputs and preservation of ML decisions and analyst verdicts. See [evidence and limits](AI_SECURITY.md). |
 | D49 | Confirmed scope | Phase 3.9 · Investigate first-pass failures and optimize evidence-grounded suggestions. Preserve D25 and D46. See [quality comparison](AI_QUALITY.md). |
+| D50 | Confirmed scope | Phase 3.10 · Review the usefulness of first checks and improve weak recommendations. [Walkthrough](AI_ACCEPTANCE.md) records provisional prioritization rules and limits. Independent analyst acceptance is open. |
 
 ## Change history
 

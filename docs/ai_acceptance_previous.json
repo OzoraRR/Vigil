@@ -1,0 +1,92 @@
+{
+  "replay": {
+    "cases": 15,
+    "calls": 13,
+    "multiple_rows": 7,
+    "distinct_alternatives": 5,
+    "selections": [
+      "N",
+      "R",
+      "R",
+      "C",
+      "R",
+      "R",
+      "R",
+      "R",
+      "C",
+      "S",
+      "C",
+      "C",
+      "S",
+      "C",
+      "N"
+    ],
+    "counts": {
+      "N": 2,
+      "R": 6,
+      "C": 5,
+      "S": 2
+    },
+    "matches": 12
+  },
+  "additional": {
+    "cases": 15,
+    "calls": 14,
+    "multiple_rows": 10,
+    "distinct_alternatives": 7,
+    "selections": [
+      "R",
+      "R",
+      "R",
+      "R",
+      "C",
+      "R",
+      "N",
+      "C",
+      "R",
+      "R",
+      "R",
+      "S",
+      "G",
+      "S",
+      "C"
+    ],
+    "counts": {
+      "R": 8,
+      "C": 3,
+      "N": 1,
+      "S": 2,
+      "G": 1
+    },
+    "matches": 12
+  },
+  "synthetic": {
+    "cases": 12,
+    "calls": 10,
+    "multiple_rows": 5,
+    "distinct_alternatives": 5,
+    "selections": [
+      "R",
+      "C",
+      "G",
+      "C",
+      "S",
+      "T",
+      "R",
+      "G",
+      "N",
+      "N",
+      "G",
+      "R"
+    ],
+    "counts": {
+      "R": 3,
+      "C": 2,
+      "G": 3,
+      "S": 1,
+      "T": 1,
+      "N": 2
+    },
+    "matches": 10
+  }
+}

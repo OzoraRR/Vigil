@@ -117,7 +117,7 @@ def measure(e, generate, *, optimized):
         return raw
 
     start = time.perf_counter()
-    result = a.review(e, call, closed=True, constrained=optimized)
+    result = a.review(e, call, closed=True, constrained=optimized, prioritize=False)
     assert len(outputs) <= 2 and "runtime" not in result.reasons
     lead = next(
         (
