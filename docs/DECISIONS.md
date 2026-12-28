@@ -54,6 +54,7 @@ Updated 27 December 2026. Confirmed choices reflect the owner's direction. Propo
 | D48 | Confirmed scope | Phase 3.8 · Test privacy, untrusted inputs and preservation of ML decisions and analyst verdicts. See [evidence and limits](AI_SECURITY.md). |
 | D49 | Confirmed scope | Phase 3.9 · Investigate first-pass failures and optimize evidence-grounded suggestions. Preserve D25 and D46. See [quality comparison](AI_QUALITY.md). |
 | D50 | Confirmed scope | Phase 3.10 · Review the usefulness of first checks and improve weak recommendations. [Walkthrough](AI_ACCEPTANCE.md) records provisional prioritization rules and limits. Independent analyst acceptance is open. |
+| D51 | Confirmed scope | Phases 4 and 5 · Verify the local portfolio build and deliver a private release under D20. [Release checks](RELEASE_CHECKS.md) separate fixture CI, private integration and pending owner review. Preserve D25 and the frozen ML evaluation. |
 
 ## Change history
 

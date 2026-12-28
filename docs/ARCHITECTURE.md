@@ -1,6 +1,6 @@
 # Workbench architecture
 
-The implemented path uses React, a loopback FastAPI service and SQLite. The offline pipeline produces the optional D-hybrid bundle. The diagram includes planned retrieval and curated references. The current assistant cites feature keys only. The contracts below describe design goals. See the [verified scope](../README.md) for current limits.
+React calls FastAPI on loopback. The ML workspace stores import metadata and reviews in SQLite and flow evidence in Parquet. The service loads a verified local ML bundle. A separate legacy route provides a fixture demonstration. See [release checks](RELEASE_CHECKS.md) for tested boundaries. Retrieval remains deferred.
 
 ## Locked detection design
 
@@ -19,8 +19,7 @@ flowchart TD
   D --> R[Benign or unflagged record]
   D --> W[Investigation queue with evidence]
   W --> N[Analyst notes and verdict]
-  W -.-> L[Optional local assistance subject to review mode]
-  L -.-> N
+  N -->|Closed case only| L[Optional read-only local assistance]
 ```
 
 Retain the binary decision and confidence at fusion. A BENIGN result skips only the family classifier. A conflicting anomaly remains visible for review without an inferred attack family. A binary false positive can receive a spurious family label. A normal anomaly score cannot prove innocence. Both detectors may miss the same attack. Preserve the independent-review lock until verdict.

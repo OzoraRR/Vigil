@@ -20,7 +20,7 @@ Read [agent instructions](AGENTS.md) and [current progress](docs/PROGRESS.md) be
 
 ## First demonstrable investigation
 
-A reviewer imports a small, safe example, checks accepted and rejected rows, opens a flagged flow and compares its values with a normal reference. The reviewer records a provisional verdict, requests optional AI assistance and closes the review with a written rationale. If the AI runtime is unavailable, the evidence and manual investigation remain usable.
+A reviewer imports a small, safe example, checks accepted and rejected rows, opens a flagged flow and compares its values with a normal reference. Under D41 the reviewer closes the case with a written rationale before requesting optional AI assistance. If the AI runtime is unavailable, the evidence and manual investigation remain usable.
 
 The demo should make three things easy to verify.
 

@@ -1,12 +1,18 @@
 # Vigil
 
-Vigil is a single-analyst workbench for offline network flow investigations. Import a CSV, inspect anomaly evidence, save notes, record a verdict and compare it with an optional annotation. The analyst owns the decision.
+Vigil is a single-analyst workbench for offline network flow investigations. Import a CSV, inspect attack alerts and anomaly reviews, save notes, record a verdict and compare it with an optional annotation. The analyst owns the decision.
 
 [ML 1.0.0 model card](docs/MODEL_CARD.md) · [Offline inference](docs/INFERENCE.md) · [Reproduction](docs/REPRODUCIBILITY.md) · [Audit](docs/MODEL_AUDIT.md)
 
 ![ML workbench with synthetic data](docs/design/live-overview.png)
 
-[Watch the synthetic walkthrough](docs/demo.webm) · [Architecture](docs/ARCHITECTURE.md) · [Experiment report](docs/SPRINT_2_1.md)
+[Watch a synthetic investigation with local Qwen](docs/investigation.webm) · [Architecture](docs/ARCHITECTURE.md) · [Release checks](docs/RELEASE_CHECKS.md) · [Security](SECURITY.md)
+
+## What the analyst sees
+
+A binary classifier flags attacks. Only those flows enter family classification. An independent PCA detector can surface unusual traffic for review. Fusion keeps attack alerts and anomaly reviews separate. Close a case with your reasoning before requesting optional AI assistance. The assistant can suggest a follow-up check and cannot revise the verdict.
+
+On the [locked CICIDS-2017 evaluation](docs/EVALUATION.md), attack alerts reached 99.98% recall with a 0.1021% false positive rate. Including anomaly reviews raised the false positive rate to 1.8799%. Botnet precision was about 62%. These figures describe one session-grouped split. Performance on a new network is unknown.
 
 ## Run locally
 
@@ -21,6 +27,16 @@ uv run --locked uvicorn vigil.workbench:create_app --factory --host 127.0.0.1 --
 ```
 
 Open [Vigil](http://127.0.0.1:8000). Keep the service on loopback on a trusted single-user machine. There is no login, tenant isolation or database encryption. The main UI requires the trusted local ML 1.0.0 bundle. See [live integration and tests](docs/LIVE.md). Select Import CSV → Use synthetic sample → Run analysis. Metadata, 98 features, results and reviews persist locally until deletion. The source CSV is not retained.
+
+### Choose a walkthrough
+
+| Local resources | Steps | Expected result |
+| --- | --- | --- |
+| Clean checkout | **Try the sample without the ML bundle** → **Explore sample** → preview mapping → run investigation | 11 accepted, 1 rejected, 5 alerts in the [legacy demo](docs/demo.webm) |
+| Verified private bundle under `artifacts/vigil-ml-v1.0.0` | **Import CSV** → **Use synthetic sample** → **Run analysis** | 150 flows with 6 attack alerts, 106 anomaly reviews and 38 unflagged flows |
+| Bundle and verified Qwen runtime | Use the [assisted launcher](docs/ASSISTANCE_API.md), close a synthetic case, expand **AI assistance** and generate analysis | Read-only guidance or an explicit fallback |
+
+The repository contains source, synthetic examples and aggregate evidence. Obtain private artifacts only from your trusted local build. See [reproduction limits](docs/REPRODUCIBILITY.md).
 
 ## Legacy workbench
 
@@ -85,7 +101,7 @@ uv run --locked pytest -q
 uv run --locked python -m vigil.audit ~/Downloads/GeneratedLabelledFlows.zip
 ```
 
-The project pins Python 3.12. uv isolates dependencies in .venv. Keep the ZIP outside the repository. Tests use synthetic records only.
+The project pins Python 3.12. uv isolates dependencies in .venv. Keep the ZIP outside the repository. Fixture tests use synthetic records. Integration tests can use local artifacts.
 
 The audit assumes the unquoted numeric layout of the supplied export. It checks whether total packets divided by duration in seconds agrees with Flow Packets/s within relative tolerance 1e-6. This is an internal consistency check, not verification of dataset provenance. Zero duration prevents a rate check. No flow identifiers or labels are printed.
 
@@ -112,8 +128,8 @@ All three fields are required exactly once after trimming header whitespace. At 
 Install the Python and Jupyter extensions. From the project root, run:
 
 ```sh
-uv sync --locked
-uv run --locked python -m ipykernel install --user --name vigil --display-name "Python (Vigil)"
+uv sync --locked --group notebook
+uv run --locked --group notebook python -m ipykernel install --user --name vigil --display-name "Python (Vigil)"
 ```
 
 Open [01 / Data exploration](notebooks/01_data_exploration.ipynb), select **Python (Vigil)** and use **Run All**. The Phase 1 report uses aggregate files in docs and requires no private archive. Open the project folder in VS Code so it can discover .venv. Re-register the kernel if the checkout moves. Clear outputs before committing. Keep real data local.
