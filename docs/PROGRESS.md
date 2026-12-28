@@ -1,5 +1,11 @@
 # Current progress
 
+## Pre-Phase 6 | CI/CD and security maintenance · 2026-12-28
+
+[D52](DECISIONS.md) · [Checks and commands](RELEASE_CHECKS.md) · [GitHub verification](https://github.com/OzoraRR/Vigil/actions/runs/52270829558) · [Private patch release](https://github.com/OzoraRR/Vigil/releases/tag/v1.0.1)
+
+Updated checks.yml, the release guard, notebook charts and dependency locks, HTTP body and browser controls, flow file permissions, tests and release guides. App 1.0.1 keeps the frozen ML 1.0.0 bundle. Local tests passed 252/252. A clean clone passed 241 and skipped 11 private tests. Notebook execution verified 13 SVG charts, the Python and frontend audits reported no known findings and the release guard rejected an old version tag. Chromium repeated 423 layouts, 36 AI panel checks, keyboard and touch, local Qwen and validation parity on 425,311 rows. Existing SQLite and Parquet contents retained their original checksums after permission changes. The first scheduled weekly run, external generalization and independent analyst ratings remain unverified. Next exercise is to explain why an incorrect tag must fail even if the application tests pass, then trace a synthetic case through closure.
+
 ## Phases 4 and 5 | Engineering and private release checks · 2026-12-28
 
 D51 recorded. [Acceptance evidence and commands](RELEASE_CHECKS.md) cover workbench input and artifact checks, live queue improvements, optional notebook dependencies, fixture CI, release automation and a clean checkout. [Engineering CI](https://github.com/OzoraRR/Vigil/actions/runs/52268704000) passed on b92f41e. Local checks passed with 240 tests on the provisioned checkout and 229 passed plus 11 private skips in isolation. Validation import matched all three queue counts. See [security limits](../SECURITY.md), [synthetic demo](investigation.webm) and [release notes](../RELEASE.md). The [private release record](https://github.com/OzoraRR/Vigil/releases/tag/v1.0.0) and workflow history track publication separately. The optional notebook group has an unresolved Pillow advisory. External generalization and independent analyst acceptance remain open. Next exercise is to trace a synthetic anomaly to the model threshold, justify a verdict and compare it with post-closure guidance.

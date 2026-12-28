@@ -16,9 +16,12 @@ On the [locked CICIDS-2017 evaluation](docs/EVALUATION.md), attack alerts reache
 
 ## Run locally
 
+Application 1.0.1 uses the frozen ML 1.0.0 bundle. [Release notes](RELEASE.md) describe the maintenance changes. If upgrading a dedicated notebook environment, synchronize the notebook group and restart the kernel to remove the old plotting dependencies.
+
 Use Python 3.12, uv, Node 24 and pnpm 12.29. Run from the repository root.
 
 ```sh
+umask 077
 uv sync --locked
 pnpm --dir web install --frozen-lockfile
 pnpm --dir web build

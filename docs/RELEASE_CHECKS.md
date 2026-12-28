@@ -1,4 +1,4 @@
-# Vigil 1.0.0 · Engineering and release review
+# Vigil 1.0.1 · Engineering and release review
 
 28 December 2026 · [Setup](../README.md) · [Local security](../SECURITY.md) · [Workflow](../.github/workflows/checks.yml) · [GitHub runs](https://github.com/OzoraRR/Vigil/actions)
 
@@ -6,8 +6,8 @@
 
 | Scope | Observed result | Boundary |
 | --- | --- | --- |
-| Isolated clone with no data or model directory | 229 passed, 11 skipped, 55% Python line coverage. Frontend build, Chromium fixture investigation and aggregate notebook passed. Working tree stayed clean. | Rehearsal used cached dependencies. Skips require private files. GitHub runs the fixture job without the notebook. |
-| Provisioned checkout | 240 passed, 62% Python line coverage. Live and pipeline modules each reached 95%. | Historical training and experiments are included in the denominator. Existing Starlette test-client warning remains. |
+| Isolated clone with no data or model directory | 241 passed, 11 skipped, 55% Python line coverage. Frontend build, Chromium fixture investigation and aggregate notebook passed. Working tree stayed clean. | Rehearsal used cached dependencies. Skips require private files. GitHub also runs the aggregate notebook and checks 13 SVG charts in memory. |
+| Provisioned checkout | 252 passed, 63% Python line coverage. Live and pipeline modules each reached 95%. | Historical training and experiments are included in the denominator. HTTPX2 replaces the deprecated test client dependency. |
 | ML import through deletion | 425,311 validation flows matched 83,819 attack alerts, 6,245 anomaly reviews and 335,247 unflagged flows. | Temporary storage. No new access to the grouped test for tuning. |
 | Browser and local assistance | 423 layout checks and 36 AI panel layouts with axe, keyboard navigation, emulated touch and a real local Qwen request passed. | Chromium automation. Independent accessibility and analyst reviews remain open. |
 | Code and packaging | Ruff lint and format, actionlint, locked builds and indexed path checks passed. | Build emitted module directive warnings. No production hosting or load certification. |
@@ -19,13 +19,14 @@ The [synthetic recording](investigation.webm) shows an anomaly review, analyst r
 Follow the README install and web build first. Use Python 3.12. The fixture coverage gates are 54% across vigil and 95% combined across workbench, advice and ollama. The private integration run measures additional paths separately.
 
 ```sh
-uv run --locked python -m scripts.release_check --tag v1.0.0
+uv run --locked python -m scripts.release_check --tag v1.0.1
 uvx ruff@0.17.8 check .
 uvx ruff@0.17.8 format --check vigil scripts tests
 uv run --locked --with coverage==7.18.1 coverage run --source=vigil -m pytest -q -rs
 uv run --locked --with coverage==7.18.1 coverage report
 uv run --locked playwright install chromium --only-shell
 uv run --locked python -m scripts.demo
+uv run --locked --group notebook python -m scripts.notebook_check
 ```
 
 On a trusted [provisioned checkout](REPRODUCIBILITY.md), configure the [local runtime](ASSISTANCE_API.md) and point VIGIL_AXE at a local axe.min.js. Use the original training thread limits from the README.
@@ -52,13 +53,14 @@ These timings exclude import and rendering. Repeat with a populated review store
 
 ## Dependency and distribution review
 
-The local pip-audit snapshot reported zero findings among 33 default packages and one finding among 76 packages with the optional notebook group. Pillow 13.0.0 had CVE-2026-137940 with no fix listed by the scanner. Keep the notebook group separate and recheck before use. pnpm audit reported zero findings across 71 dependencies. Results can change as advisories are published.
+The 1.0.1 audit reported no known vulnerabilities among 33 default Python packages, 68 including the notebook, and 71 frontend dependencies. The 1.0.0 notebook environment included Pillow 13.0.0 ([GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)). The report now renders static SVG using IPython and the standard library. Removing Matplotlib and Seaborn removed the transitive Pillow dependency. No advisory exception is configured. The POSIX notebook check uses IPC inside a temporary directory. Interactive kernel settings depend on your editor.
+
+CI scans all fetched history with Gitleaks 8.30.1 and audits the lockfiles on pushes, pull requests, manual runs and Mondays at 02:17 UTC. The weekly run skips the browser suite. CI pins actions to commit IDs and verifies downloaded uv and Gitleaks archives by SHA-256. Findings or scanner outages stop publication. Rerun a transient failure after service recovery. Check whether a finding is relevant and update the affected dependency before tagging. Results are time-sensitive and do not prove the absence of vulnerabilities.
 
 ```sh
-uv export --locked --no-emit-project --no-hashes --no-annotate --format requirements.txt | uvx pip-audit --no-deps --disable-pip -r -
-uv export --locked --group notebook --no-emit-project --no-hashes --no-annotate --format requirements.txt | uvx pip-audit --no-deps --disable-pip -r -
+uv export --locked --all-groups --no-emit-project --no-annotate --format requirements.txt | uvx --python 3.12 pip-audit@2.10.1 --require-hashes --disable-pip -r -
 pnpm --dir web audit
-uvx --from detect-secrets detect-secrets scan --no-verify
+gitleaks git --redact --no-banner --log-opts=--all .
 git diff --cached --check
 ```
 

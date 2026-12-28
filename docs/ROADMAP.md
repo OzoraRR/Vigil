@@ -6,7 +6,7 @@ Work in order as time permits. Record verified results, blockers and the next ex
 
 ## Phases 4 and 5 · Portfolio verification and private delivery
 
-[Release checks](RELEASE_CHECKS.md) record the local and fixture results. [Private releases](https://github.com/OzoraRR/Vigil/releases) record publication. Phase 6 starts with the owner tracing one synthetic alert from import through closure and explaining one inconclusive decision.
+Pre-Phase 6 maintenance covers automated security gates, storage permissions and notebook verification in application 1.0.1. [Release checks](RELEASE_CHECKS.md) record the local and fixture results. [Private releases](https://github.com/OzoraRR/Vigil/releases) record publication. Phase 6 starts with the owner tracing one synthetic alert from import through closure and explaining one inconclusive decision.
 
 ## Phase 3 · AI integration
 
